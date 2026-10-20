@@ -1,0 +1,81 @@
+# Catatan validasi
+
+## Tahap deploy dan cadangan, 20 Oktober 2026
+
+- `npm run check`: TypeScript lulus, 18 tes unit lulus, build produksi Next.js berhasil tanpa konfigurasi Supabase/OpenAI.
+- `npm run test:e2e`: 16 tes Chromium lulus, termasuk impor JSON, pembatalan sebelum mengganti data, pemulihan setelah reload, penolakan data rusak, dan mode cloud belum dikonfigurasi.
+- `npm run backup:source`: ZIP source dibuat dengan allowlist, tidak memasukkan `.env.local`, dependency, build, atau data IndexedDB browser.
+- Vercel: konfigurasi framework, Node 22.x, install/build, pengecualian CLI, dan panduan deploy tersedia. Belum ada deployment live karena akses akun/repository belum diberikan.
+- Supabase: SDK browser dimuat terpisah saat Pengaturan dibuka; Auth dan snapshot manual disiapkan bersama SQL RLS/revision check. Database nyata, dua akun, dan koneksi desktop/iPad **belum diuji**, karena proyek/kredensial belum diberikan. Tes lokal tidak membuktikan RLS live.
+- Status source dan langkah melanjutkan tercatat pada `HANDOFF.md`; checklist lengkap pada `docs/DEPLOYMENT.md`.
+
+## Revisi 0.2, 20 Oktober 2026
+
+TypeScript, tes unit, E2E Chromium, serta build produksi dijalankan ulang. Detail riset, batas pemeriksaan tulisan, pasangan kontras, dan artefak screenshot dicatat pada [revisi 0.2](REVISION_02.md). Bagian v0.1 di bawah merupakan arsip, bukan deskripsi mesin koreksi atau desain saat ini.
+
+Hasil akhir revisi: 15 tes unit dan 14 tes E2E lulus, TypeScript lulus, build produksi berhasil.
+
+Perubahan verifikasi mencakup salah bentuk dengan jumlah sama, arah terbalik, urutan tertukar, buku tulis multikotak yang tetap utuh setelah reload, input tanpa panduan, keyboard, reduced motion, dan layout hingga 320 px. Pengujian memakai server pengembangan yang tetap tersedia pada port 3000; build produksi juga diverifikasi terpisah. Belum diuji pada Safari/Apple Pencil fisik.
+
+## Arsip prototipe v0.1
+
+Tanggal: 20 Oktober 2026. Lingkungan: Windows, Node.js 22.18.0, Next.js 16.4.2, dan Chromium dari Playwright. Pengujian akhir browser menggunakan hasil build produksi yang dijalankan dengan `npm start`.
+
+## Hasil pemeriksaan
+
+| Pemeriksaan | Hasil |
+| --- | --- |
+| TypeScript melalui `npm run typecheck` | Lulus |
+| Build produksi melalui `npm run build` | Lulus; halaman utama diprarender statis |
+| Tes logika melalui `npm test` | 7 lulus |
+| Tes browser melalui `npm run test:e2e` | 8 lulus |
+
+## Logika dan data yang diperiksa
+
+- Pengguna baru memulai dengan progres kosong.
+- Pengelompokan tanggal harian mengikuti batas hari Asia/Jakarta.
+- ID aktivitas yang sama tidak dihitung dua kali.
+- Jadwal review membedakan lupa, sulit, dan ingat; hanya kata tersimpan yang jatuh tempo masuk antrean.
+- Semua kana yang ditampilkan aplikasi memiliki berkas data goresan yang tersedia.
+- Bentuk SVG yang terpecah menjadi beberapa bagian tetap dihitung sebagai satu goresan. Kasus あ diuji memiliki tiga goresan walaupun sumbernya memakai empat outline.
+
+Sumber AnimCJK dipatok ke commit `3e1253b341cc7be14c3540bb3c045e6163557777`. Sebanyak 177 SVG asli, hasil ekstraksi, pemberitahuan lisensi, dan manifest disimpan pada proyek.
+
+## Alur browser yang diperiksa
+
+1. Buka detail kana, gambar pada canvas, batalkan penutupan ketika tulisan belum disimpan, ubah ukuran layar, periksa jumlah goresan, simpan, reload, lalu buka ulang tulisan.
+2. Simpan kosakata dari Hari ini, buka jawabannya pada Review, beri penilaian ingat, dan verifikasi kartu dijadwalkan keluar dari antrean saat ini.
+3. Jawab latihan tata bahasa dengan salah, coba lagi dengan benar, tunggu konfirmasi penyelesaian, dan verifikasi hasil tetap ada setelah reload.
+4. Tambah kosakata pribadi, simpan nama panggilan, picu unduhan cadangan JSON, dan verifikasi nama tampil pada Hari ini.
+5. Periksa lima halaman pada viewport 390×844, 768×1024, dan 1024×768 tanpa overflow horizontal.
+6. Buat dan simpan goresan melalui input sentuhan yang diemulasikan pada layar ponsel.
+7. Simulasikan IndexedDB yang tidak tersedia; aplikasi menampilkan pesan kegagalan dan tidak mengaku kata berhasil disimpan.
+8. Ambil screenshot desktop/ponsel; periksa penutupan panel dengan Escape dan pengembalian fokus ke karakter asal.
+
+## Pemeriksaan visual
+
+Screenshot lokal yang dihasilkan pengujian:
+
+- `artifacts/today-desktop.png`
+- `artifacts/today-phone.png`
+- `artifacts/kana-guide-desktop.png`
+- `artifacts/writing-desktop.png`
+
+Tampilan desktop, ponsel, panel detail huruf, dan ruang menulis ditinjau secara visual selama implementasi. Perbaikan mencakup keterbacaan teks, susunan hero ponsel, panah arah yang lebih jelas, dan ukuran kontrol sentuh. Screenshot tidak disimpan ke Git secara default dan dapat dibuat ulang dengan tes E2E.
+
+Keputusan visual mengikuti fungsi: kisi digunakan pada panduan dan canvas untuk membantu posisi tulisan, warna hijau menandai tindakan serta progres, dan bentuk kana menjadi materi belajar yang tampil langsung. Statistik pada halaman awal berasal dari data pengguna; kondisi awal menampilkan nol.
+
+## Batas verifikasi
+
+- Pengujian memakai Chromium. Safari, iPad asli, dan Apple Pencil belum diuji langsung.
+- Sentuhan yang diemulasikan belum membuktikan palm rejection, tekanan pena, atau kenyamanan menulis pada perangkat pengguna.
+- Audio bergantung pada tersedianya suara Jepang di perangkat. Kualitas dan ketersediaan suara belum diverifikasi lintas perangkat.
+- Cek tulisan saat ini hanya membandingkan jumlah goresan; bentuk, arah, dan ketepatan karakter belum dinilai otomatis.
+- Data tersimpan pada satu browser melalui IndexedDB; akun serta sinkronisasi antarperangkat belum tersedia.
+- Unduhan cadangan sudah tersedia; antarmuka pemulihan JSON belum dibuat.
+- Pemutar video, transkripsi, tutor AI, PR, penyesuaian materi, dan offline dengan service worker belum diimplementasikan.
+- Build berhasil tidak menjadi ukuran hasil belajar atau jaminan performa pada semua perangkat.
+
+## Iterasi berikutnya
+
+Minta pengguna mencoba satu sesi di iPad, khususnya alur pilih huruf → lihat panduan → tulis → simpan → buka kembali. Gunakan umpan balik tersebut untuk memperbaiki interaksi sebelum memperluas penyimpanan akun dan pembelajaran dari video.

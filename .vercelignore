@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.idea
+.vercel
+backups
+artifacts
+test-results
+playwright-report
+references
+.env*
+!.env.example
+*.log
+*.tsbuildinfo

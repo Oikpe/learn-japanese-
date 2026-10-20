@@ -1,0 +1,55 @@
+export type Subject = "kana" | "goi" | "bunpou" | "kanji" | "dokkai" | "choukai";
+export type Page = "today" | "learn" | "review" | "practice" | "library";
+export type Script = "hiragana" | "katakana";
+export type Point = { x: number; y: number; pressure: number; time: number };
+export type Stroke = Point[];
+export type WritingCell = { character: string; strokes: Stroke[] };
+export type WritingAttempt = {
+  id: string;
+  character: string;
+  romaji: string;
+  strokes: Stroke[];
+  cells?: WritingCell[];
+  createdAt: string;
+  mode: "trace" | "copy" | "recall";
+};
+export type Activity = { id: string; title: string; subject: Subject; createdAt: string; correct?: boolean; assisted?: boolean; reviewRating?: "again" | "hard" | "good" };
+export type ReviewState = { wordId: string; dueAt: string; interval: number; repetitions: number; lastReviewedAt?: string };
+export type PersonalWord = { id: string; japanese: string; reading: string; meaning: string; example?: string };
+export type Preferences = { name: string; minutes: number; showRomaji: boolean; dailyWords: number };
+export type LearningState = {
+  version: 1;
+  preferences: Preferences;
+  activities: Activity[];
+  writing: WritingAttempt[];
+  savedWordIds: string[];
+  personalWords: PersonalWord[];
+  reviews: Record<string, ReviewState>;
+  completedLessons: string[];
+  lastCharacter: string;
+};
+export type Kana = { character: string; romaji: string; script: Script; group: string; category: "basic" | "voiced" | "small" };
+export type KanaAsset = {
+  character: string;
+  viewBox: string;
+  outlines: string[];
+  guides: string[];
+  strokes: { outlines: string[]; guide: string }[];
+  commit: string;
+  format?: "centerline";
+};
+export type Lesson = {
+  id: string;
+  subject: Exclude<Subject, "kana">;
+  title: string;
+  description: string;
+  minutes: number;
+  japanese: string;
+  reading: string;
+  translation: string;
+  explanation: string;
+  question: string;
+  options: string[];
+  answer: number;
+  feedback: string;
+};

@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+references/*
+!references/README.md
+node_modules/
+.next/
+out/
+test-results/
+playwright-report/
+artifacts/
+*.tsbuildinfo
+*.log
+.idea/
+.vercel/
+backups/
