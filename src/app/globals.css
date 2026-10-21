@@ -2,18 +2,20 @@
 @import "../styles/dashboard.css";
 @import "../styles/learning.css";
 @import "../styles/writing.css";
+@import "../styles/revision.css";
+@import "../styles/roadmap.css";
 
 :root {
-  --background: #f5f6f8;
+  --background: #fafaf8;
   --paper: #ffffff;
-  --ink: #202e48;
-  --muted: #5d687b;
-  --brand: #293f67;
-  --brand-dark: #1c2b45;
-  --brand-pale: #eaf0f8;
-  --accent: #b5412d;
-  --accent-pale: #fff0e9;
-  --line: #d9dfe8;
+  --ink: #262824;
+  --muted: #62675e;
+  --brand: #30382e;
+  --brand-dark: #20271e;
+  --brand-pale: #eff1ea;
+  --accent: #a23e2f;
+  --accent-pale: #fbf0e9;
+  --line: #d9ddd4;
   --guide-arrow: #b5412d;
   --serif: "Yu Mincho", "Hiragino Mincho ProN", Georgia, serif;
   --sans: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;

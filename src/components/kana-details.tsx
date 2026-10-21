@@ -5,6 +5,7 @@ import { KANA, KANA_EXAMPLES } from "@/lib/content";
 import { useLearning } from "./learning-store";
 import { KanaGuide, useKanaAsset } from "./kana-guide";
 import { Icon } from "./icon";
+import { AudioButton } from "./audio-button";
 
 export function KanaDetails({ character, onWriting, onChange }: {
   character: string;
@@ -36,7 +37,7 @@ export function KanaDetails({ character, onWriting, onChange }: {
         <p>{asset ? `${asset.strokes.length} goresan. Perhatikan nomor dan titik mulai sebelum mencoba.` : error ? "Panduan gagal dimuat. Coba tutup lalu buka kembali." : "Menyiapkan panduan goresan…"}</p>
         <button className="text-button" onClick={() => speak(character)}><Icon name="sound" size={18} />Dengarkan bunyi</button>
         <label className="checkbox-label"><input type="checkbox" checked={arrows} onChange={event => setArrows(event.target.checked)} /><span>Tampilkan panah arah</span></label>
-        {example && <div className="kana-example"><span className="eyebrow">Dalam sebuah kata</span><strong lang="ja">{example.word}</strong>{state.preferences.showRomaji && <span>{example.reading}</span>}<p>{example.meaning}</p></div>}
+        {example && <div className="kana-example"><span className="eyebrow">Dalam sebuah kata</span><strong lang="ja">{example.word}</strong>{state.preferences.showRomaji && <span>{example.reading}</span>}<p>{example.meaning}</p><AudioButton text={example.word} label="Dengarkan contoh kata"/></div>}
         <button className="primary-button" onClick={onWriting}>Coba tulis sendiri<Icon name="pen" size={18} /></button>
         <p className="asset-credit">Panduan goresan: AnimCJK. Variasi tulisan tangan dapat berbeda dari contoh.</p>
       </div>

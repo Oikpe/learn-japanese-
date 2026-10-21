@@ -37,7 +37,7 @@ test("a saved vocabulary word is reviewed and scheduled out of the current queue
   await page.goto("/#review");
   await page.getByRole("button", { name: "Tampilkan jawaban" }).click();
   await expect(page.getByRole("heading", { name: "Teman", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Ingat Jadwalkan berikutnya" }).click();
+  await page.getByRole("button", { name: "Baik 1 hari", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Sesi kecilmu selesai." })).toBeVisible();
   await page.reload();
   await expect(page.getByText("Belum ada kata yang jatuh tempo.", { exact: false })).toBeVisible();
@@ -95,7 +95,7 @@ test("phone and tablet layouts fit the viewport", async ({ page }) => {
 test("touch input can be saved on a phone-sized screen", async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const page = await context.newPage();
-  await page.goto("http://127.0.0.1:3000/");
+  await page.goto("/");
   await page.getByRole("button", { name: "Mulai belajar hiragana" }).tap();
   await page.getByRole("button", { name: "Coba tulis sendiri" }).tap();
   const canvas = page.getByLabel("Area menulis a", { exact: true });

@@ -1,0 +1,5278 @@
+[
+  {
+    "id": "jlpt-2012-n5",
+    "year": 2012,
+    "level": "N5",
+    "sourceUrl": "https://www.jlpt.jp/samples/sample2012/pdf/N5answer.pdf",
+    "sha256": "107272e5ade22676331dd27c61d58263a74ba2908c0227024aa552f6aa97cf33",
+    "extractedAt": "2026-10-20T12:45:42.410Z",
+    "groups": [
+      {
+        "id": "s1-g1",
+        "section": 1,
+        "title": "問題 1",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "answer": 4
+          },
+          {
+            "number": 3,
+            "answer": 1
+          },
+          {
+            "number": 4,
+            "answer": 2
+          },
+          {
+            "number": 5,
+            "answer": 2
+          },
+          {
+            "number": 6,
+            "answer": 3
+          },
+          {
+            "number": 7,
+            "answer": 4
+          },
+          {
+            "number": 8,
+            "answer": 2
+          },
+          {
+            "number": 9,
+            "answer": 2
+          },
+          {
+            "number": 10,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s1-g2",
+        "section": 1,
+        "title": "問題 2",
+        "answers": [
+          {
+            "number": 11,
+            "answer": 1
+          },
+          {
+            "number": 12,
+            "answer": 2
+          },
+          {
+            "number": 13,
+            "answer": 3
+          },
+          {
+            "number": 14,
+            "answer": 4
+          },
+          {
+            "number": 15,
+            "answer": 4
+          },
+          {
+            "number": 16,
+            "answer": 1
+          },
+          {
+            "number": 17,
+            "answer": 3
+          },
+          {
+            "number": 18,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s1-g3",
+        "section": 1,
+        "title": "問題 3",
+        "answers": [
+          {
+            "number": 19,
+            "answer": 4
+          },
+          {
+            "number": 20,
+            "answer": 3
+          },
+          {
+            "number": 21,
+            "answer": 1
+          },
+          {
+            "number": 22,
+            "answer": 1
+          },
+          {
+            "number": 23,
+            "answer": 3
+          },
+          {
+            "number": 24,
+            "answer": 2
+          },
+          {
+            "number": 25,
+            "answer": 1
+          },
+          {
+            "number": 26,
+            "answer": 4
+          },
+          {
+            "number": 27,
+            "answer": 2
+          },
+          {
+            "number": 28,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s1-g4",
+        "section": 1,
+        "title": "問題 4",
+        "answers": [
+          {
+            "number": 29,
+            "answer": 3
+          },
+          {
+            "number": 30,
+            "answer": 1
+          },
+          {
+            "number": 31,
+            "answer": 2
+          },
+          {
+            "number": 32,
+            "answer": 3
+          },
+          {
+            "number": 33,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s2-g1",
+        "section": 2,
+        "title": "問題 1",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "answer": 3
+          },
+          {
+            "number": 3,
+            "answer": 2
+          },
+          {
+            "number": 4,
+            "answer": 4
+          },
+          {
+            "number": 5,
+            "answer": 3
+          },
+          {
+            "number": 6,
+            "answer": 2
+          },
+          {
+            "number": 7,
+            "answer": 3
+          },
+          {
+            "number": 8,
+            "answer": 1
+          },
+          {
+            "number": 9,
+            "answer": 3
+          },
+          {
+            "number": 10,
+            "answer": 3
+          },
+          {
+            "number": 11,
+            "answer": 1
+          },
+          {
+            "number": 12,
+            "answer": 1
+          },
+          {
+            "number": 13,
+            "answer": 4
+          },
+          {
+            "number": 14,
+            "answer": 2
+          },
+          {
+            "number": 15,
+            "answer": 4
+          },
+          {
+            "number": 16,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s2-g2",
+        "section": 2,
+        "title": "問題 2",
+        "answers": [
+          {
+            "number": 17,
+            "answer": 4
+          },
+          {
+            "number": 18,
+            "answer": 1
+          },
+          {
+            "number": 19,
+            "answer": 4
+          },
+          {
+            "number": 20,
+            "answer": 2
+          },
+          {
+            "number": 21,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s2-g3",
+        "section": 2,
+        "title": "問題 3",
+        "answers": [
+          {
+            "number": 22,
+            "answer": 4
+          },
+          {
+            "number": 23,
+            "answer": 2
+          },
+          {
+            "number": 24,
+            "answer": 4
+          },
+          {
+            "number": 25,
+            "answer": 3
+          },
+          {
+            "number": 26,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s2-g4",
+        "section": 2,
+        "title": "問題 4",
+        "answers": [
+          {
+            "number": 27,
+            "answer": 2
+          },
+          {
+            "number": 28,
+            "answer": 3
+          },
+          {
+            "number": 29,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s2-g5",
+        "section": 2,
+        "title": "問題 5",
+        "answers": [
+          {
+            "number": 30,
+            "answer": 4
+          },
+          {
+            "number": 31,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s2-g6",
+        "section": 2,
+        "title": "問題 6",
+        "answers": [
+          {
+            "number": 32,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s3-g1",
+        "section": 3,
+        "title": "問題 1",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "answer": 2
+          },
+          {
+            "number": 3,
+            "answer": 3
+          },
+          {
+            "number": 4,
+            "answer": 3
+          },
+          {
+            "number": 5,
+            "answer": 1
+          },
+          {
+            "number": 6,
+            "answer": 4
+          },
+          {
+            "number": 7,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s3-g2",
+        "section": 3,
+        "title": "問題 2",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 4
+          },
+          {
+            "number": 2,
+            "answer": 3
+          },
+          {
+            "number": 3,
+            "answer": 2
+          },
+          {
+            "number": 4,
+            "answer": 4
+          },
+          {
+            "number": 5,
+            "answer": 1
+          },
+          {
+            "number": 6,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s3-g3",
+        "section": 3,
+        "title": "問題 3",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 1
+          },
+          {
+            "number": 2,
+            "answer": 3
+          },
+          {
+            "number": 3,
+            "answer": 2
+          },
+          {
+            "number": 4,
+            "answer": 3
+          },
+          {
+            "number": 5,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s3-g4",
+        "section": 3,
+        "title": "問題 4",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 1
+          },
+          {
+            "number": 2,
+            "answer": 1
+          },
+          {
+            "number": 3,
+            "answer": 2
+          },
+          {
+            "number": 4,
+            "answer": 3
+          },
+          {
+            "number": 5,
+            "answer": 3
+          },
+          {
+            "number": 6,
+            "answer": 1
+          }
+        ]
+      }
+    ],
+    "count": 89
+  },
+  {
+    "id": "jlpt-2012-n4",
+    "year": 2012,
+    "level": "N4",
+    "sourceUrl": "https://www.jlpt.jp/samples/sample2012/pdf/N4answer.pdf",
+    "sha256": "54e544eea090e89bc824b516dc5b99d9d102c94514342dde0a2b07979569655c",
+    "extractedAt": "2026-10-20T12:45:42.435Z",
+    "groups": [
+      {
+        "id": "s1-g1",
+        "section": 1,
+        "title": "問題 1",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 1
+          },
+          {
+            "number": 2,
+            "answer": 1
+          },
+          {
+            "number": 3,
+            "answer": 4
+          },
+          {
+            "number": 4,
+            "answer": 2
+          },
+          {
+            "number": 5,
+            "answer": 2
+          },
+          {
+            "number": 6,
+            "answer": 3
+          },
+          {
+            "number": 7,
+            "answer": 1
+          },
+          {
+            "number": 8,
+            "answer": 2
+          },
+          {
+            "number": 9,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s1-g2",
+        "section": 1,
+        "title": "問題 2",
+        "answers": [
+          {
+            "number": 10,
+            "answer": 1
+          },
+          {
+            "number": 11,
+            "answer": 4
+          },
+          {
+            "number": 12,
+            "answer": 3
+          },
+          {
+            "number": 13,
+            "answer": 4
+          },
+          {
+            "number": 14,
+            "answer": 4
+          },
+          {
+            "number": 15,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s1-g3",
+        "section": 1,
+        "title": "問題 3",
+        "answers": [
+          {
+            "number": 16,
+            "answer": 4
+          },
+          {
+            "number": 17,
+            "answer": 3
+          },
+          {
+            "number": 18,
+            "answer": 2
+          },
+          {
+            "number": 19,
+            "answer": 2
+          },
+          {
+            "number": 20,
+            "answer": 4
+          },
+          {
+            "number": 21,
+            "answer": 3
+          },
+          {
+            "number": 22,
+            "answer": 1
+          },
+          {
+            "number": 23,
+            "answer": 2
+          },
+          {
+            "number": 24,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s1-g4",
+        "section": 1,
+        "title": "問題 4",
+        "answers": [
+          {
+            "number": 25,
+            "answer": 3
+          },
+          {
+            "number": 26,
+            "answer": 2
+          },
+          {
+            "number": 27,
+            "answer": 1
+          },
+          {
+            "number": 28,
+            "answer": 3
+          },
+          {
+            "number": 29,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s1-g5",
+        "section": 1,
+        "title": "問題 5",
+        "answers": [
+          {
+            "number": 30,
+            "answer": 4
+          },
+          {
+            "number": 31,
+            "answer": 3
+          },
+          {
+            "number": 32,
+            "answer": 4
+          },
+          {
+            "number": 33,
+            "answer": 1
+          },
+          {
+            "number": 34,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s2-g1",
+        "section": 2,
+        "title": "問題 1",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 3
+          },
+          {
+            "number": 2,
+            "answer": 4
+          },
+          {
+            "number": 3,
+            "answer": 1
+          },
+          {
+            "number": 4,
+            "answer": 2
+          },
+          {
+            "number": 5,
+            "answer": 4
+          },
+          {
+            "number": 6,
+            "answer": 2
+          },
+          {
+            "number": 7,
+            "answer": 3
+          },
+          {
+            "number": 8,
+            "answer": 1
+          },
+          {
+            "number": 9,
+            "answer": 2
+          },
+          {
+            "number": 10,
+            "answer": 4
+          },
+          {
+            "number": 11,
+            "answer": 1
+          },
+          {
+            "number": 12,
+            "answer": 1
+          },
+          {
+            "number": 13,
+            "answer": 3
+          },
+          {
+            "number": 14,
+            "answer": 4
+          },
+          {
+            "number": 15,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s2-g2",
+        "section": 2,
+        "title": "問題 2",
+        "answers": [
+          {
+            "number": 16,
+            "answer": 3
+          },
+          {
+            "number": 17,
+            "answer": 2
+          },
+          {
+            "number": 18,
+            "answer": 4
+          },
+          {
+            "number": 19,
+            "answer": 3
+          },
+          {
+            "number": 20,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s2-g3",
+        "section": 2,
+        "title": "問題 3",
+        "answers": [
+          {
+            "number": 21,
+            "answer": 2
+          },
+          {
+            "number": 22,
+            "answer": 3
+          },
+          {
+            "number": 23,
+            "answer": 2
+          },
+          {
+            "number": 24,
+            "answer": 1
+          },
+          {
+            "number": 25,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s2-g4",
+        "section": 2,
+        "title": "問題 4",
+        "answers": [
+          {
+            "number": 26,
+            "answer": 4
+          },
+          {
+            "number": 27,
+            "answer": 3
+          },
+          {
+            "number": 28,
+            "answer": 2
+          },
+          {
+            "number": 29,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s2-g5",
+        "section": 2,
+        "title": "問題 5",
+        "answers": [
+          {
+            "number": 30,
+            "answer": 2
+          },
+          {
+            "number": 31,
+            "answer": 4
+          },
+          {
+            "number": 32,
+            "answer": 4
+          },
+          {
+            "number": 33,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s2-g6",
+        "section": 2,
+        "title": "問題 6",
+        "answers": [
+          {
+            "number": 34,
+            "answer": 3
+          },
+          {
+            "number": 35,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s3-g1",
+        "section": 3,
+        "title": "問題 1",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 1
+          },
+          {
+            "number": 2,
+            "answer": 4
+          },
+          {
+            "number": 3,
+            "answer": 3
+          },
+          {
+            "number": 4,
+            "answer": 4
+          },
+          {
+            "number": 5,
+            "answer": 3
+          },
+          {
+            "number": 6,
+            "answer": 2
+          },
+          {
+            "number": 7,
+            "answer": 2
+          },
+          {
+            "number": 8,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s3-g2",
+        "section": 3,
+        "title": "問題 2",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 4
+          },
+          {
+            "number": 2,
+            "answer": 2
+          },
+          {
+            "number": 3,
+            "answer": 3
+          },
+          {
+            "number": 4,
+            "answer": 3
+          },
+          {
+            "number": 5,
+            "answer": 1
+          },
+          {
+            "number": 6,
+            "answer": 2
+          },
+          {
+            "number": 7,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s3-g3",
+        "section": 3,
+        "title": "問題 3",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 1
+          },
+          {
+            "number": 2,
+            "answer": 2
+          },
+          {
+            "number": 3,
+            "answer": 1
+          },
+          {
+            "number": 4,
+            "answer": 2
+          },
+          {
+            "number": 5,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s3-g4",
+        "section": 3,
+        "title": "問題 4",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "answer": 3
+          },
+          {
+            "number": 3,
+            "answer": 2
+          },
+          {
+            "number": 4,
+            "answer": 1
+          },
+          {
+            "number": 5,
+            "answer": 2
+          },
+          {
+            "number": 6,
+            "answer": 3
+          },
+          {
+            "number": 7,
+            "answer": 3
+          },
+          {
+            "number": 8,
+            "answer": 1
+          }
+        ]
+      }
+    ],
+    "count": 97
+  },
+  {
+    "id": "jlpt-2012-n3",
+    "year": 2012,
+    "level": "N3",
+    "sourceUrl": "https://www.jlpt.jp/samples/sample2012/pdf/N3answer.pdf",
+    "sha256": "56ef2377e68e2c4565b976cb45375cb07e35f6931de1ccea360af80b124296b7",
+    "extractedAt": "2026-10-20T12:45:42.454Z",
+    "groups": [
+      {
+        "id": "s1-g1",
+        "section": 1,
+        "title": "問題 1",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 3
+          },
+          {
+            "number": 2,
+            "answer": 2
+          },
+          {
+            "number": 3,
+            "answer": 2
+          },
+          {
+            "number": 4,
+            "answer": 3
+          },
+          {
+            "number": 5,
+            "answer": 1
+          },
+          {
+            "number": 6,
+            "answer": 4
+          },
+          {
+            "number": 7,
+            "answer": 2
+          },
+          {
+            "number": 8,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s1-g2",
+        "section": 1,
+        "title": "問題 2",
+        "answers": [
+          {
+            "number": 9,
+            "answer": 3
+          },
+          {
+            "number": 10,
+            "answer": 4
+          },
+          {
+            "number": 11,
+            "answer": 1
+          },
+          {
+            "number": 12,
+            "answer": 2
+          },
+          {
+            "number": 13,
+            "answer": 2
+          },
+          {
+            "number": 14,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s1-g3",
+        "section": 1,
+        "title": "問題 3",
+        "answers": [
+          {
+            "number": 15,
+            "answer": 2
+          },
+          {
+            "number": 16,
+            "answer": 4
+          },
+          {
+            "number": 17,
+            "answer": 3
+          },
+          {
+            "number": 18,
+            "answer": 3
+          },
+          {
+            "number": 19,
+            "answer": 1
+          },
+          {
+            "number": 20,
+            "answer": 2
+          },
+          {
+            "number": 21,
+            "answer": 3
+          },
+          {
+            "number": 22,
+            "answer": 2
+          },
+          {
+            "number": 23,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s1-g4",
+        "section": 1,
+        "title": "問題 4",
+        "answers": [
+          {
+            "number": 24,
+            "answer": 1
+          },
+          {
+            "number": 25,
+            "answer": 4
+          },
+          {
+            "number": 26,
+            "answer": 3
+          },
+          {
+            "number": 27,
+            "answer": 2
+          },
+          {
+            "number": 28,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s1-g5",
+        "section": 1,
+        "title": "問題 5",
+        "answers": [
+          {
+            "number": 29,
+            "answer": 4
+          },
+          {
+            "number": 30,
+            "answer": 1
+          },
+          {
+            "number": 31,
+            "answer": 4
+          },
+          {
+            "number": 32,
+            "answer": 1
+          },
+          {
+            "number": 33,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s2-g1",
+        "section": 2,
+        "title": "問題 1",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "answer": 2
+          },
+          {
+            "number": 3,
+            "answer": 4
+          },
+          {
+            "number": 4,
+            "answer": 3
+          },
+          {
+            "number": 5,
+            "answer": 4
+          },
+          {
+            "number": 6,
+            "answer": 1
+          },
+          {
+            "number": 7,
+            "answer": 2
+          },
+          {
+            "number": 8,
+            "answer": 3
+          },
+          {
+            "number": 9,
+            "answer": 4
+          },
+          {
+            "number": 10,
+            "answer": 4
+          },
+          {
+            "number": 11,
+            "answer": 2
+          },
+          {
+            "number": 12,
+            "answer": 3
+          },
+          {
+            "number": 13,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s2-g2",
+        "section": 2,
+        "title": "問題 2",
+        "answers": [
+          {
+            "number": 14,
+            "answer": 2
+          },
+          {
+            "number": 15,
+            "answer": 4
+          },
+          {
+            "number": 16,
+            "answer": 2
+          },
+          {
+            "number": 17,
+            "answer": 1
+          },
+          {
+            "number": 18,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s2-g3",
+        "section": 2,
+        "title": "問題 3",
+        "answers": [
+          {
+            "number": 19,
+            "answer": 3
+          },
+          {
+            "number": 20,
+            "answer": 4
+          },
+          {
+            "number": 21,
+            "answer": 3
+          },
+          {
+            "number": 22,
+            "answer": 2
+          },
+          {
+            "number": 23,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s2-g4",
+        "section": 2,
+        "title": "問題 4",
+        "answers": [
+          {
+            "number": 24,
+            "answer": 3
+          },
+          {
+            "number": 25,
+            "answer": 3
+          },
+          {
+            "number": 26,
+            "answer": 3
+          },
+          {
+            "number": 27,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s2-g5",
+        "section": 2,
+        "title": "問題 5",
+        "answers": [
+          {
+            "number": 28,
+            "answer": 3
+          },
+          {
+            "number": 29,
+            "answer": 4
+          },
+          {
+            "number": 30,
+            "answer": 1
+          },
+          {
+            "number": 31,
+            "answer": 3
+          },
+          {
+            "number": 32,
+            "answer": 2
+          },
+          {
+            "number": 33,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s2-g6",
+        "section": 2,
+        "title": "問題 6",
+        "answers": [
+          {
+            "number": 34,
+            "answer": 1
+          },
+          {
+            "number": 35,
+            "answer": 4
+          },
+          {
+            "number": 36,
+            "answer": 4
+          },
+          {
+            "number": 37,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s2-g7",
+        "section": 2,
+        "title": "問題 7",
+        "answers": [
+          {
+            "number": 38,
+            "answer": 2
+          },
+          {
+            "number": 39,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s3-g1",
+        "section": 3,
+        "title": "問題 1",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "answer": 4
+          },
+          {
+            "number": 3,
+            "answer": 1
+          },
+          {
+            "number": 4,
+            "answer": 2
+          },
+          {
+            "number": 5,
+            "answer": 3
+          },
+          {
+            "number": 6,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s3-g2",
+        "section": 3,
+        "title": "問題 2",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 3
+          },
+          {
+            "number": 2,
+            "answer": 1
+          },
+          {
+            "number": 3,
+            "answer": 4
+          },
+          {
+            "number": 4,
+            "answer": 2
+          },
+          {
+            "number": 5,
+            "answer": 4
+          },
+          {
+            "number": 6,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s3-g3",
+        "section": 3,
+        "title": "問題 3",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "answer": 2
+          },
+          {
+            "number": 3,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s3-g4",
+        "section": 3,
+        "title": "問題 4",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "answer": 3
+          },
+          {
+            "number": 3,
+            "answer": 2
+          },
+          {
+            "number": 4,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s3-g5",
+        "section": 3,
+        "title": "問題 5",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 3
+          },
+          {
+            "number": 2,
+            "answer": 1
+          },
+          {
+            "number": 3,
+            "answer": 3
+          },
+          {
+            "number": 4,
+            "answer": 2
+          },
+          {
+            "number": 5,
+            "answer": 2
+          },
+          {
+            "number": 6,
+            "answer": 1
+          },
+          {
+            "number": 7,
+            "answer": 3
+          },
+          {
+            "number": 8,
+            "answer": 2
+          }
+        ]
+      }
+    ],
+    "count": 99
+  },
+  {
+    "id": "jlpt-2012-n2",
+    "year": 2012,
+    "level": "N2",
+    "sourceUrl": "https://www.jlpt.jp/samples/sample2012/pdf/N2answer.pdf",
+    "sha256": "788125e58ad0f1a2e9e8ff5d1452247b9e5799c1ddf10ea55073150647c038a2",
+    "extractedAt": "2026-10-20T12:45:42.476Z",
+    "groups": [
+      {
+        "id": "s1-g1",
+        "section": 1,
+        "title": "問題 1",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "answer": 3
+          },
+          {
+            "number": 3,
+            "answer": 1
+          },
+          {
+            "number": 4,
+            "answer": 4
+          },
+          {
+            "number": 5,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s1-g2",
+        "section": 1,
+        "title": "問題 2",
+        "answers": [
+          {
+            "number": 6,
+            "answer": 3
+          },
+          {
+            "number": 7,
+            "answer": 2
+          },
+          {
+            "number": 8,
+            "answer": 1
+          },
+          {
+            "number": 9,
+            "answer": 4
+          },
+          {
+            "number": 10,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s1-g3",
+        "section": 1,
+        "title": "問題 3",
+        "answers": [
+          {
+            "number": 11,
+            "answer": 1
+          },
+          {
+            "number": 12,
+            "answer": 2
+          },
+          {
+            "number": 13,
+            "answer": 1
+          },
+          {
+            "number": 14,
+            "answer": 4
+          },
+          {
+            "number": 15,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s1-g4",
+        "section": 1,
+        "title": "問題 4",
+        "answers": [
+          {
+            "number": 16,
+            "answer": 4
+          },
+          {
+            "number": 17,
+            "answer": 4
+          },
+          {
+            "number": 18,
+            "answer": 1
+          },
+          {
+            "number": 19,
+            "answer": 2
+          },
+          {
+            "number": 20,
+            "answer": 1
+          },
+          {
+            "number": 21,
+            "answer": 1
+          },
+          {
+            "number": 22,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s1-g5",
+        "section": 1,
+        "title": "問題 5",
+        "answers": [
+          {
+            "number": 23,
+            "answer": 3
+          },
+          {
+            "number": 24,
+            "answer": 4
+          },
+          {
+            "number": 25,
+            "answer": 1
+          },
+          {
+            "number": 26,
+            "answer": 3
+          },
+          {
+            "number": 27,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s1-g6",
+        "section": 1,
+        "title": "問題 6",
+        "answers": [
+          {
+            "number": 28,
+            "answer": 4
+          },
+          {
+            "number": 29,
+            "answer": 3
+          },
+          {
+            "number": 30,
+            "answer": 3
+          },
+          {
+            "number": 31,
+            "answer": 2
+          },
+          {
+            "number": 32,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s1-g7",
+        "section": 1,
+        "title": "問題 7",
+        "answers": [
+          {
+            "number": 33,
+            "answer": 3
+          },
+          {
+            "number": 34,
+            "answer": 2
+          },
+          {
+            "number": 35,
+            "answer": 4
+          },
+          {
+            "number": 36,
+            "answer": 4
+          },
+          {
+            "number": 37,
+            "answer": 1
+          },
+          {
+            "number": 38,
+            "answer": 3
+          },
+          {
+            "number": 39,
+            "answer": 3
+          },
+          {
+            "number": 40,
+            "answer": 3
+          },
+          {
+            "number": 41,
+            "answer": 1
+          },
+          {
+            "number": 42,
+            "answer": 2
+          },
+          {
+            "number": 43,
+            "answer": 2
+          },
+          {
+            "number": 44,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s1-g8",
+        "section": 1,
+        "title": "問題 8",
+        "answers": [
+          {
+            "number": 45,
+            "answer": 2
+          },
+          {
+            "number": 46,
+            "answer": 1
+          },
+          {
+            "number": 47,
+            "answer": 4
+          },
+          {
+            "number": 48,
+            "answer": 3
+          },
+          {
+            "number": 49,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s1-g9",
+        "section": 1,
+        "title": "問題 9",
+        "answers": [
+          {
+            "number": 50,
+            "answer": 2
+          },
+          {
+            "number": 51,
+            "answer": 4
+          },
+          {
+            "number": 52,
+            "answer": 1
+          },
+          {
+            "number": 53,
+            "answer": 3
+          },
+          {
+            "number": 54,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s1-g10",
+        "section": 1,
+        "title": "問題 10",
+        "answers": [
+          {
+            "number": 55,
+            "answer": 3
+          },
+          {
+            "number": 56,
+            "answer": 2
+          },
+          {
+            "number": 57,
+            "answer": 2
+          },
+          {
+            "number": 58,
+            "answer": 1
+          },
+          {
+            "number": 59,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s1-g11",
+        "section": 1,
+        "title": "問題 11",
+        "answers": [
+          {
+            "number": 60,
+            "answer": 3
+          },
+          {
+            "number": 61,
+            "answer": 4
+          },
+          {
+            "number": 62,
+            "answer": 4
+          },
+          {
+            "number": 63,
+            "answer": 3
+          },
+          {
+            "number": 64,
+            "answer": 1
+          },
+          {
+            "number": 65,
+            "answer": 4
+          },
+          {
+            "number": 66,
+            "answer": 3
+          },
+          {
+            "number": 67,
+            "answer": 2
+          },
+          {
+            "number": 68,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s1-g12",
+        "section": 1,
+        "title": "問題 12",
+        "answers": [
+          {
+            "number": 69,
+            "answer": 1
+          },
+          {
+            "number": 70,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s1-g13",
+        "section": 1,
+        "title": "問題 13",
+        "answers": [
+          {
+            "number": 71,
+            "answer": 2
+          },
+          {
+            "number": 72,
+            "answer": 4
+          },
+          {
+            "number": 73,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s1-g14",
+        "section": 1,
+        "title": "問題 14",
+        "answers": [
+          {
+            "number": 74,
+            "answer": 4
+          },
+          {
+            "number": 75,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s2-g1",
+        "section": 2,
+        "title": "問題 1",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "answer": 3
+          },
+          {
+            "number": 3,
+            "answer": 3
+          },
+          {
+            "number": 4,
+            "answer": 2
+          },
+          {
+            "number": 5,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s2-g2",
+        "section": 2,
+        "title": "問題 2",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "answer": 3
+          },
+          {
+            "number": 3,
+            "answer": 4
+          },
+          {
+            "number": 4,
+            "answer": 2
+          },
+          {
+            "number": 5,
+            "answer": 3
+          },
+          {
+            "number": 6,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s2-g3",
+        "section": 2,
+        "title": "問題 3",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 1
+          },
+          {
+            "number": 2,
+            "answer": 4
+          },
+          {
+            "number": 3,
+            "answer": 3
+          },
+          {
+            "number": 4,
+            "answer": 1
+          },
+          {
+            "number": 5,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s2-g4",
+        "section": 2,
+        "title": "問題 4",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 3
+          },
+          {
+            "number": 2,
+            "answer": 1
+          },
+          {
+            "number": 3,
+            "answer": 3
+          },
+          {
+            "number": 4,
+            "answer": 1
+          },
+          {
+            "number": 5,
+            "answer": 1
+          },
+          {
+            "number": 6,
+            "answer": 3
+          },
+          {
+            "number": 7,
+            "answer": 3
+          },
+          {
+            "number": 8,
+            "answer": 2
+          },
+          {
+            "number": 9,
+            "answer": 3
+          },
+          {
+            "number": 10,
+            "answer": 1
+          },
+          {
+            "number": 11,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s2-g5",
+        "section": 2,
+        "title": "問題 5",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 3
+          },
+          {
+            "number": 2,
+            "answer": 4
+          },
+          {
+            "number": "3.1",
+            "answer": 1
+          },
+          {
+            "number": "3.2",
+            "answer": 3
+          }
+        ]
+      }
+    ],
+    "count": 106
+  },
+  {
+    "id": "jlpt-2012-n1",
+    "year": 2012,
+    "level": "N1",
+    "sourceUrl": "https://www.jlpt.jp/samples/sample2012/pdf/N1answer.pdf",
+    "sha256": "472c8d77fa193d5a4dea1c2ce2da34a76ef94509c982d4d14d4d52e6d32f147d",
+    "extractedAt": "2026-10-20T12:45:42.492Z",
+    "groups": [
+      {
+        "id": "s1-g1",
+        "section": 1,
+        "title": "問題 1",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 3
+          },
+          {
+            "number": 2,
+            "answer": 1
+          },
+          {
+            "number": 3,
+            "answer": 2
+          },
+          {
+            "number": 4,
+            "answer": 2
+          },
+          {
+            "number": 5,
+            "answer": 3
+          },
+          {
+            "number": 6,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s1-g2",
+        "section": 1,
+        "title": "問題 2",
+        "answers": [
+          {
+            "number": 7,
+            "answer": 3
+          },
+          {
+            "number": 8,
+            "answer": 2
+          },
+          {
+            "number": 9,
+            "answer": 1
+          },
+          {
+            "number": 10,
+            "answer": 4
+          },
+          {
+            "number": 11,
+            "answer": 3
+          },
+          {
+            "number": 12,
+            "answer": 2
+          },
+          {
+            "number": 13,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s1-g3",
+        "section": 1,
+        "title": "問題 3",
+        "answers": [
+          {
+            "number": 14,
+            "answer": 4
+          },
+          {
+            "number": 15,
+            "answer": 1
+          },
+          {
+            "number": 16,
+            "answer": 4
+          },
+          {
+            "number": 17,
+            "answer": 1
+          },
+          {
+            "number": 18,
+            "answer": 4
+          },
+          {
+            "number": 19,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s1-g4",
+        "section": 1,
+        "title": "問題 4",
+        "answers": [
+          {
+            "number": 20,
+            "answer": 1
+          },
+          {
+            "number": 21,
+            "answer": 3
+          },
+          {
+            "number": 22,
+            "answer": 4
+          },
+          {
+            "number": 23,
+            "answer": 1
+          },
+          {
+            "number": 24,
+            "answer": 2
+          },
+          {
+            "number": 25,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s1-g5",
+        "section": 1,
+        "title": "問題 5",
+        "answers": [
+          {
+            "number": 26,
+            "answer": 4
+          },
+          {
+            "number": 27,
+            "answer": 1
+          },
+          {
+            "number": 28,
+            "answer": 2
+          },
+          {
+            "number": 29,
+            "answer": 4
+          },
+          {
+            "number": 30,
+            "answer": 2
+          },
+          {
+            "number": 31,
+            "answer": 3
+          },
+          {
+            "number": 32,
+            "answer": 2
+          },
+          {
+            "number": 33,
+            "answer": 4
+          },
+          {
+            "number": 34,
+            "answer": 4
+          },
+          {
+            "number": 35,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s1-g6",
+        "section": 1,
+        "title": "問題 6",
+        "answers": [
+          {
+            "number": 36,
+            "answer": 1
+          },
+          {
+            "number": 37,
+            "answer": 1
+          },
+          {
+            "number": 38,
+            "answer": 4
+          },
+          {
+            "number": 39,
+            "answer": 2
+          },
+          {
+            "number": 40,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s1-g7",
+        "section": 1,
+        "title": "問題 7",
+        "answers": [
+          {
+            "number": 41,
+            "answer": 3
+          },
+          {
+            "number": 42,
+            "answer": 2
+          },
+          {
+            "number": 43,
+            "answer": 4
+          },
+          {
+            "number": 44,
+            "answer": 1
+          },
+          {
+            "number": 45,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s1-g8",
+        "section": 1,
+        "title": "問題 8",
+        "answers": [
+          {
+            "number": 46,
+            "answer": 2
+          },
+          {
+            "number": 47,
+            "answer": 4
+          },
+          {
+            "number": 48,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s1-g9",
+        "section": 1,
+        "title": "問題 9",
+        "answers": [
+          {
+            "number": 49,
+            "answer": 4
+          },
+          {
+            "number": 50,
+            "answer": 1
+          },
+          {
+            "number": 51,
+            "answer": 3
+          },
+          {
+            "number": 52,
+            "answer": 2
+          },
+          {
+            "number": 53,
+            "answer": 1
+          },
+          {
+            "number": 54,
+            "answer": 2
+          },
+          {
+            "number": 55,
+            "answer": 3
+          },
+          {
+            "number": 56,
+            "answer": 3
+          },
+          {
+            "number": 57,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s1-g10",
+        "section": 1,
+        "title": "問題 10",
+        "answers": [
+          {
+            "number": 58,
+            "answer": 1
+          },
+          {
+            "number": 59,
+            "answer": 1
+          },
+          {
+            "number": 60,
+            "answer": 2
+          },
+          {
+            "number": 61,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s1-g11",
+        "section": 1,
+        "title": "問題 11",
+        "answers": [
+          {
+            "number": 62,
+            "answer": 3
+          },
+          {
+            "number": 63,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s1-g12",
+        "section": 1,
+        "title": "問題 12",
+        "answers": [
+          {
+            "number": 64,
+            "answer": 4
+          },
+          {
+            "number": 65,
+            "answer": 1
+          },
+          {
+            "number": 66,
+            "answer": 4
+          },
+          {
+            "number": 67,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s1-g13",
+        "section": 1,
+        "title": "問題 13",
+        "answers": [
+          {
+            "number": 68,
+            "answer": 4
+          },
+          {
+            "number": 69,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s2-g1",
+        "section": 2,
+        "title": "問題 1",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 3
+          },
+          {
+            "number": 2,
+            "answer": 4
+          },
+          {
+            "number": 3,
+            "answer": 4
+          },
+          {
+            "number": 4,
+            "answer": 1
+          },
+          {
+            "number": 5,
+            "answer": 3
+          },
+          {
+            "number": 6,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s2-g2",
+        "section": 2,
+        "title": "問題 2",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 4
+          },
+          {
+            "number": 2,
+            "answer": 2
+          },
+          {
+            "number": 3,
+            "answer": 3
+          },
+          {
+            "number": 4,
+            "answer": 3
+          },
+          {
+            "number": 5,
+            "answer": 1
+          },
+          {
+            "number": 6,
+            "answer": 3
+          },
+          {
+            "number": 7,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s2-g3",
+        "section": 2,
+        "title": "問題 3",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "answer": 1
+          },
+          {
+            "number": 3,
+            "answer": 3
+          },
+          {
+            "number": 4,
+            "answer": 2
+          },
+          {
+            "number": 5,
+            "answer": 2
+          },
+          {
+            "number": 6,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s2-g4",
+        "section": 2,
+        "title": "問題 4",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 3
+          },
+          {
+            "number": 2,
+            "answer": 2
+          },
+          {
+            "number": 3,
+            "answer": 2
+          },
+          {
+            "number": 4,
+            "answer": 3
+          },
+          {
+            "number": 5,
+            "answer": 2
+          },
+          {
+            "number": 6,
+            "answer": 3
+          },
+          {
+            "number": 7,
+            "answer": 1
+          },
+          {
+            "number": 8,
+            "answer": 3
+          },
+          {
+            "number": 9,
+            "answer": 1
+          },
+          {
+            "number": 10,
+            "answer": 2
+          },
+          {
+            "number": 11,
+            "answer": 2
+          },
+          {
+            "number": 12,
+            "answer": 1
+          },
+          {
+            "number": 13,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s2-g5",
+        "section": 2,
+        "title": "問題 5",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "answer": 2
+          },
+          {
+            "number": "3.1",
+            "answer": 1
+          },
+          {
+            "number": "3.2",
+            "answer": 4
+          }
+        ]
+      }
+    ],
+    "count": 105
+  },
+  {
+    "id": "jlpt-2018-n5",
+    "year": 2018,
+    "level": "N5",
+    "sourceUrl": "https://www.jlpt.jp/samples/sample2018/pdf/N5answer.pdf",
+    "sha256": "7cf913bf1ed87c90ed7120319a171ca79cf4ab164a3b1aff74c461f9aa7857c4",
+    "extractedAt": "2026-10-20T12:45:42.506Z",
+    "groups": [
+      {
+        "id": "s1-g1",
+        "section": 1,
+        "title": "問題 1",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 4
+          },
+          {
+            "number": 2,
+            "answer": 1
+          },
+          {
+            "number": 3,
+            "answer": 3
+          },
+          {
+            "number": 4,
+            "answer": 1
+          },
+          {
+            "number": 5,
+            "answer": 3
+          },
+          {
+            "number": 6,
+            "answer": 4
+          },
+          {
+            "number": 7,
+            "answer": 1
+          },
+          {
+            "number": 8,
+            "answer": 4
+          },
+          {
+            "number": 9,
+            "answer": 2
+          },
+          {
+            "number": 10,
+            "answer": 3
+          },
+          {
+            "number": 11,
+            "answer": 2
+          },
+          {
+            "number": 12,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s1-g2",
+        "section": 1,
+        "title": "問題 2",
+        "answers": [
+          {
+            "number": 13,
+            "answer": 4
+          },
+          {
+            "number": 14,
+            "answer": 3
+          },
+          {
+            "number": 15,
+            "answer": 2
+          },
+          {
+            "number": 16,
+            "answer": 1
+          },
+          {
+            "number": 17,
+            "answer": 1
+          },
+          {
+            "number": 18,
+            "answer": 4
+          },
+          {
+            "number": 19,
+            "answer": 3
+          },
+          {
+            "number": 20,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s1-g3",
+        "section": 1,
+        "title": "問題 3",
+        "answers": [
+          {
+            "number": 21,
+            "answer": 4
+          },
+          {
+            "number": 22,
+            "answer": 4
+          },
+          {
+            "number": 23,
+            "answer": 3
+          },
+          {
+            "number": 24,
+            "answer": 1
+          },
+          {
+            "number": 25,
+            "answer": 2
+          },
+          {
+            "number": 26,
+            "answer": 1
+          },
+          {
+            "number": 27,
+            "answer": 2
+          },
+          {
+            "number": 28,
+            "answer": 3
+          },
+          {
+            "number": 29,
+            "answer": 4
+          },
+          {
+            "number": 30,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s1-g4",
+        "section": 1,
+        "title": "問題 4",
+        "answers": [
+          {
+            "number": 31,
+            "answer": 2
+          },
+          {
+            "number": 32,
+            "answer": 1
+          },
+          {
+            "number": 33,
+            "answer": 3
+          },
+          {
+            "number": 34,
+            "answer": 2
+          },
+          {
+            "number": 35,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s2-g1",
+        "section": 2,
+        "title": "問題 1",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "answer": 4
+          },
+          {
+            "number": 3,
+            "answer": 1
+          },
+          {
+            "number": 4,
+            "answer": 4
+          },
+          {
+            "number": 5,
+            "answer": 2
+          },
+          {
+            "number": 6,
+            "answer": 3
+          },
+          {
+            "number": 7,
+            "answer": 1
+          },
+          {
+            "number": 8,
+            "answer": 3
+          },
+          {
+            "number": 9,
+            "answer": 1
+          },
+          {
+            "number": 10,
+            "answer": 2
+          },
+          {
+            "number": 11,
+            "answer": 4
+          },
+          {
+            "number": 12,
+            "answer": 3
+          },
+          {
+            "number": 13,
+            "answer": 2
+          },
+          {
+            "number": 14,
+            "answer": 4
+          },
+          {
+            "number": 15,
+            "answer": 3
+          },
+          {
+            "number": 16,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s2-g2",
+        "section": 2,
+        "title": "問題 2",
+        "answers": [
+          {
+            "number": 17,
+            "answer": 4
+          },
+          {
+            "number": 18,
+            "answer": 2
+          },
+          {
+            "number": 19,
+            "answer": 3
+          },
+          {
+            "number": 20,
+            "answer": 2
+          },
+          {
+            "number": 21,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s2-g3",
+        "section": 2,
+        "title": "問題 3",
+        "answers": [
+          {
+            "number": 22,
+            "answer": 2
+          },
+          {
+            "number": 23,
+            "answer": 1
+          },
+          {
+            "number": 24,
+            "answer": 4
+          },
+          {
+            "number": 25,
+            "answer": 3
+          },
+          {
+            "number": 26,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s2-g4",
+        "section": 2,
+        "title": "問題 4",
+        "answers": [
+          {
+            "number": 27,
+            "answer": 3
+          },
+          {
+            "number": 28,
+            "answer": 2
+          },
+          {
+            "number": 29,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s2-g5",
+        "section": 2,
+        "title": "問題 5",
+        "answers": [
+          {
+            "number": 30,
+            "answer": 2
+          },
+          {
+            "number": 31,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s2-g6",
+        "section": 2,
+        "title": "問題 6",
+        "answers": [
+          {
+            "number": 32,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s3-g1",
+        "section": 3,
+        "title": "問題 1",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 3
+          },
+          {
+            "number": 2,
+            "answer": 1
+          },
+          {
+            "number": 3,
+            "answer": 4
+          },
+          {
+            "number": 4,
+            "answer": 2
+          },
+          {
+            "number": 5,
+            "answer": 1
+          },
+          {
+            "number": 6,
+            "answer": 4
+          },
+          {
+            "number": 7,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s3-g2",
+        "section": 3,
+        "title": "問題 2",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 4
+          },
+          {
+            "number": 2,
+            "answer": 1
+          },
+          {
+            "number": 3,
+            "answer": 3
+          },
+          {
+            "number": 4,
+            "answer": 1
+          },
+          {
+            "number": 5,
+            "answer": 2
+          },
+          {
+            "number": 6,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s3-g3",
+        "section": 3,
+        "title": "問題 3",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 3
+          },
+          {
+            "number": 2,
+            "answer": 3
+          },
+          {
+            "number": 3,
+            "answer": 1
+          },
+          {
+            "number": 4,
+            "answer": 2
+          },
+          {
+            "number": 5,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s3-g4",
+        "section": 3,
+        "title": "問題 4",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 1
+          },
+          {
+            "number": 2,
+            "answer": 3
+          },
+          {
+            "number": 3,
+            "answer": 3
+          },
+          {
+            "number": 4,
+            "answer": 2
+          },
+          {
+            "number": 5,
+            "answer": 1
+          },
+          {
+            "number": 6,
+            "answer": 2
+          }
+        ]
+      }
+    ],
+    "count": 91
+  },
+  {
+    "id": "jlpt-2018-n4",
+    "year": 2018,
+    "level": "N4",
+    "sourceUrl": "https://www.jlpt.jp/samples/sample2018/pdf/N4answer.pdf",
+    "sha256": "72b4e72cab02780f82653a3e1f08766f11ce698f77df8557d7971a2f48f452c1",
+    "extractedAt": "2026-10-20T12:45:42.519Z",
+    "groups": [
+      {
+        "id": "s1-g1",
+        "section": 1,
+        "title": "問題 1",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 3
+          },
+          {
+            "number": 2,
+            "answer": 4
+          },
+          {
+            "number": 3,
+            "answer": 1
+          },
+          {
+            "number": 4,
+            "answer": 2
+          },
+          {
+            "number": 5,
+            "answer": 4
+          },
+          {
+            "number": 6,
+            "answer": 3
+          },
+          {
+            "number": 7,
+            "answer": 4
+          },
+          {
+            "number": 8,
+            "answer": 2
+          },
+          {
+            "number": 9,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s1-g2",
+        "section": 1,
+        "title": "問題 2",
+        "answers": [
+          {
+            "number": 10,
+            "answer": 2
+          },
+          {
+            "number": 11,
+            "answer": 3
+          },
+          {
+            "number": 12,
+            "answer": 4
+          },
+          {
+            "number": 13,
+            "answer": 1
+          },
+          {
+            "number": 14,
+            "answer": 3
+          },
+          {
+            "number": 15,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s1-g3",
+        "section": 1,
+        "title": "問題 3",
+        "answers": [
+          {
+            "number": 16,
+            "answer": 1
+          },
+          {
+            "number": 17,
+            "answer": 2
+          },
+          {
+            "number": 18,
+            "answer": 2
+          },
+          {
+            "number": 19,
+            "answer": 3
+          },
+          {
+            "number": 20,
+            "answer": 2
+          },
+          {
+            "number": 21,
+            "answer": 1
+          },
+          {
+            "number": 22,
+            "answer": 4
+          },
+          {
+            "number": 23,
+            "answer": 3
+          },
+          {
+            "number": 24,
+            "answer": 4
+          },
+          {
+            "number": 25,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s1-g4",
+        "section": 1,
+        "title": "問題 4",
+        "answers": [
+          {
+            "number": 26,
+            "answer": 2
+          },
+          {
+            "number": 27,
+            "answer": 2
+          },
+          {
+            "number": 28,
+            "answer": 4
+          },
+          {
+            "number": 29,
+            "answer": 1
+          },
+          {
+            "number": 30,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s1-g5",
+        "section": 1,
+        "title": "問題 5",
+        "answers": [
+          {
+            "number": 31,
+            "answer": 3
+          },
+          {
+            "number": 32,
+            "answer": 1
+          },
+          {
+            "number": 33,
+            "answer": 3
+          },
+          {
+            "number": 34,
+            "answer": 2
+          },
+          {
+            "number": 35,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s2-g1",
+        "section": 2,
+        "title": "問題 1",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 3
+          },
+          {
+            "number": 2,
+            "answer": 4
+          },
+          {
+            "number": 3,
+            "answer": 2
+          },
+          {
+            "number": 4,
+            "answer": 1
+          },
+          {
+            "number": 5,
+            "answer": 4
+          },
+          {
+            "number": 6,
+            "answer": 1
+          },
+          {
+            "number": 7,
+            "answer": 3
+          },
+          {
+            "number": 8,
+            "answer": 4
+          },
+          {
+            "number": 9,
+            "answer": 2
+          },
+          {
+            "number": 10,
+            "answer": 4
+          },
+          {
+            "number": 11,
+            "answer": 3
+          },
+          {
+            "number": 12,
+            "answer": 2
+          },
+          {
+            "number": 13,
+            "answer": 3
+          },
+          {
+            "number": 14,
+            "answer": 1
+          },
+          {
+            "number": 15,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s2-g2",
+        "section": 2,
+        "title": "問題 2",
+        "answers": [
+          {
+            "number": 16,
+            "answer": 1
+          },
+          {
+            "number": 17,
+            "answer": 2
+          },
+          {
+            "number": 18,
+            "answer": 3
+          },
+          {
+            "number": 19,
+            "answer": 1
+          },
+          {
+            "number": 20,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s2-g3",
+        "section": 2,
+        "title": "問題 3",
+        "answers": [
+          {
+            "number": 21,
+            "answer": 3
+          },
+          {
+            "number": 22,
+            "answer": 1
+          },
+          {
+            "number": 23,
+            "answer": 4
+          },
+          {
+            "number": 24,
+            "answer": 2
+          },
+          {
+            "number": 25,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s2-g4",
+        "section": 2,
+        "title": "問題 4",
+        "answers": [
+          {
+            "number": 26,
+            "answer": 4
+          },
+          {
+            "number": 27,
+            "answer": 2
+          },
+          {
+            "number": 28,
+            "answer": 3
+          },
+          {
+            "number": 29,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s2-g5",
+        "section": 2,
+        "title": "問題 5",
+        "answers": [
+          {
+            "number": 30,
+            "answer": 3
+          },
+          {
+            "number": 31,
+            "answer": 1
+          },
+          {
+            "number": 32,
+            "answer": 2
+          },
+          {
+            "number": 33,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s2-g6",
+        "section": 2,
+        "title": "問題 6",
+        "answers": [
+          {
+            "number": 34,
+            "answer": 4
+          },
+          {
+            "number": 35,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s3-g1",
+        "section": 3,
+        "title": "問題 1",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 1
+          },
+          {
+            "number": 2,
+            "answer": 3
+          },
+          {
+            "number": 3,
+            "answer": 2
+          },
+          {
+            "number": 4,
+            "answer": 4
+          },
+          {
+            "number": 5,
+            "answer": 3
+          },
+          {
+            "number": 6,
+            "answer": 3
+          },
+          {
+            "number": 7,
+            "answer": 3
+          },
+          {
+            "number": 8,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s3-g2",
+        "section": 3,
+        "title": "問題 2",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 1
+          },
+          {
+            "number": 2,
+            "answer": 2
+          },
+          {
+            "number": 3,
+            "answer": 4
+          },
+          {
+            "number": 4,
+            "answer": 2
+          },
+          {
+            "number": 5,
+            "answer": 2
+          },
+          {
+            "number": 6,
+            "answer": 4
+          },
+          {
+            "number": 7,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s3-g3",
+        "section": 3,
+        "title": "問題 3",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "answer": 2
+          },
+          {
+            "number": 3,
+            "answer": 1
+          },
+          {
+            "number": 4,
+            "answer": 3
+          },
+          {
+            "number": 5,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s3-g4",
+        "section": 3,
+        "title": "問題 4",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 1
+          },
+          {
+            "number": 2,
+            "answer": 3
+          },
+          {
+            "number": 3,
+            "answer": 3
+          },
+          {
+            "number": 4,
+            "answer": 1
+          },
+          {
+            "number": 5,
+            "answer": 2
+          },
+          {
+            "number": 6,
+            "answer": 3
+          },
+          {
+            "number": 7,
+            "answer": 2
+          },
+          {
+            "number": 8,
+            "answer": 1
+          }
+        ]
+      }
+    ],
+    "count": 98
+  },
+  {
+    "id": "jlpt-2018-n3",
+    "year": 2018,
+    "level": "N3",
+    "sourceUrl": "https://www.jlpt.jp/samples/sample2018/pdf/N3answer.pdf",
+    "sha256": "c4f1acc6b53add298bb28f8f4759e96242516b96546625c49c75d090d0913d2b",
+    "extractedAt": "2026-10-20T12:45:42.532Z",
+    "groups": [
+      {
+        "id": "s1-g1",
+        "section": 1,
+        "title": "問題 1",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 4
+          },
+          {
+            "number": 2,
+            "answer": 2
+          },
+          {
+            "number": 3,
+            "answer": 1
+          },
+          {
+            "number": 4,
+            "answer": 3
+          },
+          {
+            "number": 5,
+            "answer": 2
+          },
+          {
+            "number": 6,
+            "answer": 4
+          },
+          {
+            "number": 7,
+            "answer": 3
+          },
+          {
+            "number": 8,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s1-g2",
+        "section": 1,
+        "title": "問題 2",
+        "answers": [
+          {
+            "number": 9,
+            "answer": 4
+          },
+          {
+            "number": 10,
+            "answer": 3
+          },
+          {
+            "number": 11,
+            "answer": 3
+          },
+          {
+            "number": 12,
+            "answer": 2
+          },
+          {
+            "number": 13,
+            "answer": 1
+          },
+          {
+            "number": 14,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s1-g3",
+        "section": 1,
+        "title": "問題 3",
+        "answers": [
+          {
+            "number": 15,
+            "answer": 2
+          },
+          {
+            "number": 16,
+            "answer": 4
+          },
+          {
+            "number": 17,
+            "answer": 1
+          },
+          {
+            "number": 18,
+            "answer": 3
+          },
+          {
+            "number": 19,
+            "answer": 1
+          },
+          {
+            "number": 20,
+            "answer": 3
+          },
+          {
+            "number": 21,
+            "answer": 2
+          },
+          {
+            "number": 22,
+            "answer": 4
+          },
+          {
+            "number": 23,
+            "answer": 4
+          },
+          {
+            "number": 24,
+            "answer": 1
+          },
+          {
+            "number": 25,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s1-g4",
+        "section": 1,
+        "title": "問題 4",
+        "answers": [
+          {
+            "number": 26,
+            "answer": 4
+          },
+          {
+            "number": 27,
+            "answer": 1
+          },
+          {
+            "number": 28,
+            "answer": 3
+          },
+          {
+            "number": 29,
+            "answer": 1
+          },
+          {
+            "number": 30,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s1-g5",
+        "section": 1,
+        "title": "問題 5",
+        "answers": [
+          {
+            "number": 31,
+            "answer": 3
+          },
+          {
+            "number": 32,
+            "answer": 2
+          },
+          {
+            "number": 33,
+            "answer": 2
+          },
+          {
+            "number": 34,
+            "answer": 1
+          },
+          {
+            "number": 35,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s2-g1",
+        "section": 2,
+        "title": "問題 1",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "answer": 4
+          },
+          {
+            "number": 3,
+            "answer": 3
+          },
+          {
+            "number": 4,
+            "answer": 1
+          },
+          {
+            "number": 5,
+            "answer": 4
+          },
+          {
+            "number": 6,
+            "answer": 2
+          },
+          {
+            "number": 7,
+            "answer": 3
+          },
+          {
+            "number": 8,
+            "answer": 2
+          },
+          {
+            "number": 9,
+            "answer": 3
+          },
+          {
+            "number": 10,
+            "answer": 1
+          },
+          {
+            "number": 11,
+            "answer": 2
+          },
+          {
+            "number": 12,
+            "answer": 4
+          },
+          {
+            "number": 13,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s2-g2",
+        "section": 2,
+        "title": "問題 2",
+        "answers": [
+          {
+            "number": 14,
+            "answer": 2
+          },
+          {
+            "number": 15,
+            "answer": 4
+          },
+          {
+            "number": 16,
+            "answer": 2
+          },
+          {
+            "number": 17,
+            "answer": 1
+          },
+          {
+            "number": 18,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s2-g3",
+        "section": 2,
+        "title": "問題 3",
+        "answers": [
+          {
+            "number": 19,
+            "answer": 3
+          },
+          {
+            "number": 20,
+            "answer": 4
+          },
+          {
+            "number": 21,
+            "answer": 1
+          },
+          {
+            "number": 22,
+            "answer": 3
+          },
+          {
+            "number": 23,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s2-g4",
+        "section": 2,
+        "title": "問題 4",
+        "answers": [
+          {
+            "number": 24,
+            "answer": 3
+          },
+          {
+            "number": 25,
+            "answer": 2
+          },
+          {
+            "number": 26,
+            "answer": 4
+          },
+          {
+            "number": 27,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s2-g5",
+        "section": 2,
+        "title": "問題 5",
+        "answers": [
+          {
+            "number": 28,
+            "answer": 2
+          },
+          {
+            "number": 29,
+            "answer": 3
+          },
+          {
+            "number": 30,
+            "answer": 4
+          },
+          {
+            "number": 31,
+            "answer": 3
+          },
+          {
+            "number": 32,
+            "answer": 4
+          },
+          {
+            "number": 33,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s2-g6",
+        "section": 2,
+        "title": "問題 6",
+        "answers": [
+          {
+            "number": 34,
+            "answer": 4
+          },
+          {
+            "number": 35,
+            "answer": 4
+          },
+          {
+            "number": 36,
+            "answer": 1
+          },
+          {
+            "number": 37,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s2-g7",
+        "section": 2,
+        "title": "問題 7",
+        "answers": [
+          {
+            "number": 38,
+            "answer": 2
+          },
+          {
+            "number": 39,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s3-g1",
+        "section": 3,
+        "title": "問題 1",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "answer": 3
+          },
+          {
+            "number": 3,
+            "answer": 1
+          },
+          {
+            "number": 4,
+            "answer": 2
+          },
+          {
+            "number": 5,
+            "answer": 1
+          },
+          {
+            "number": 6,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s3-g2",
+        "section": 3,
+        "title": "問題 2",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "answer": 4
+          },
+          {
+            "number": 3,
+            "answer": 1
+          },
+          {
+            "number": 4,
+            "answer": 1
+          },
+          {
+            "number": 5,
+            "answer": 3
+          },
+          {
+            "number": 6,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s3-g3",
+        "section": 3,
+        "title": "問題 3",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 3
+          },
+          {
+            "number": 2,
+            "answer": 4
+          },
+          {
+            "number": 3,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s3-g4",
+        "section": 3,
+        "title": "問題 4",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 1
+          },
+          {
+            "number": 2,
+            "answer": 2
+          },
+          {
+            "number": 3,
+            "answer": 3
+          },
+          {
+            "number": 4,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s3-g5",
+        "section": 3,
+        "title": "問題 5",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 1
+          },
+          {
+            "number": 2,
+            "answer": 3
+          },
+          {
+            "number": 3,
+            "answer": 2
+          },
+          {
+            "number": 4,
+            "answer": 1
+          },
+          {
+            "number": 5,
+            "answer": 1
+          },
+          {
+            "number": 6,
+            "answer": 3
+          },
+          {
+            "number": 7,
+            "answer": 2
+          },
+          {
+            "number": 8,
+            "answer": 1
+          },
+          {
+            "number": 9,
+            "answer": 2
+          }
+        ]
+      }
+    ],
+    "count": 102
+  },
+  {
+    "id": "jlpt-2018-n2",
+    "year": 2018,
+    "level": "N2",
+    "sourceUrl": "https://www.jlpt.jp/samples/sample2018/pdf/N2answer.pdf",
+    "sha256": "68265ccb1d63179c77809e4d89d787ccaea1bd083e02e1d6e780d2fb92b67cf8",
+    "extractedAt": "2026-10-20T12:45:42.544Z",
+    "groups": [
+      {
+        "id": "s1-g1",
+        "section": 1,
+        "title": "問題 1",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "answer": 4
+          },
+          {
+            "number": 3,
+            "answer": 2
+          },
+          {
+            "number": 4,
+            "answer": 3
+          },
+          {
+            "number": 5,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s1-g2",
+        "section": 1,
+        "title": "問題 2",
+        "answers": [
+          {
+            "number": 6,
+            "answer": 2
+          },
+          {
+            "number": 7,
+            "answer": 3
+          },
+          {
+            "number": 8,
+            "answer": 2
+          },
+          {
+            "number": 9,
+            "answer": 1
+          },
+          {
+            "number": 10,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s1-g3",
+        "section": 1,
+        "title": "問題 3",
+        "answers": [
+          {
+            "number": 11,
+            "answer": 1
+          },
+          {
+            "number": 12,
+            "answer": 3
+          },
+          {
+            "number": 13,
+            "answer": 3
+          },
+          {
+            "number": 14,
+            "answer": 4
+          },
+          {
+            "number": 15,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s1-g4",
+        "section": 1,
+        "title": "問題 4",
+        "answers": [
+          {
+            "number": 16,
+            "answer": 2
+          },
+          {
+            "number": 17,
+            "answer": 1
+          },
+          {
+            "number": 18,
+            "answer": 3
+          },
+          {
+            "number": 19,
+            "answer": 2
+          },
+          {
+            "number": 20,
+            "answer": 3
+          },
+          {
+            "number": 21,
+            "answer": 1
+          },
+          {
+            "number": 22,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s1-g5",
+        "section": 1,
+        "title": "問題 5",
+        "answers": [
+          {
+            "number": 23,
+            "answer": 1
+          },
+          {
+            "number": 24,
+            "answer": 4
+          },
+          {
+            "number": 25,
+            "answer": 3
+          },
+          {
+            "number": 26,
+            "answer": 4
+          },
+          {
+            "number": 27,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s1-g6",
+        "section": 1,
+        "title": "問題 6",
+        "answers": [
+          {
+            "number": 28,
+            "answer": 3
+          },
+          {
+            "number": 29,
+            "answer": 4
+          },
+          {
+            "number": 30,
+            "answer": 1
+          },
+          {
+            "number": 31,
+            "answer": 4
+          },
+          {
+            "number": 32,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s1-g7",
+        "section": 1,
+        "title": "問題 7",
+        "answers": [
+          {
+            "number": 33,
+            "answer": 1
+          },
+          {
+            "number": 34,
+            "answer": 1
+          },
+          {
+            "number": 35,
+            "answer": 2
+          },
+          {
+            "number": 36,
+            "answer": 3
+          },
+          {
+            "number": 37,
+            "answer": 1
+          },
+          {
+            "number": 38,
+            "answer": 4
+          },
+          {
+            "number": 39,
+            "answer": 2
+          },
+          {
+            "number": 40,
+            "answer": 2
+          },
+          {
+            "number": 41,
+            "answer": 3
+          },
+          {
+            "number": 42,
+            "answer": 4
+          },
+          {
+            "number": 43,
+            "answer": 3
+          },
+          {
+            "number": 44,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s1-g8",
+        "section": 1,
+        "title": "問題 8",
+        "answers": [
+          {
+            "number": 45,
+            "answer": 3
+          },
+          {
+            "number": 46,
+            "answer": 4
+          },
+          {
+            "number": 47,
+            "answer": 1
+          },
+          {
+            "number": 48,
+            "answer": 2
+          },
+          {
+            "number": 49,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s1-g9",
+        "section": 1,
+        "title": "問題 9",
+        "answers": [
+          {
+            "number": 50,
+            "answer": 2
+          },
+          {
+            "number": 51,
+            "answer": 2
+          },
+          {
+            "number": 52,
+            "answer": 4
+          },
+          {
+            "number": 53,
+            "answer": 1
+          },
+          {
+            "number": 54,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s1-g10",
+        "section": 1,
+        "title": "問題 10",
+        "answers": [
+          {
+            "number": 55,
+            "answer": 2
+          },
+          {
+            "number": 56,
+            "answer": 3
+          },
+          {
+            "number": 57,
+            "answer": 4
+          },
+          {
+            "number": 58,
+            "answer": 2
+          },
+          {
+            "number": 59,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s1-g11",
+        "section": 1,
+        "title": "問題 11",
+        "answers": [
+          {
+            "number": 60,
+            "answer": 1
+          },
+          {
+            "number": 61,
+            "answer": 3
+          },
+          {
+            "number": 62,
+            "answer": 1
+          },
+          {
+            "number": 63,
+            "answer": 4
+          },
+          {
+            "number": 64,
+            "answer": 1
+          },
+          {
+            "number": 65,
+            "answer": 2
+          },
+          {
+            "number": 66,
+            "answer": 2
+          },
+          {
+            "number": 67,
+            "answer": 3
+          },
+          {
+            "number": 68,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s1-g12",
+        "section": 1,
+        "title": "問題 12",
+        "answers": [
+          {
+            "number": 69,
+            "answer": 4
+          },
+          {
+            "number": 70,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s1-g13",
+        "section": 1,
+        "title": "問題 13",
+        "answers": [
+          {
+            "number": 71,
+            "answer": 2
+          },
+          {
+            "number": 72,
+            "answer": 4
+          },
+          {
+            "number": 73,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s1-g14",
+        "section": 1,
+        "title": "問題 14",
+        "answers": [
+          {
+            "number": 74,
+            "answer": 4
+          },
+          {
+            "number": 75,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s2-g1",
+        "section": 2,
+        "title": "問題 1",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 1
+          },
+          {
+            "number": 2,
+            "answer": 2
+          },
+          {
+            "number": 3,
+            "answer": 2
+          },
+          {
+            "number": 4,
+            "answer": 4
+          },
+          {
+            "number": 5,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s2-g2",
+        "section": 2,
+        "title": "問題 2",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 3
+          },
+          {
+            "number": 2,
+            "answer": 2
+          },
+          {
+            "number": 3,
+            "answer": 1
+          },
+          {
+            "number": 4,
+            "answer": 2
+          },
+          {
+            "number": 5,
+            "answer": 4
+          },
+          {
+            "number": 6,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s2-g3",
+        "section": 2,
+        "title": "問題 3",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "answer": 1
+          },
+          {
+            "number": 3,
+            "answer": 3
+          },
+          {
+            "number": 4,
+            "answer": 1
+          },
+          {
+            "number": 5,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s2-g4",
+        "section": 2,
+        "title": "問題 4",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "answer": 3
+          },
+          {
+            "number": 3,
+            "answer": 2
+          },
+          {
+            "number": 4,
+            "answer": 1
+          },
+          {
+            "number": 5,
+            "answer": 3
+          },
+          {
+            "number": 6,
+            "answer": 1
+          },
+          {
+            "number": 7,
+            "answer": 2
+          },
+          {
+            "number": 8,
+            "answer": 2
+          },
+          {
+            "number": 9,
+            "answer": 2
+          },
+          {
+            "number": 10,
+            "answer": 1
+          },
+          {
+            "number": 11,
+            "answer": 1
+          },
+          {
+            "number": 12,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s2-g5",
+        "section": 2,
+        "title": "問題 5",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 3
+          },
+          {
+            "number": 2,
+            "answer": 1
+          },
+          {
+            "number": "3.1",
+            "answer": 3
+          },
+          {
+            "number": "3.2",
+            "answer": 1
+          }
+        ]
+      }
+    ],
+    "count": 107
+  },
+  {
+    "id": "jlpt-2018-n1",
+    "year": 2018,
+    "level": "N1",
+    "sourceUrl": "https://www.jlpt.jp/samples/sample2018/pdf/N1answer.pdf",
+    "sha256": "0c0e59695dd00bf0a05f2fbaa1bac0f164eb9bf5e5d242a39383febeda2c99c3",
+    "extractedAt": "2026-10-20T12:45:44.878Z",
+    "groups": [
+      {
+        "id": "s1-g1",
+        "section": 1,
+        "title": "問題 1",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 1
+          },
+          {
+            "number": 2,
+            "answer": 2
+          },
+          {
+            "number": 3,
+            "answer": 3
+          },
+          {
+            "number": 4,
+            "answer": 1
+          },
+          {
+            "number": 5,
+            "answer": 4
+          },
+          {
+            "number": 6,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s1-g2",
+        "section": 1,
+        "title": "問題 2",
+        "answers": [
+          {
+            "number": 7,
+            "answer": 2
+          },
+          {
+            "number": 8,
+            "answer": 1
+          },
+          {
+            "number": 9,
+            "answer": 3
+          },
+          {
+            "number": 10,
+            "answer": 1
+          },
+          {
+            "number": 11,
+            "answer": 2
+          },
+          {
+            "number": 12,
+            "answer": 4
+          },
+          {
+            "number": 13,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s1-g3",
+        "section": 1,
+        "title": "問題 3",
+        "answers": [
+          {
+            "number": 14,
+            "answer": 4
+          },
+          {
+            "number": 15,
+            "answer": 1
+          },
+          {
+            "number": 16,
+            "answer": 4
+          },
+          {
+            "number": 17,
+            "answer": 3
+          },
+          {
+            "number": 18,
+            "answer": 2
+          },
+          {
+            "number": 19,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s1-g4",
+        "section": 1,
+        "title": "問題 4",
+        "answers": [
+          {
+            "number": 20,
+            "answer": 1
+          },
+          {
+            "number": 21,
+            "answer": 4
+          },
+          {
+            "number": 22,
+            "answer": 3
+          },
+          {
+            "number": 23,
+            "answer": 2
+          },
+          {
+            "number": 24,
+            "answer": 1
+          },
+          {
+            "number": 25,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s1-g5",
+        "section": 1,
+        "title": "問題 5",
+        "answers": [
+          {
+            "number": 26,
+            "answer": 4
+          },
+          {
+            "number": 27,
+            "answer": 2
+          },
+          {
+            "number": 28,
+            "answer": 3
+          },
+          {
+            "number": 29,
+            "answer": 1
+          },
+          {
+            "number": 30,
+            "answer": 3
+          },
+          {
+            "number": 31,
+            "answer": 3
+          },
+          {
+            "number": 32,
+            "answer": 4
+          },
+          {
+            "number": 33,
+            "answer": 2
+          },
+          {
+            "number": 34,
+            "answer": 1
+          },
+          {
+            "number": 35,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s1-g6",
+        "section": 1,
+        "title": "問題 6",
+        "answers": [
+          {
+            "number": 36,
+            "answer": 2
+          },
+          {
+            "number": 37,
+            "answer": 1
+          },
+          {
+            "number": 38,
+            "answer": 4
+          },
+          {
+            "number": 39,
+            "answer": 3
+          },
+          {
+            "number": 40,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s1-g7",
+        "section": 1,
+        "title": "問題 7",
+        "answers": [
+          {
+            "number": 41,
+            "answer": 2
+          },
+          {
+            "number": 42,
+            "answer": 1
+          },
+          {
+            "number": 43,
+            "answer": 1
+          },
+          {
+            "number": 44,
+            "answer": 3
+          },
+          {
+            "number": 45,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s1-g8",
+        "section": 1,
+        "title": "問題 8",
+        "answers": [
+          {
+            "number": 46,
+            "answer": 3
+          },
+          {
+            "number": 47,
+            "answer": 2
+          },
+          {
+            "number": 48,
+            "answer": 3
+          },
+          {
+            "number": 49,
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "id": "s1-g9",
+        "section": 1,
+        "title": "問題 9",
+        "answers": [
+          {
+            "number": 50,
+            "answer": 3
+          },
+          {
+            "number": 51,
+            "answer": 4
+          },
+          {
+            "number": 52,
+            "answer": 2
+          },
+          {
+            "number": 53,
+            "answer": 2
+          },
+          {
+            "number": 54,
+            "answer": 1
+          },
+          {
+            "number": 55,
+            "answer": 4
+          },
+          {
+            "number": 56,
+            "answer": 2
+          },
+          {
+            "number": 57,
+            "answer": 3
+          },
+          {
+            "number": 58,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s1-g10",
+        "section": 1,
+        "title": "問題 10",
+        "answers": [
+          {
+            "number": 59,
+            "answer": 4
+          },
+          {
+            "number": 60,
+            "answer": 2
+          },
+          {
+            "number": 61,
+            "answer": 1
+          },
+          {
+            "number": 62,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s1-g11",
+        "section": 1,
+        "title": "問題 11",
+        "answers": [
+          {
+            "number": 63,
+            "answer": 3
+          },
+          {
+            "number": 64,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s1-g12",
+        "section": 1,
+        "title": "問題 12",
+        "answers": [
+          {
+            "number": 65,
+            "answer": 2
+          },
+          {
+            "number": 66,
+            "answer": 1
+          },
+          {
+            "number": 67,
+            "answer": 4
+          },
+          {
+            "number": 68,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s1-g13",
+        "section": 1,
+        "title": "問題 13",
+        "answers": [
+          {
+            "number": 69,
+            "answer": 1
+          },
+          {
+            "number": 70,
+            "answer": 4
+          }
+        ]
+      },
+      {
+        "id": "s2-g1",
+        "section": 2,
+        "title": "問題 1",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 1
+          },
+          {
+            "number": 2,
+            "answer": 4
+          },
+          {
+            "number": 3,
+            "answer": 2
+          },
+          {
+            "number": 4,
+            "answer": 1
+          },
+          {
+            "number": 5,
+            "answer": 2
+          },
+          {
+            "number": 6,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s2-g2",
+        "section": 2,
+        "title": "問題 2",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "answer": 4
+          },
+          {
+            "number": 3,
+            "answer": 4
+          },
+          {
+            "number": 4,
+            "answer": 3
+          },
+          {
+            "number": 5,
+            "answer": 4
+          },
+          {
+            "number": 6,
+            "answer": 1
+          },
+          {
+            "number": 7,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s2-g3",
+        "section": 2,
+        "title": "問題 3",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "answer": 4
+          },
+          {
+            "number": 3,
+            "answer": 3
+          },
+          {
+            "number": 4,
+            "answer": 3
+          },
+          {
+            "number": 5,
+            "answer": 1
+          },
+          {
+            "number": 6,
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "id": "s2-g4",
+        "section": 2,
+        "title": "問題 4",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "answer": 3
+          },
+          {
+            "number": 3,
+            "answer": 2
+          },
+          {
+            "number": 4,
+            "answer": 3
+          },
+          {
+            "number": 5,
+            "answer": 1
+          },
+          {
+            "number": 6,
+            "answer": 3
+          },
+          {
+            "number": 7,
+            "answer": 3
+          },
+          {
+            "number": 8,
+            "answer": 2
+          },
+          {
+            "number": 9,
+            "answer": 1
+          },
+          {
+            "number": 10,
+            "answer": 2
+          },
+          {
+            "number": 11,
+            "answer": 3
+          },
+          {
+            "number": 12,
+            "answer": 1
+          },
+          {
+            "number": 13,
+            "answer": 2
+          },
+          {
+            "number": 14,
+            "answer": 3
+          }
+        ]
+      },
+      {
+        "id": "s2-g5",
+        "section": 2,
+        "title": "問題 5",
+        "answers": [
+          {
+            "number": 1,
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "answer": 2
+          },
+          {
+            "number": "3.1",
+            "answer": 1
+          },
+          {
+            "number": "3.2",
+            "answer": 2
+          }
+        ]
+      }
+    ],
+    "count": 107
+  }
+]

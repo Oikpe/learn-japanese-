@@ -13,7 +13,7 @@ export function ProgressDetails() {
       <div className="progress-summary">
         <div><strong>{state.activities.length}</strong><span>aktivitas tersimpan</span></div>
         <div><strong>{unique.size}</strong><span>karakter pernah ditulis</span></div>
-        <div><strong>{state.completedLessons.length}/{LESSONS.length}</strong><span>materi awal selesai</span></div>
+        <div><strong>{state.completedLessons.length}/{LESSONS.length}</strong><span>latihan konteks selesai</span></div>
       </div>
       <h3>Lima bidang pembelajaran</h3>
       {SUBJECTS.map(subject => {

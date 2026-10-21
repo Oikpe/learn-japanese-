@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { KANA, LESSONS, WORDS } from "@/lib/content";
 import { addActivity, getDueReviews } from "@/lib/learning";
 import { createId } from "@/lib/id";
@@ -20,6 +20,10 @@ import { SettingsDialog } from "./settings-dialog";
 import { KanaDetails } from "./kana-details";
 import { ProgressDetails } from "./progress-details";
 import { SourceCredits } from "./source-credits";
+import { CorpusProvider } from "./corpus-provider";
+const VideoPage = dynamic(() => import("./video-page").then(module => module.VideoPage), { loading: () => <p className="loading-message">Memuat ruang video…</p> });
+const TestBankPage = dynamic(() => import("./test-bank-page").then(module => module.TestBankPage), { loading: () => <p className="loading-message">Memuat bank latihan…</p> });
+const RoadmapPage = dynamic(() => import("./roadmap-page").then(module => module.RoadmapPage), { loading: () => <p className="loading-message">Memuat roadmap…</p> });
 
 const WritingPad = dynamic(() => import("./writing-pad").then(module => module.WritingPad), {
   loading: () => <p className="loading-message">Menyiapkan ruang tulis…</p>,
@@ -27,6 +31,9 @@ const WritingPad = dynamic(() => import("./writing-pad").then(module => module.W
 const NAVIGATION = [
   { id: "today", title: "Hari ini", icon: "home" },
   { id: "learn", title: "Belajar", icon: "book" },
+  { id: "roadmap", title: "Roadmap", icon: "roadmap" },
+  { id: "video", title: "Video", icon: "video" },
+  { id: "tests", title: "Bank latihan", icon: "test" },
   { id: "review", title: "Review", icon: "repeat" },
   { id: "practice", title: "Praktik", icon: "pen" },
   { id: "library", title: "Pustaka", icon: "library" },
@@ -39,7 +46,7 @@ type Modal =
   | null;
 
 export function LearningApp() {
-  return <LearningProvider><AppShell /></LearningProvider>;
+  return <LearningProvider><CorpusProvider><AppShell /></CorpusProvider></LearningProvider>;
 }
 
 function AppShell() {
@@ -47,6 +54,7 @@ function AppShell() {
   const [page, setPage] = useState<Page>("today");
   const [modal, setModal] = useState<Modal>(null);
   const [writingDirty, setWritingDirty] = useState(false);
+  const mediaDirty = useRef(false);
   const dueCount = ready ? getDueReviews(state).length : 0;
 
   useEffect(() => {
@@ -59,6 +67,7 @@ function AppShell() {
   useEffect(() => {
     function readLocation() {
       const next = window.location.hash.slice(1);
+      if (next !== "video" && mediaDirty.current && !window.confirm("Video atau transkrip belum disimpan. Tinggalkan halaman dan buang perubahan?")) { window.history.replaceState(null, "", "#video"); return; }
       setPage(NAVIGATION.some(item => item.id === next) ? next as Page : "today");
       setModal(null);
     }
@@ -148,6 +157,9 @@ function AppShell() {
             {page === "review" && <ReviewPage openLibrary={() => navigate("library")} />}
             {page === "practice" && <PracticePage openWriting={openWriting} openAttempt={attempt => openWriting(attempt.character, attempt)} openKana={() => navigate("learn")} />}
             {page === "library" && <LibraryPage saveWord={saveWord} />}
+            {page === "video" && <VideoPage onDirtyChange={value => { mediaDirty.current = value; }} />}
+            {page === "tests" && <TestBankPage openLesson={openLesson} />}
+            {page === "roadmap" && <RoadmapPage navigate={navigate} />}
           </>}
           <footer className="main-footer"><span>Ruang kecil untuk belajar, setiap hari.</span><button onClick={() => setModal({ kind: "credits" })}>Tentang versi awal & sumber</button></footer>
         </main>

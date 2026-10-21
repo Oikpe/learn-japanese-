@@ -1,4 +1,30 @@
-# Catatan validasi
+﻿# Catatan validasi
+
+## Persiapan update Vercel, 21 Oktober 2026
+
+- TypeScript, persiapan 17 aset romaji, **32 tes unit**, dan build produksi lulus melalui alur `npm run deploy:check`.
+- **25/25 E2E lulus pada hasil build produksi**, menggunakan `playwright.production.config.ts` dan `next start` di port 3002. Seluruh pemeriksaan browser berjalan pada hasil build, termasuk konteks sentuh yang sebelumnya memakai URL port 3000 secara langsung.
+- Tes review kini menunggu konfirmasi sesi tersimpan sebelum melakukan reload, sehingga tidak berpacu dengan transaksi IndexedDB. Versi pengembangan sebelumnya tidak selalu memperlihatkan masalah urutan tes ini.
+- `prebuild` menyiapkan aset romaji dan menjalankan tes unit secara otomatis. `check` memanfaatkan tahap ini agar tes unit tidak dijalankan dua kali. ZIP source menyertakan konfigurasi pengujian produksi.
+- Enam gambar evaluasi yang sudah di-stage tetap dipertahankan. Belum dilakukan commit, push, atau update Vercel pada sesi persiapan ini. Identitas proyek/URL Vercel belum diperiksa melalui dashboard.
+
+Cara memperbarui proyek yang sudah online: [UPDATE_VERCEL.md](UPDATE_VERCEL.md).
+
+## Revisi 0.4, 21 Oktober 2026
+
+- `npm test`: **32/32 lulus**, termasuk backup roadmap, catatan aktivitas, contoh ungkapan dalam bentuk terkonjugasi, validasi edit waktu, dan ekspor offset.
+- `npm run test:e2e`: **25/25 Chromium lulus** (53,7 detik) pada server pengembangan port 3000. Seluruh alur revisi sebelumnya tetap lulus.
+- `npm run typecheck`: lulus. `npm run build`: lulus, halaman utama diprarender statis.
+- Fitur baru diuji dari antarmuka: checklist dan durasi bertahan setelah reload, tombol membuka N3/Membaca, romaji kamus lokal sungguhan, toggle romaji, simpan ungkapan/contoh ke review, serta kuis.
+- Media diuji dengan WAV dan subtitle deterministik: koreksi tumpang tindih ditolak, batas waktu bisa diubah, sorotan muncul/hilang sesuai posisi dan jeda, serta pemutaran sungguhan 0,5× melewati batas bagian. VTT memuat offset; impor kembali tidak menerapkannya dua kali. Mengganti daftar dengan lebih sedikit cue dan mengganti media menjaga pemutar tetap dapat digunakan.
+- Layout roadmap diperiksa pada lebar 320/390/768/1440 px; seluruh rute lama diperiksa oleh tes regresi. Screenshot desktop/ponsel baru pada `artifacts/revision4-roadmap-*`, `revision4-phrases-desktop.png`, dan `revision4-video-phone.png` telah dilihat.
+- Sumber JLPT, Irodori, dan Marugoto yang digunakan pada roadmap/tips diperiksa ulang. Tidak mengulang pemeriksaan semua 506 tautan lama. Tidak mengulang unduhan/pengujian model Whisper/Kokoro besar dari revisi 0.3. Tes saat ini membuktikan alur dan sinkronisasi berdasarkan timestamp, bukan akurasi transkripsi atau pelafalan.
+
+Rincian perubahan dan batas fitur: [REVISION_04.md](REVISION_04.md). Penyorotan kata demi kata, transkripsi live mikrofon, dan pengujian iPad/Safari fisik belum tersedia.
+
+## Arsip revisi evaluasi 0.3, 20 Oktober 2026
+
+Hasil terbaru: TypeScript, 27 tes unit, 21 tes E2E Chromium, dan build produksi lulus. Semua 506 tautan sumber merespons dengan tipe dokumen yang sesuai. Korpus, kunci workbook, dan 2.383 panduan kanji sudah disertakan. Uji model sungguhan menghasilkan transkrip Jepang dan audio lokal 24 kHz tanpa suara Jepang sistem. Rincian sumber, artefak, batas akurasi, penyimpanan, serta cara mereproduksi tersedia pada [EVALUATION_03.md](EVALUATION_03.md). Bagian-bagian berikut adalah arsip tahap sebelumnya.
 
 ## Tahap deploy dan cadangan, 20 Oktober 2026
 

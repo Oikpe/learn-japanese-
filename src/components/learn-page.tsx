@@ -1,10 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { KANA, KANA_ROWS, LESSONS, SUBJECTS } from "@/lib/content";
 import type { Kana, Script, Subject } from "@/lib/types";
 import { Icon } from "./icon";
 import { useLearning } from "./learning-store";
+import { CurriculumBrowser } from "./curriculum-browser";
+import { LEVELS, type Level } from "@/lib/curriculum";
 
 export function LearnPage({ openKana, openLesson }: { openKana: (character: string) => void; openLesson: (id: string) => void }) {
   const { state } = useLearning();
@@ -12,6 +14,17 @@ export function LearnPage({ openKana, openLesson }: { openKana: (character: stri
   const [script, setScript] = useState<Script>("hiragana");
   const [category, setCategory] = useState<Kana["category"]>("basic");
   const [query, setQuery] = useState("");
+  const [level, setLevel] = useState<Level>("N5");
+  useEffect(() => {
+    try {
+      const selected = window.sessionStorage.getItem("learn-japanese-level");
+      const selectedSubject = window.sessionStorage.getItem("learn-japanese-subject");
+      if (LEVELS.includes(selected as Level)) { setLevel(selected as Level); setSubject("goi"); }
+      if (["kana", "goi", "bunpou", "kanji", "dokkai", "choukai"].includes(selectedSubject ?? "")) setSubject(selectedSubject as Subject);
+      window.sessionStorage.removeItem("learn-japanese-level");
+      window.sessionStorage.removeItem("learn-japanese-subject");
+    } catch {}
+  }, []);
   const practiced = useMemo(() => new Set(state.writing.flatMap(attempt => attempt.cells ? attempt.cells.filter(cell => cell.strokes.length).map(cell => cell.character) : [attempt.character])), [state.writing]);
   const visibleKana = KANA.filter(kana => kana.script === script && kana.category === category && (!query || kana.character.includes(query) || kana.romaji.toLowerCase().includes(query.toLowerCase())));
   const activeSubject = SUBJECTS.find(candidate => candidate.id === subject);
@@ -29,7 +42,13 @@ export function LearnPage({ openKana, openLesson }: { openKana: (character: stri
         }))}</div>{!visibleKana.length && <div className="empty-state"><Icon name="search" size={30}/><h3>Kana belum ditemukan</h3><p>Coba cari bunyi seperti “shi”, atau ubah kelompok huruf.</p></div>}
         <div className="kana-board-footer"><span><span className="small-dot"/>{visibleKana.filter(kana => practiced.has(kana.character)).length} dari {visibleKana.length} huruf pada tampilan ini pernah ditulis</span><span>Panduan: AnimCJK</span></div>
       </section><aside className="learning-aside"><div className="paper-note"><span className="eyebrow">Cara belajar</span><h3>Lihat.<br/>Dengar.<br/>Tulis.</h3><ol><li>Perhatikan bentuk dan urutan goresan.</li><li>Dengarkan bunyinya jika suara Jepang tersedia.</li><li>Jiplak, lalu coba tulis dari ingatan.</li></ol></div><p className="aside-footnote">Tanda centang berarti huruf pernah kamu latih. Coba lagi di hari berikutnya untuk menguatkan ingatan.</p></aside></div>
-    </> : <section className="subject-lesson-section"><div className={`subject-banner ${activeSubject?.color}`}><span lang="ja">{activeSubject?.glyph}</span><div><p className="eyebrow">{activeSubject?.japanese}</p><h2>{activeSubject?.title}</h2><p>{activeSubject?.description}</p></div></div><div className="section-heading"><h2>Materi awal</h2><span>Belajar sesuai ritmemu</span></div>{LESSONS.filter(lesson => lesson.subject === subject).map(lesson => <button className="lesson-list-item" key={lesson.id} onClick={() => openLesson(lesson.id)}><span className={`lesson-status ${state.completedLessons.includes(lesson.id) ? "completed" : ""}`}>{state.completedLessons.includes(lesson.id) ? <Icon name="check"/> : <Icon name="book"/>}</span><span><strong>{lesson.title}</strong><span>{lesson.description}</span></span><span className="lesson-time">± {lesson.minutes} menit</span><Icon name="chevron" size={18}/></button>)}<div className="content-note"><Icon name="leaf" size={22}/><p>Ini koleksi materi awal. Setiap materi berisi penjelasan dan latihan singkat; progres mencatat aktivitas yang benar-benar kamu lakukan.</p></div></section>}
+    </> : <section className="subject-lesson-section">
+      <div className="level-selector" aria-label="Tingkat materi">{LEVELS.map(item => <button key={item} aria-pressed={level === item} onClick={() => setLevel(item)}>{item}</button>)}<span>{activeSubject?.japanese}</span></div>
+      <div className="section-heading"><h2>Pelajaran & latihan konteks</h2><span>{level} · pembahasan Indonesia</span></div>
+      {LESSONS.filter(lesson => lesson.subject === subject && (lesson.level ?? "N5") === level).map(lesson => <button className="lesson-list-item" key={lesson.id} onClick={() => openLesson(lesson.id)}><span className={`lesson-status ${state.completedLessons.includes(lesson.id) ? "completed" : ""}`}>{state.completedLessons.includes(lesson.id) ? <Icon name="check"/> : <Icon name="book"/>}</span><span><strong>{lesson.title}</strong><span>{lesson.description}</span></span><span className="lesson-time">± {lesson.minutes} menit</span><Icon name="chevron" size={18}/></button>)}
+      {(subject === "goi" || subject === "kanji" || subject === "bunpou") && <CurriculumBrowser key={subject + level} kind={subject === "goi" ? "vocab" : subject === "kanji" ? "kanji" : "grammar"} level={level}/>}
+      {(subject === "dokkai" || subject === "choukai") && <p className="source-caption">Teks konteks ditulis untuk aplikasi; bukan salinan soal resmi. Materi membaca dan menyimak melatih teks yang sama. Audio contoh menggunakan suara sintetis Jepang perangkat. Rekaman penutur asli tersedia melalui bank sumber resmi.</p>}
+    </section>}
   </>;
 }
 

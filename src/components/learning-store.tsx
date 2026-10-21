@@ -4,8 +4,12 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { createInitialState } from "@/lib/learning";
 import { readLearningState, writeLearningState } from "@/lib/storage";
 import type { LearningState } from "@/lib/types";
+import type { Vocab } from "@/lib/curriculum";
+import { useJapaneseAudio } from "./use-japanese-audio";
+import { JapaneseAudioSettings } from "./japanese-audio-settings";
+import { Dialog } from "./dialog";
 
-type LearningContext = { state: LearningState; ready: boolean; storageError: string; update: (change: (current: LearningState) => LearningState) => Promise<boolean>; notify: (message: string) => void; speak: (text: string) => boolean };
+type LearningContext = { state: LearningState; ready: boolean; storageError: string; update: (change: (current: LearningState) => LearningState) => Promise<boolean>; notify: (message: string) => void; speak: (text: string, rate?: number) => Promise<boolean>; openAudioSettings: () => void; saveVocabulary: (word: Vocab, example?: string) => Promise<boolean> };
 const LearningContext = createContext<LearningContext | null>(null);
 
 export function LearningProvider({ children }: { children: ReactNode }) {
@@ -22,6 +26,7 @@ export function LearningProvider({ children }: { children: ReactNode }) {
     clearTimeout(timeoutRef.current);
     timeoutRef.current = setTimeout(() => setNotice(""), 6500);
   }, []);
+  const audio = useJapaneseAudio(notify);
 
   useEffect(() => {
     let mounted = true;
@@ -55,21 +60,20 @@ export function LearningProvider({ children }: { children: ReactNode }) {
     return task;
   }, [notify]);
 
-  const speak = useCallback((text: string) => {
-    if (!("speechSynthesis" in window)) { notify("Browser ini belum mendukung pembacaan suara."); return false; }
-    const voice = window.speechSynthesis.getVoices().find(candidate => /^ja(?:-|_)/i.test(candidate.lang));
-    if (!voice) { notify("Suara Jepang belum tersedia. Aktifkan suara bahasa Jepang pada perangkat, lalu coba lagi."); return false; }
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.voice = voice;
-    utterance.lang = "ja-JP";
-    utterance.rate = 0.8;
-    utterance.onerror = () => notify("Audio gagal diputar. Coba lagi atau periksa suara Jepang di perangkat.");
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(utterance);
-    return true;
-  }, [notify]);
+  const saveVocabulary = useCallback(async (word: Vocab, example?: string) => {
+    const id = `corpus-${word.id}`;
+    const now = new Date().toISOString();
+    const saved = await update(current => current.savedWordIds.includes(id) ? current : ({
+      ...current,
+      personalWords: [...current.personalWords.filter(item => item.id !== id), { id, japanese: word.word, reading: word.reading, meaning: word.meanings.join("; ").slice(0, 250), example: example?.slice(0, 500) }],
+      savedWordIds: [...current.savedWordIds, id],
+      reviews: { ...current.reviews, [id]: { wordId: id, dueAt: now, interval: 0, repetitions: 0 } },
+    }));
+    if (saved) notify("Kata dan konteks tersimpan untuk review.");
+    return saved;
+  }, [update, notify]);
 
-  return <LearningContext.Provider value={{ state, ready, storageError, update, notify, speak }}>{children}<div className={`toast ${notice ? "toast-visible" : ""}`} role="status" aria-live="polite">{notice}</div></LearningContext.Provider>;
+  return <LearningContext.Provider value={{ state, ready, storageError, update, notify, speak: audio.speak, openAudioSettings: () => audio.setSetupOpen(true), saveVocabulary }}>{children}{audio.setupOpen && <Dialog title="Audio Jepang" onClose={() => { audio.stop(); audio.setSetupOpen(false); }}><JapaneseAudioSettings audio={audio}/></Dialog>}<div className={`toast ${notice ? "toast-visible" : ""}`} role="status" aria-live="polite">{notice}</div></LearningContext.Provider>;
 }
 
 export function useLearning() {

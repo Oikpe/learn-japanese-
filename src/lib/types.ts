@@ -1,5 +1,5 @@
 export type Subject = "kana" | "goi" | "bunpou" | "kanji" | "dokkai" | "choukai";
-export type Page = "today" | "learn" | "review" | "practice" | "library";
+export type Page = "today" | "learn" | "review" | "practice" | "library" | "video" | "tests" | "roadmap";
 export type Script = "hiragana" | "katakana";
 export type Point = { x: number; y: number; pressure: number; time: number };
 export type Stroke = Point[];
@@ -13,10 +13,11 @@ export type WritingAttempt = {
   createdAt: string;
   mode: "trace" | "copy" | "recall";
 };
-export type Activity = { id: string; title: string; subject: Subject; createdAt: string; correct?: boolean; assisted?: boolean; reviewRating?: "again" | "hard" | "good" };
+export type Activity = { id: string; title: string; subject: Subject; createdAt: string; correct?: boolean; assisted?: boolean; reviewRating?: "again" | "hard" | "good" | "easy" };
 export type ReviewState = { wordId: string; dueAt: string; interval: number; repetitions: number; lastReviewedAt?: string };
 export type PersonalWord = { id: string; japanese: string; reading: string; meaning: string; example?: string };
 export type Preferences = { name: string; minutes: number; showRomaji: boolean; dailyWords: number };
+export type ExamAttempt = { id: string; workbookId: string; answers: Record<string, number>; startedAt: string; submittedAt?: string; score?: number; total: number };
 export type LearningState = {
   version: 1;
   preferences: Preferences;
@@ -27,6 +28,9 @@ export type LearningState = {
   reviews: Record<string, ReviewState>;
   completedLessons: string[];
   lastCharacter: string;
+  mnemonics?: Record<string, string>;
+  examAttempts?: ExamAttempt[];
+  roadmap?: { stage: "foundation" | "N5" | "N4" | "N3" | "N2" | "N1"; checkpoints: string[] };
 };
 export type Kana = { character: string; romaji: string; script: Script; group: string; category: "basic" | "voiced" | "small" };
 export type KanaAsset = {
@@ -52,4 +56,5 @@ export type Lesson = {
   options: string[];
   answer: number;
   feedback: string;
+  level?: "N5" | "N4" | "N3" | "N2" | "N1";
 };

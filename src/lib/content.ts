@@ -1,4 +1,5 @@
 import type { Kana, Lesson, PersonalWord, Script, Subject } from "./types";
+import { CONTEXT_LESSONS } from "./context-lessons.ts";
 
 const rows: [string, string, string, string[], Kana["category"]][] = [
   ["Vokal", "あいうえお", "アイウエオ", ["a", "i", "u", "e", "o"], "basic"],
@@ -72,6 +73,7 @@ export const KANA_EXAMPLES: Record<string, { word: string; reading: string; mean
 };
 
 export const LESSONS: Lesson[] = [
+  ...CONTEXT_LESSONS,
   { id: "goi-greetings", subject: "goi", title: "Sapaan untuk memulai hari", description: "Tiga ungkapan kecil yang sering dipakai.", minutes: 4, japanese: "おはようございます。", reading: "Ohayou gozaimasu.", translation: "Selamat pagi.", explanation: "おはようございます adalah sapaan pagi yang sopan. Kepada teman dekat, bentuk おはよう dapat digunakan. こんにちは digunakan sebagai sapaan pada siang hari; ungkapan ini diakhiri は yang dibaca wa.", question: "Kamu menyapa dosen pada pagi hari. Ungkapan mana yang sesuai?", options: ["おはようございます。", "おやすみなさい。", "さようなら。"], answer: 0, feedback: "おはようございます adalah sapaan pagi yang sopan. おやすみなさい berarti selamat tidur, sedangkan さようなら adalah salam perpisahan." },
   { id: "bunpou-wa", subject: "bunpou", title: "Memperkenalkan diri dengan は", description: "Mulai dari pola A は B です.", minutes: 6, japanese: "私は学生です。", reading: "Watashi wa gakusei desu.", translation: "Saya seorang pelajar / mahasiswa.", explanation: "私 berarti saya. は menandai topik yang sedang dibicarakan dan dibaca wa saat menjadi partikel. 学生 berarti pelajar atau mahasiswa. です menutup pernyataan dengan bentuk sopan. Pola ini dapat digunakan untuk menyatakan identitas atau kategori seseorang.", question: "Lengkapi: 私 ___ 学生です。", options: ["を", "は", "に"], answer: 1, feedback: "は menandai 私 sebagai topik. Pada contoh ini, informasi mengenai topiknya adalah 学生です." },
   { id: "kanji-numbers", subject: "kanji", title: "Tiga kanji pertamamu", description: "Kenali 一, 二, dan 三 dalam kata.", minutes: 5, japanese: "一 ・ 二 ・ 三", reading: "Ichi · ni · san", translation: "Satu · dua · tiga", explanation: "一, 二, dan 三 digunakan untuk bilangan satu, dua, dan tiga. Bacaan kanji bergantung pada kata serta konteksnya. Pada hitungan bilangan ini, bacaannya adalah いち, に, dan さん. Perhatikan bahwa dua dan tiga dibedakan oleh jumlah garisnya.", question: "Kanji mana yang berarti dua?", options: ["三", "一", "二"], answer: 2, feedback: "二 berarti dua dan dibaca に pada hitungan ini. Bacaan yang berbeda dapat muncul ketika kanji menjadi bagian kata lain." },

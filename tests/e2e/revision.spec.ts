@@ -15,6 +15,7 @@ test("picture hotspots, grammar breakdown, and vocabulary save work together", a
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto("/");
+  await page.locator(".scene-disclosure > summary").click();
   await expect(page.getByRole("img", { name: /Ilustrasi kedai Jepang/ })).toBeVisible();
   for (const [name, translation] of [["kucing", "Ada seekor kucing."], ["buku", "Saya membaca buku."], ["nasi / makanan", "Saya makan nasi."], ["air", "Tolong beri saya air."]]) {
     await page.getByRole("button", { name: `Pelajari ${name}`, exact: true }).click();
@@ -82,10 +83,10 @@ test("custom writing validates input, retains unsupported kanji, and does not in
   await page.getByLabel("Atau tulis teksmu sendiri").fill("abc");
   await page.getByRole("button", { name: "Buka buku tulis", exact: true }).click();
   await expect(page.locator(".custom-writing-form").getByRole("alert")).toContainText("Gunakan kana");
-  await page.getByLabel("Atau tulis teksmu sendiri").fill("龍");
+  await page.getByLabel("Atau tulis teksmu sendiri").fill("龘");
   await page.getByRole("button", { name: "Buka buku tulis", exact: true }).click();
   await expect(page.getByText("Belum ada panduan untuk karakter ini.", { exact: false })).toBeVisible();
-  const canvas = page.getByLabel("Area menulis 龍", { exact: true });
+  const canvas = page.getByLabel("Area menulis 龘", { exact: true });
   await drawStroke(page, canvas, [{ x: .2, y: .3 }, { x: .7, y: .8 }]);
   await expect(page.getByRole("button", { name: "Cek goresan", exact: true })).toBeDisabled();
   await page.getByRole("button", { name: "Simpan latihan", exact: true }).click();
@@ -95,6 +96,7 @@ test("custom writing validates input, retains unsupported kanji, and does not in
 test("scene interaction remains usable by keyboard and under reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
+  await page.locator(".scene-disclosure > summary").click();
   const hotspot = page.getByRole("button", { name: "Pelajari kucing", exact: true });
   await hotspot.focus();
   await page.keyboard.press("Enter");

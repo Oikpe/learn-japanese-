@@ -10,7 +10,7 @@ import { Icon } from "./icon";
 const CloudBackup = dynamic(() => import("./cloud-backup").then(module => module.CloudBackup), { ssr: false, loading: () => <p className="small-print">Memuat pengaturan akun…</p> });
 
 export function SettingsDialog({ openCredits }: { openCredits: () => void }) {
-  const { state, update, notify } = useLearning();
+  const { state, update, notify, openAudioSettings } = useLearning();
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
 
@@ -53,6 +53,7 @@ export function SettingsDialog({ openCredits }: { openCredits: () => void }) {
       <button className="secondary-button" onClick={exportData}><Icon name="download" size={17} />Unduh cadangan JSON</button>
       <BackupRestore />
     </section>
+    <section className="settings-section"><h3>Audio pembelajaran</h3><p>Pilih suara Jepang perangkat atau siapkan model suara lokal untuk semua tombol speaker.</p><button className="secondary-button" onClick={openAudioSettings}><Icon name="sound" size={17}/>Atur suara Jepang</button></section>
     <CloudBackup />
     <section className="settings-section"><h3>Tutor AI</h3><p>Belum diaktifkan. Template key tersedia di proyek; aplikasi belum mengirim data ke layanan AI. Jangan memakai awalan NEXT_PUBLIC untuk OpenAI key.</p></section>
     <button className="text-button" onClick={openCredits}>Sumber materi dan panduan huruf</button>

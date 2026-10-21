@@ -22,7 +22,7 @@ export function validateBackupState(value: unknown): value is LearningState {
     text(value.lastCharacter, 160) && strings(value.savedWordIds) && strings(value.completedLessons) &&
     list(value.activities, activity => record(activity) && text(activity.id, 200) && text(activity.title) && subjects.has(String(activity.subject)) && date(activity.createdAt) &&
       (activity.correct === undefined || typeof activity.correct === "boolean") && (activity.assisted === undefined || typeof activity.assisted === "boolean") &&
-      (activity.reviewRating === undefined || ["again", "hard", "good"].includes(String(activity.reviewRating)))) &&
+      (activity.reviewRating === undefined || ["again", "hard", "good", "easy"].includes(String(activity.reviewRating)))) &&
     list(value.writing, attempt => record(attempt) && text(attempt.id, 200) && text(attempt.character, 160) && attempt.character.length > 0 && text(attempt.romaji, 1000) &&
       date(attempt.createdAt) && modes.has(String(attempt.mode)) && strokes(attempt.strokes) &&
       (attempt.cells === undefined || (Array.isArray(attempt.cells) && attempt.cells.length > 0 && attempt.cells.length <= 80 &&
@@ -30,6 +30,9 @@ export function validateBackupState(value: unknown): value is LearningState {
         attempt.cells.map(cell => cell.character).join("") === attempt.character))) &&
     list(value.personalWords, word => record(word) && text(word.id, 200) && text(word.japanese, 100) && text(word.reading, 100) && text(word.meaning, 250) &&
       (word.example === undefined || text(word.example, 500))) &&
+    (value.mnemonics === undefined || (record(value.mnemonics) && Object.entries(value.mnemonics).every(([key, note]) => text(key, 200) && text(note, 1000)))) &&
+    (value.roadmap === undefined || (record(value.roadmap) && ["foundation", "N5", "N4", "N3", "N2", "N1"].includes(String(value.roadmap.stage)) && list(value.roadmap.checkpoints, item => typeof item === "string" && /^(foundation|N[1-5])-[0-2]$/.test(item)) && new Set(value.roadmap.checkpoints).size === value.roadmap.checkpoints.length)) &&
+    (value.examAttempts === undefined || list(value.examAttempts, attempt => record(attempt) && text(attempt.id, 200) && text(attempt.workbookId, 100) && date(attempt.startedAt) && number(attempt.total, 1, 500) && (attempt.submittedAt === undefined || date(attempt.submittedAt)) && (attempt.score === undefined || number(attempt.score, 0, 500)) && record(attempt.answers) && Object.entries(attempt.answers).every(([key, answer]) => text(key, 100) && number(answer, 1, 4) && Number.isInteger(answer)))) &&
     record(value.reviews) && Object.entries(value.reviews).every(([key, review]) => !["__proto__", "constructor", "prototype"].includes(key) &&
       record(review) && text(review.wordId, 200) && key === review.wordId && date(review.dueAt) && number(review.interval) && number(review.repetitions) &&
       (review.lastReviewedAt === undefined || date(review.lastReviewedAt)));

@@ -5,13 +5,17 @@ import { WORDS } from "@/lib/content";
 import { addActivity } from "@/lib/learning";
 import { createId } from "@/lib/id";
 import { useLearning } from "./learning-store";
-import { VocabularyPicture } from "./vocabulary-picture";
+import { JapaneseText } from "./japanese-text";
+import { CurriculumBrowser } from "./curriculum-browser";
+import { LEVELS, type Level } from "@/lib/curriculum";
 import { Icon } from "./icon";
 
 export function LibraryPage({ saveWord }: { saveWord: (id: string) => Promise<void> }) {
   const { state, update, notify, speak } = useLearning();
   const [query, setQuery] = useState("");
-  const [tab, setTab] = useState<"saved" | "examples">("saved");
+  const [tab, setTab] = useState<"saved" | "examples" | "dictionary">("saved");
+  const [level, setLevel] = useState<Level>("N5");
+  const [limit, setLimit] = useState(24);
   const [adding, setAdding] = useState(false);
   const [busy, setBusy] = useState(false);
   const words = [...WORDS, ...state.personalWords].filter(word => {
@@ -48,7 +52,7 @@ export function LibraryPage({ saveWord }: { saveWord: (id: string) => Promise<vo
 
   return (
     <>
-      <div className="page-heading"><div><p className="eyebrow">語彙 · goi</p><h1>Pustaka kecilmu.</h1><p>Kata yang dikumpulkan hari ini, bekal percakapan nanti.</p></div>
+      <div className="page-heading"><div><p className="eyebrow">語彙 · kosakata</p><h1>Pustaka kata.</h1><p>Kamus N5–N1, konteks bacaan, dan koleksi untuk review.</p></div>
         <button className="primary-button" onClick={() => setAdding(!adding)}><Icon name={adding ? "close" : "plus"} size={18} />{adding ? "Tutup formulir" : "Tambah kata"}</button>
       </div>
       {adding && <form className="add-word-form" onSubmit={addWord}>
@@ -62,14 +66,14 @@ export function LibraryPage({ saveWord }: { saveWord: (id: string) => Promise<vo
         <button className="primary-button" disabled={busy} type="submit">{busy ? "Menyimpan…" : "Simpan ke koleksi"}</button>
       </form>}
       <div className="library-toolbar">
-        <div className="small-tabs"><button aria-pressed={tab === "saved"} onClick={() => setTab("saved")}>Koleksiku <span>{state.savedWordIds.length}</span></button><button aria-pressed={tab === "examples"} onClick={() => setTab("examples")}>Kata awal</button></div>
-        <label className="search-field"><Icon name="search" size={17} /><input aria-label="Cari kosakata" placeholder="Cari kata, bacaan, atau arti" value={query} onChange={event => setQuery(event.target.value)} /></label>
+        <div className="small-tabs"><button aria-pressed={tab === "saved"} onClick={() => setTab("saved")}>Koleksiku <span>{state.savedWordIds.length}</span></button><button aria-pressed={tab === "dictionary"} onClick={() => setTab("dictionary")}>Kamus N5–N1</button><button aria-pressed={tab === "examples"} onClick={() => setTab("examples")}>Kata awal</button></div>
+        {tab !== "dictionary" && <label className="search-field"><Icon name="search" size={17} /><input aria-label="Cari kosakata" placeholder="Cari kata, bacaan, atau arti" value={query} onChange={event => { setQuery(event.target.value); setLimit(24); }} /></label>}
       </div>
-      {words.length ? <div className="word-collection">{words.map(word => (
+      {tab === "dictionary" ? <><div className="level-selector" aria-label="Tingkat kamus">{LEVELS.map(item => <button key={item} aria-pressed={item === level} onClick={() => setLevel(item)}>{item}</button>)}</div><CurriculumBrowser kind="vocab" level={level}/></> : words.length ? <div className="word-collection">{words.slice(0, limit).map(word => (
         <article key={word.id} className="collection-word">
-          <VocabularyPicture wordId={word.id} />
           <div className="collection-word-top"><ruby lang="ja">{word.japanese}<rt>{word.reading}</rt></ruby><button className="icon-button" aria-label={`Dengarkan ${word.japanese}`} onClick={() => speak(word.reading)}><Icon name="sound" size={18} /></button></div>
-          <h3>{word.meaning}</h3>{word.example && <p lang="ja">{word.example}</p>}
+          <h3>{word.meaning}</h3>{word.example && <JapaneseText text={word.example} compact/>}
+          {state.mnemonics?.[word.japanese] && <p className="saved-mnemonic">{state.mnemonics[word.japanese]}</p>}
           <button className={`text-button ${state.savedWordIds.includes(word.id) ? "saved-word" : ""}`} onClick={() => saveWord(word.id)}><Icon name={state.savedWordIds.includes(word.id) ? "check" : "plus"} size={16} />{state.savedWordIds.includes(word.id) ? "Tersimpan untuk review" : "Simpan kata"}</button>
         </article>
       ))}</div> : <div className="large-empty-state">
@@ -77,7 +81,8 @@ export function LibraryPage({ saveWord }: { saveWord: (id: string) => Promise<vo
         <p>{query ? "Coba gunakan kata pencarian lain." : "Tambahkan kata sendiri atau pilih dari kata awal yang sudah disiapkan."}</p>
         {!query && <button className="secondary-button" onClick={() => setTab("examples")}>Lihat kata awal</button>}
       </div>}
-      <div className="library-roadmap"><Icon name="book" size={24} /><div><h3>Tempat untuk materi yang kamu temui.</h3><p>Versi ini berfokus pada kosakata. Pemutar video, impor subtitle, dan pembahasan transkrip masuk tahap pengembangan berikutnya.</p></div></div>
+      {tab !== "dictionary" && words.length > limit && <button className="secondary-button" onClick={() => setLimit(limit + 24)}>Tampilkan 24 kata berikutnya</button>}
+      <p className="source-caption">Kata dari bacaan, pelajaran, dan video dapat disimpan beserta kalimat asalnya. Kamus impor memakai definisi Inggris; kata pribadi dapat memakai arti Indonesia.</p>
     </>
   );
 }

@@ -1,4 +1,6 @@
- gu# Deploy tahap pertama: Vercel + Supabase opsional
+# Deploy Vercel + Supabase opsional
+
+**Untuk memperbarui website yang sudah online**, ikuti [UPDATE_VERCEL.md](UPDATE_VERCEL.md). Proyek lokal sudah memiliki remote GitHub `Oikpe/learn-japanese-` pada branch `main`; gunakan proyek Vercel lama dan kirim source terbaru melalui commit/push atau CLI.
 
 ## Jalur paling cepat
 
@@ -9,7 +11,7 @@
 5. Buka URL HTTPS yang dikembalikan Vercel. Pengaturan → Pulihkan cadangan JSON untuk membawa progres localhost.
 6. Lakukan tes asap di bagian bawah sebelum memakai sebagai versi utama.
 
-Source sudah memiliki `vercel.json`, lockfile, dan batas versi Node. Folder ini belum otomatis terhubung ke akun Vercel/GitHub. Tidak ada URL produksi sebelum langkah deploy berhasil di akun pengguna.
+Source sudah memiliki `vercel.json`, lockfile, dan batas versi Node. Git remote sudah tersedia. Identitas proyek Vercel tidak disimpan pada `vercel.json`; periksa koneksi repository/branch pada proyek Vercel yang digunakan.
 
 ## Supabase
 

@@ -1,0 +1,11 @@
+"use client";
+import type { useJapaneseAudio } from "./use-japanese-audio";
+
+export function JapaneseAudioSettings({ audio }: { audio: ReturnType<typeof useJapaneseAudio> }) {
+  return <div className="settings-content"><p className="section-description">Tombol speaker tersedia untuk kata, contoh kalimat, dan teks pelajaran. Pilih suara Jepang perangkat atau siapkan suara lokal di browser.</p>
+    <div className="settings-section"><h3>Suara Jepang perangkat</h3><p>{audio.japaneseVoices.length ? audio.japaneseVoices.map(voice => voice.name).join(" · ") : "Perangkat ini belum menyediakan suara Jepang. Tambahkan suara Jepang melalui pengaturan bahasa perangkat, atau gunakan model lokal di bawah."}</p><button className="secondary-button" disabled={!audio.japaneseVoices.length} onClick={() => audio.setEngine("device")}>{audio.engine === "device" && audio.japaneseVoices.length ? "Sedang digunakan" : "Gunakan suara perangkat"}</button></div>
+    <div className="settings-section"><h3>Suara Jepang lokal · Kokoro</h3><p>Berjalan di browser tanpa API key. Persiapan pertama mengunduh model dan kamus, dapat memakai lebih dari 100 MB serta memerlukan beberapa menit. Teks yang dibacakan tetap di perangkat. Gunakan koneksi yang sesuai.</p>{audio.error && <p role="alert">{audio.error}</p>}{audio.localReady ? <button className="secondary-button" onClick={() => audio.setEngine("local")}>{audio.engine === "local" ? "Sedang digunakan" : "Gunakan suara lokal"}</button> : <button className="primary-button" disabled={audio.loading} onClick={() => void audio.prepareLocal()}>{audio.loading ? "Mengunduh dan menyiapkan suara…" : "Unduh & siapkan suara Jepang"}</button>}{audio.loading && <button className="text-button" onClick={audio.cancelLocal}>Batalkan persiapan</button>}</div>
+    <div className="inline-actions"><button className="secondary-button" disabled={audio.loading || (audio.engine === "device" && !audio.japaneseVoices.length)} onClick={() => void audio.speak("こんにちは。日本語を勉強しています。")}>Coba suara Jepang</button><button className="text-button" onClick={audio.stop}>Hentikan suara</button></div>
+    <p className="source-caption">Suara sintetis untuk latihan. <a href="https://github.com/nerosui/kokoro-js-jp" target="_blank" rel="noreferrer">Kokoro / Open JTalk ↗</a>. Rekaman penutur asli dapat dibuka melalui workbook di Bank latihan.</p>
+  </div>;
+}

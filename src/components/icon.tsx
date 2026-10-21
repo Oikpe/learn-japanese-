@@ -1,6 +1,9 @@
-type IconName = "home" | "book" | "repeat" | "pen" | "library" | "settings" | "arrow" | "chevron" | "close" | "check" | "sound" | "play" | "undo" | "redo" | "trash" | "plus" | "search" | "download" | "clock" | "leaf" | "grid" | "eye" | "select";
+type IconName = "home" | "book" | "repeat" | "pen" | "library" | "settings" | "arrow" | "chevron" | "close" | "check" | "sound" | "play" | "undo" | "redo" | "trash" | "plus" | "search" | "download" | "clock" | "leaf" | "grid" | "eye" | "select" | "video" | "test" | "roadmap";
 
 const paths: Record<IconName, React.ReactNode> = {
+  roadmap: <><circle cx="6" cy="5" r="2"/><circle cx="20" cy="21" r="2"/><path d="M8 5h8a4 4 0 0 1 0 8H9a4 4 0 0 0 0 8h9"/></>,
+  video: <><rect x="3" y="5" width="15" height="16" rx="1"/><path d="m18 10 6-4v14l-6-4M8 9l6 4-6 4Z"/></>,
+  test: <><rect x="5" y="4" width="16" height="19" rx="1"/><path d="M9 2h8v4H9Zm0 9h8m-8 5h8m-8 4h4"/></>,
   home: <><path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-7h6v7"/></>,
   book: <><path d="M12 6C9 4 6 4 3 5v15c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Z"/><path d="M12 6v15"/></>,
   repeat: <><path d="M20 8a8 8 0 0 0-14-3L3 8m0-5v5h5M4 16a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/></>,
