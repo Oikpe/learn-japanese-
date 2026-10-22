@@ -1,5 +1,5 @@
 import type { LearningState } from "./types";
-import { isLearningState } from "./learning";
+import { validateBackupState } from "./backup";
 
 let databasePromise: Promise<IDBDatabase> | undefined;
 
@@ -23,7 +23,7 @@ export async function readLearningState(): Promise<LearningState | undefined> {
     const request = database.transaction("learning", "readonly").objectStore("learning").get("state");
     request.onsuccess = () => {
       if (request.result === undefined) resolve(undefined);
-      else if (isLearningState(request.result)) resolve(request.result);
+      else if (validateBackupState(request.result)) resolve(request.result);
       else reject(new Error("Data tersimpan belum dapat dibaca. Data asli tetap dipertahankan."));
     };
     request.onerror = () => reject(request.error);
@@ -31,6 +31,7 @@ export async function readLearningState(): Promise<LearningState | undefined> {
 }
 
 export async function writeLearningState(state: LearningState): Promise<void> {
+  if (!validateBackupState(state)) throw new Error("Perubahan berisi data yang tidak valid. Data tersimpan tetap dipertahankan.");
   const database = await openDatabase();
   return new Promise((resolve, reject) => {
     const transaction = database.transaction("learning", "readwrite");

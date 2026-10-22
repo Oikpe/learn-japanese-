@@ -1,5 +1,16 @@
 ﻿# Catatan validasi
 
+## Revisi 0.5, 22 Oktober 2026
+
+- `npm run deploy:check`: TypeScript, persiapan aset bacaan, **36/36 tes unit**, build produksi, dan **29/29 E2E Chromium pada hasil produksi** lulus (exit 0).
+- Tes baru memuat katalog dengan kunci diubah dan kelompok soal diurutkan ulang setelah draf tersimpan. Draf pulih pada bagian yang sama dan dinilai memakai salinan kunci awal; skor riwayat tetap tersedia setelah reload.
+- Fixture progres 0.4 memverifikasi checklist lama, ungkapan tersimpan, jadwal review, dan jawaban/waktu mulai workbook tetap utuh. Draf tanpa versi hanya dilekatkan ke edisi saat ini setelah tindakan pengguna di UI.
+- Validator snapshot diuji untuk seluruh 10 workbook, termasuk nomor soal pecahan menyimak, serta penolakan kunci di luar rentang, duplikasi kelompok, URL tidak aman, jumlah soal tidak cocok, identitas workbook berbeda, dan posisi bagian tidak dikenal. JSON lama masih diterima.
+- Data IndexedDB bersarang yang tidak valid tidak menimpa database dengan progres kosong. Pilihan edisi tambahan dan tingkat tanpa workbook diuji memakai katalog fixture, bukan dengan menambah edisi fiktif ke data publik.
+- Enam E2E terarah pada dev juga lulus. Di lingkungan Windows ini runner tertahan saat menutup server; setelah menghentikan hanya proses Next pengujian yang dibuat sesi ini, kedua runner selesai normal dengan exit 0. Seluruh kasus tes sudah lulus sebelum pembersihan proses.
+- Screenshot `artifacts/revision5-workbook-390.png` dan `artifacts/revision5-workbook-1440.png` diperiksa secara visual; tidak ada overflow horizontal. Seluruh regresi tulisan, review, pelajaran, media, backup, dan roadmap tetap lulus.
+- Tidak menguji layanan Supabase/Vercel live, konflik dua perangkat, model transkripsi nyata, atau sumber eksternal baru. Tidak ada commit/push/deployment. Detail implementasi dan audit aktivitas yang belum autosave ada pada [REVISION_05.md](REVISION_05.md).
+
 ## Persiapan update Vercel, 21 Oktober 2026
 
 - TypeScript, persiapan 17 aset romaji, **32 tes unit**, dan build produksi lulus melalui alur `npm run deploy:check`.

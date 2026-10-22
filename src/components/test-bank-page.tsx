@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { LEVELS, loadCorpus, type Level, type Resource } from "@/lib/curriculum";
-import type { Workbook } from "@/lib/workbooks";
+import { availableWorkbooks, type Workbook } from "@/lib/workbooks";
 import { LESSONS } from "@/lib/content";
 import { Icon } from "./icon";
 import { WorkbookSession } from "./workbook-session";
@@ -16,9 +16,10 @@ function documentTitle(resource: Resource) {
 export function TestBankPage({ openLesson }: { openLesson: (id: string) => void }) {
   const [tab, setTab] = useState<"workbook" | "practice" | "sources">("workbook");
   const [level, setLevel] = useState<Level>("N5");
-  const [year, setYear] = useState(2018);
+  const [selectedBookId, setSelectedBookId] = useState("");
   const [resources, setResources] = useState<Resource[]>([]);
   const [books, setBooks] = useState<Workbook[]>([]);
+  const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState("");
   const [retry, setRetry] = useState(0);
   const [source, setSource] = useState("jtest-reading");
@@ -31,11 +32,12 @@ export function TestBankPage({ openLesson }: { openLesson: (id: string) => void 
   }, []);
   useEffect(() => {
     let active = true;
-    Promise.all([loadCorpus<Resource[]>("resources.json"), loadCorpus<Workbook[]>("workbooks.json")]).then(([sources, workbooks]) => { if (active) { setResources(sources.filter(item => item.available !== false)); setBooks(workbooks); setError(""); } }).catch(error => { if (active) setError(error.message); });
+    Promise.all([loadCorpus<Resource[]>("resources.json"), loadCorpus<Workbook[]>("workbooks.json")]).then(([sources, workbooks]) => { if (active) { setResources(sources.filter(item => item.available !== false)); setBooks(workbooks); setLoaded(true); setError(""); } }).catch(error => { if (active) setError(error.message); });
     return () => { active = false; };
   }, [retry]);
-  const book = books.find(item => item.year === year && item.level === level);
-  const selectedResources = resources.filter(item => item.source === "jlpt-workbooks" && item.level === level && item.year === year);
+  const editions = availableWorkbooks(books, level);
+  const book = editions.find(item => item.id === selectedBookId) ?? editions[0];
+  const selectedResources = resources.filter(item => item.source === "jlpt-workbooks" && item.level === level && item.year === book?.year);
   const sourceResources = resources.filter(item => item.source === source && (!yearFilter || item.year === yearFilter) && item.name.toLowerCase().includes(query.toLowerCase()));
   return <>
     <div className="page-heading"><div><p className="eyebrow">問題集 · latihan dan sumber</p><h1>Kerjakan. Periksa. Pelajari lagi.</h1><p>Workbook resmi, latihan konteks, dan arsip materi dari beberapa penerbit.</p></div></div>
@@ -43,11 +45,12 @@ export function TestBankPage({ openLesson }: { openLesson: (id: string) => void 
     {error && <div className="storage-warning" role="alert">{error}<button className="text-button" onClick={() => setRetry(value => value + 1)}>Coba muat lagi</button></div>}
     {tab !== "sources" && <div className="level-selector" aria-label="Tingkat latihan">{LEVELS.map(item => <button key={item} aria-pressed={level === item} onClick={() => setLevel(item)}>{item}</button>)}</div>}
     {tab === "workbook" && <>
-      <div className="section-heading"><div><span className="eyebrow">JAPAN FOUNDATION / JEES</span><h2>Official Practice Workbook · {level}</h2></div><div className="segmented"><button aria-pressed={year === 2012} onClick={() => setYear(2012)}>2012</button><button aria-pressed={year === 2018} onClick={() => setYear(2018)}>2018 · Vol. 2</button></div></div>
-      <p className="section-description">Paket resmi menggunakan soal yang dipilih dari ujian sejak revisi 2010. Dokumen dan rekaman dibuka dari situs penerbit; lembar jawaban di bawah bisa dinilai langsung.</p>
+      <div className="section-heading"><div><span className="eyebrow">JAPAN FOUNDATION / JEES</span><h2>Official Practice Workbook · {level}</h2></div><div className="segmented" aria-label="Edisi workbook">{editions.map(edition => <button key={edition.id} aria-pressed={book?.id === edition.id} onClick={() => setSelectedBookId(edition.id)}>{edition.year}</button>)}</div></div>
+      <p className="section-description">Paket resmi menggunakan soal yang dipilih dari ujian sejak revisi 2010. Tahun di atas adalah tahun penerbitan workbook, bukan arsip ujian setiap tahun. Dokumen dan rekaman dibuka dari situs penerbit; lembar jawaban di bawah bisa dinilai langsung.</p>
+      {loaded && <p className="source-caption">Koleksi aplikasi untuk {level}: {editions.length} edisi workbook. Latihan aplikasi, J.TEST, JFT-Basic, dan Irodori tersedia pada tab terpisah.</p>}
       <div className="workbook-documents">{selectedResources.filter(item => item.format === "PDF").map(item => <a key={item.url} href={item.url} target="_blank" rel="noreferrer"><span>{documentTitle(item)}</span><small>PDF ↗</small></a>)}</div>
       <div className="official-audio"><h3>Rekaman menyimak asli</h3>{selectedResources.filter(item => item.format === "Audio").map(item => <a href={item.url} key={item.url} target="_blank" rel="noreferrer"><Icon name="sound" size={17}/>{documentTitle(item)}<span>MP3 ↗</span></a>)}</div>
-      {book ? <WorkbookSession key={book.id} book={book}/> : !error && <p className="loading-message">Menyiapkan lembar jawaban…</p>}
+      {book ? <WorkbookSession key={book.id} book={book}/> : !error && <p className="loading-message">{loaded ? "Belum ada workbook untuk tingkat ini dalam koleksi aplikasi." : "Menyiapkan lembar jawaban…"}</p>}
       <p className="source-caption"><a href="https://www.jlpt.jp/e/samples/sampleindex.html" target="_blank" rel="noreferrer">Halaman resmi workbook & ketentuan penggunaan ↗</a> · PDF dan rekaman milik penerbit masing-masing. Beberapa bacaan serta audio mengandung karya pihak ketiga.</p>
     </>}
     {tab === "practice" && <>

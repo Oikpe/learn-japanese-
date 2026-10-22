@@ -1,5 +1,7 @@
 import type { LearningState } from "./types.ts";
 import { isLearningState } from "./learning.ts";
+import { isCheckpointId } from "./roadmap.ts";
+import type { Workbook } from "./workbooks.ts";
 
 export const MAX_BACKUP_BYTES = 8 * 1024 * 1024;
 const subjects = new Set(["kana", "goi", "bunpou", "kanji", "dokkai", "choukai"]);
@@ -13,6 +15,39 @@ const strings = (value: unknown) => list(value, item => text(item, 200));
 
 function strokes(value: unknown) {
   return list(value, stroke => list(stroke, point => record(point) && number(point.x, 0, 1) && number(point.y, 0, 1) && number(point.pressure, 0, 1) && number(point.time)));
+}
+
+function workbookSnapshot(value: unknown): value is Workbook {
+  if (!record(value) || !text(value.id, 100) || !["N5", "N4", "N3", "N2", "N1"].includes(String(value.level)) ||
+    !number(value.year, 2010, 9999) || !Number.isInteger(value.year) || !text(value.sha256, 64) || !/^[a-f0-9]{64}$/.test(value.sha256) ||
+    !text(value.sourceUrl, 2000) || !number(value.count, 1, 500) || !Number.isInteger(value.count) ||
+    !Array.isArray(value.groups) || !value.groups.length || value.groups.length > 100) return false;
+  try { if (new URL(value.sourceUrl).protocol !== "https:") return false; } catch { return false; }
+  const groupIds = new Set<string>(), questionIds = new Set<string>();
+  for (const group of value.groups) {
+    if (!record(group) || !text(group.id, 60) || !group.id || groupIds.has(group.id) || !text(group.title, 200) ||
+      !number(group.section, 1, 3) || !Number.isInteger(group.section) || !Array.isArray(group.answers) || !group.answers.length) return false;
+    groupIds.add(group.id);
+    for (const item of group.answers) {
+      if (!record(item) || !((text(item.number, 20) && /^\d+(?:\.\d+)?$/.test(item.number)) || (number(item.number, 1, 500) && Number.isInteger(item.number))) ||
+        !number(item.answer, 1, 4) || !Number.isInteger(item.answer)) return false;
+      const key = `${group.id}-${item.number}`;
+      if (questionIds.has(key)) return false;
+      questionIds.add(key);
+    }
+  }
+  return questionIds.size === value.count;
+}
+
+function examAttempt(value: unknown): boolean {
+  if (!record(value) || !text(value.id, 200) || !text(value.workbookId, 100) || !date(value.startedAt) ||
+    !number(value.total, 1, 500) || !Number.isInteger(value.total) || (value.submittedAt !== undefined && !date(value.submittedAt)) ||
+    (value.score !== undefined && (!number(value.score, 0, value.total) || !Number.isInteger(value.score))) || !record(value.answers) ||
+    !Object.entries(value.answers).every(([key, answer]) => text(key, 100) && number(answer, 1, 4) && Number.isInteger(answer)) ||
+    (value.activeGroupId !== undefined && !text(value.activeGroupId, 60))) return false;
+  if (value.workbook === undefined) return true;
+  return workbookSnapshot(value.workbook) && value.workbook.id === value.workbookId && value.workbook.count === value.total &&
+    (value.activeGroupId === undefined || value.workbook.groups.some(group => group.id === value.activeGroupId));
 }
 
 export function validateBackupState(value: unknown): value is LearningState {
@@ -31,8 +66,8 @@ export function validateBackupState(value: unknown): value is LearningState {
     list(value.personalWords, word => record(word) && text(word.id, 200) && text(word.japanese, 100) && text(word.reading, 100) && text(word.meaning, 250) &&
       (word.example === undefined || text(word.example, 500))) &&
     (value.mnemonics === undefined || (record(value.mnemonics) && Object.entries(value.mnemonics).every(([key, note]) => text(key, 200) && text(note, 1000)))) &&
-    (value.roadmap === undefined || (record(value.roadmap) && ["foundation", "N5", "N4", "N3", "N2", "N1"].includes(String(value.roadmap.stage)) && list(value.roadmap.checkpoints, item => typeof item === "string" && /^(foundation|N[1-5])-[0-2]$/.test(item)) && new Set(value.roadmap.checkpoints).size === value.roadmap.checkpoints.length)) &&
-    (value.examAttempts === undefined || list(value.examAttempts, attempt => record(attempt) && text(attempt.id, 200) && text(attempt.workbookId, 100) && date(attempt.startedAt) && number(attempt.total, 1, 500) && (attempt.submittedAt === undefined || date(attempt.submittedAt)) && (attempt.score === undefined || number(attempt.score, 0, 500)) && record(attempt.answers) && Object.entries(attempt.answers).every(([key, answer]) => text(key, 100) && number(answer, 1, 4) && Number.isInteger(answer)))) &&
+    (value.roadmap === undefined || (record(value.roadmap) && ["foundation", "N5", "N4", "N3", "N2", "N1"].includes(String(value.roadmap.stage)) && list(value.roadmap.checkpoints, item => typeof item === "string" && isCheckpointId(item)) && new Set(value.roadmap.checkpoints).size === value.roadmap.checkpoints.length)) &&
+    (value.examAttempts === undefined || list(value.examAttempts, examAttempt)) &&
     record(value.reviews) && Object.entries(value.reviews).every(([key, review]) => !["__proto__", "constructor", "prototype"].includes(key) &&
       record(review) && text(review.wordId, 200) && key === review.wordId && date(review.dueAt) && number(review.interval) && number(review.repetitions) &&
       (review.lastReviewedAt === undefined || date(review.lastReviewedAt)));

@@ -1,6 +1,8 @@
 # Memperbarui proyek Vercel yang sudah online
 
-Update ini mencakup seluruh perubahan sejak versi awal: materi N5–N1, audio Jepang lokal, video/transkrip, bank latihan, mnemonik, roadmap, 48 ungkapan, romaji, serta koreksi waktu subtitle.
+Panduan update revisi 0.5, 22 Oktober 2026. Perubahan terbaru melindungi ID checklist/ungkapan, menyimpan salinan kunci dan bagian terakhir workbook, menyamakan validasi progres, dan membaca pilihan edisi dari katalog. Korpus dan fitur revisi 0.4 tetap disertakan. Belum ada model subtitle, kurikulum lengkap, atau edisi JLPT tambahan.
+
+Pemeriksaan revisi 0.5 sudah lulus: TypeScript, 36 tes unit, build produksi, dan 29 E2E produksi. Jika source aplikasi belum berubah sejak pemeriksaan ini, tidak perlu mengulang seluruh tes hanya untuk commit dan push. Jalankan kembali pemeriksaan ketika ada perubahan kode berikutnya.
 
 Workspace sudah memiliki remote `https://github.com/Oikpe/learn-japanese-.git` dan branch `main`. Pengguna menyatakan aplikasi sudah pernah di-deploy. Hubungan proyek/branch pada dashboard Vercel belum diperiksa dari sesi ini; gunakan **proyek Vercel lama** untuk mempertahankan domainnya.
 
@@ -16,24 +18,25 @@ Workspace sudah memiliki remote `https://github.com/Oikpe/learn-japanese-.git` d
 
 1. Buka **proyek Vercel yang sudah dipakai**. Pada Settings → Git pastikan repository-nya `Oikpe/learn-japanese-`. Pada Settings → Environments → Production → Branch Tracking pastikan branch produksi adalah `main`. Bila memakai branch lain, sesuaikan tujuan push dengan branch tersebut.
 2. Dari website produksi lama, buka Pengaturan → Unduh cadangan JSON untuk menyimpan progres sebelum update. Video berada pada database media terpisah; simpan berkas video aslinya dan unduh VTT untuk cadangan transkrip.
-3. Dari PowerShell pada folder proyek, jalankan:
+3. Buka PowerShell/Terminal pada folder proyek. Jalankan perintah satu per satu:
 
 ```powershell
 Set-Location D:\LearnJapanese
-npm run deploy:check
 git status --short
 ```
 
-4. Setelah pemeriksaan lulus, masukkan **seluruh file baru dan file berubah** ke commit. Saat persiapan ditemukan ribuan aset baru, termasuk korpus dan panduan goresan; hanya mengirim beberapa file `.tsx` akan membuat fitur tidak lengkap.
+4. Masukkan seluruh perubahan revisi ini, termasuk source, tes, fixture ID, dan dokumentasi, ke commit:
 
 ```powershell
 git add -A
 git diff --cached --stat
-git commit -m "Add N5-N1 learning content, media tools, roadmap and romaji"
+git commit -m "Protect learning progress and version workbook attempts"
 git push origin main
 ```
 
-Perintah di atas adalah langkah publikasi yang dijalankan pengguna setelah meninjau perubahan. `git add -A` juga menyertakan enam gambar evaluasi pengguna yang sudah ada di stage. `.gitignore` mengecualikan `.env.local`, `node_modules`, `.next`, `.vercel`, `references`, artefak tes, dan ZIP backup. Jangan memakai force push bila push ditolak; periksa perubahan remote terlebih dahulu.
+Jalankan satu perintah hingga selesai sebelum melanjutkan. `git add -A` biasanya tidak mengeluarkan pesan; `git diff --cached --stat` menampilkan daftar/ringkasan perubahan; `git commit` menghasilkan ID commit; `git push` mengunggah commit tersebut. Gambar evaluasi `docs/conditionrecent1.png` yang sebelumnya sudah di-stage ikut tercatat. `.gitignore` mengecualikan `.env.local`, `node_modules`, `.next`, `.vercel`, `references`, artefak tes, dan ZIP backup. Jika salah satu langkah gagal, tangani error sebelum lanjut. Jangan memakai force push bila push ditolak.
+
+Setelah push, jalankan `git log -1 --oneline`. Buka repository GitHub `Oikpe/learn-japanese-`, pilih branch `main`, dan pastikan commit terbaru sama dengan hasil terminal. Commit `78b528e` adalah versi sebelumnya; deployment terbaru harus memakai commit revisi baru.
 
 5. Di Vercel → Deployments, tunggu deployment dari **commit baru** menjadi **Ready**. Buka domain produksi yang sama dan lakukan pemeriksaan di bawah. Push ke branch produksi yang terhubung memicu deployment otomatis; tidak perlu membuat proyek baru.
 
@@ -67,12 +70,11 @@ Perintah ini membuat deployment produksi dari source lokal dan memperbarui domai
 
 ## Pemeriksaan setelah Ready
 
-1. Buka domain produksi lama lalu reload. Pastikan menu Roadmap muncul dan tahap/checklist bisa disimpan setelah reload.
-2. Buka Ungkapan & tips, pastikan contoh dan romaji muncul, lalu simpan satu ungkapan ke review.
-3. Buka materi N5 dan N1; pastikan daftar kosakata/kanji terisi dan panduan goresan terbuka.
-4. Unggah klip sendiri dengan SRT/VTT, periksa sorotan, romaji, koreksi waktu, simpan, dan ekspor VTT.
-5. Coba speaker Jepang. Untuk Kokoro/Whisper, unduhan pertama memerlukan koneksi dan waktu; tes deploy rutin tidak mengunduh model besar ini.
-6. Periksa progres lama, tulisan, koleksi, dan akun cloud jika dipakai.
+1. Buka domain produksi lama pada browser/profil yang biasa dipakai, kemudian reload. Periksa bahwa deployment yang aktif memakai commit baru dan environment Production.
+2. Buka **Bank latihan → Workbook JLPT**. Cari keterangan **Koleksi aplikasi untuk N5: 2 edisi workbook** serta penjelasan bahwa tahun workbook adalah tahun penerbitan. Angka tetap dua; revisi ini belum menambah edisi.
+3. Pada workbook tanpa draf aktif, pilih **Mulai lembar jawaban**, isi satu jawaban, lalu pilih **Bagian berikutnya**. Tunggu penyimpanan selesai, reload, dan buka tingkat/edisi yang sama. Jawaban dan bagian terakhir harus pulih. Halaman kembali memilih N5/edisi terbaru saat reload, sehingga edisi lain perlu dipilih ulang.
+4. Draf lama menampilkan penjelasan **Draf lama belum menyimpan versi kunci**. Cocokkan nomor soal dengan PDF lalu pilih **Lanjutkan dengan edisi tersedia** bila ingin meneruskannya. Jawaban lama tetap dipertahankan.
+5. Periksa checklist Roadmap, kata tersimpan, jadwal review, tulisan tersimpan, dan hasil workbook lama. Tidak perlu memuat ulang cadangan jika progres sudah benar.
 
 Bila build gagal, buka Build Logs deployment commit baru. Cari kesalahan pertama setelah proses install/prebuild/build. Bila source baru belum tampak, periksa commit pada deployment, branch produksi, dan domain yang dibuka. Deployment lama dapat dipulihkan melalui Rollback bila diperlukan; rollback source tidak memulihkan snapshot progres yang pernah diganti pengguna.
 
@@ -82,4 +84,4 @@ Bila build gagal, buka Build Logs deployment commit baru. Cari kesalahan pertama
 - [Mengelola deployment dan Redeploy](https://vercel.com/docs/deployments/managing-deployments).
 - [Vercel CLI dan opsi produksi](https://vercel.com/docs/cli/deploy).
 
-Dokumentasi diperiksa pada 21 Oktober 2026.
+Dokumentasi Git/production branch dan pengelolaan deployment diperiksa kembali pada 22 Oktober 2026.

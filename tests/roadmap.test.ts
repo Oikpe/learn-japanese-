@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { ROADMAP, checkpointId, roadmapEvidence, studyMinutes } from "../src/lib/roadmap.ts";
+import { readFile } from "node:fs/promises";
+import { ROADMAP, roadmapEvidence, studyMinutes } from "../src/lib/roadmap.ts";
 import { PHRASE_PACKS } from "../src/lib/phrase-packs.ts";
 import { createInitialState } from "../src/lib/learning.ts";
 import { parseLearningBackup, validateBackupState } from "../src/lib/backup.ts";
@@ -10,11 +11,19 @@ import { parseLearningBackup, validateBackupState } from "../src/lib/backup.ts";
 test("roadmap checkpoints survive backup without affecting old backups", () => {
   const state = createInitialState();
   assert.equal(validateBackupState(state), true);
-  state.roadmap = { stage: "N3", checkpoints: [checkpointId("N3", 0), checkpointId("foundation", 1)] };
+  state.roadmap = { stage: "N3", checkpoints: ["N3-0", "foundation-1", "N3-retired-reading-goal"] };
   assert.deepEqual(parseLearningBackup(JSON.stringify(state)).roadmap, state.roadmap);
   assert.equal(validateBackupState({ ...state, roadmap: { stage: "N0", checkpoints: [] } }), false);
   assert.equal(validateBackupState({ ...state, roadmap: { stage: "N3", checkpoints: ["N3-9"] } }), false);
   assert.equal(validateBackupState({ ...state, roadmap: { stage: "N3", checkpoints: ["N3-0", "N3-0"] } }), false);
+});
+test("published checklist and phrase IDs remain attached to their original content", async () => {
+  const published = JSON.parse(await readFile(new URL("./fixtures/published-material-ids.json", import.meta.url), "utf8"));
+  const checkpoints = ROADMAP.flatMap(stage => stage.checkpoints);
+  const phrases = PHRASE_PACKS.flatMap(pack => pack.phrases);
+  assert.equal(new Set(checkpoints.map(item => item.id)).size, checkpoints.length);
+  for (const [id, text] of Object.entries(published.checkpoints)) assert.equal(checkpoints.find(item => item.id === id)?.text, text);
+  for (const [id, word] of Object.entries(published.phrases)) assert.equal(phrases.find(item => item.id === id)?.word, word);
 });
 test("roadmap evidence reflects completed work, not merely selecting a stage", () => {
   const state = createInitialState();

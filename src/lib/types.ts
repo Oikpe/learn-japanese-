@@ -1,3 +1,5 @@
+import type { Workbook } from "./workbooks.ts";
+
 export type Subject = "kana" | "goi" | "bunpou" | "kanji" | "dokkai" | "choukai";
 export type Page = "today" | "learn" | "review" | "practice" | "library" | "video" | "tests" | "roadmap";
 export type Script = "hiragana" | "katakana";
@@ -17,7 +19,17 @@ export type Activity = { id: string; title: string; subject: Subject; createdAt:
 export type ReviewState = { wordId: string; dueAt: string; interval: number; repetitions: number; lastReviewedAt?: string };
 export type PersonalWord = { id: string; japanese: string; reading: string; meaning: string; example?: string };
 export type Preferences = { name: string; minutes: number; showRomaji: boolean; dailyWords: number };
-export type ExamAttempt = { id: string; workbookId: string; answers: Record<string, number>; startedAt: string; submittedAt?: string; score?: number; total: number };
+export type ExamAttempt = {
+  id: string;
+  workbookId: string;
+  answers: Record<string, number>;
+  startedAt: string;
+  submittedAt?: string;
+  score?: number;
+  total: number;
+  workbook?: Workbook;
+  activeGroupId?: string;
+};
 export type LearningState = {
   version: 1;
   preferences: Preferences;

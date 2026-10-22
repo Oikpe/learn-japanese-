@@ -2,7 +2,17 @@
 
 Workspace `D:\LearnJapanese`. Next.js 16.4.2 / React 19 / TypeScript / Node 22.x. Antarmuka Indonesia; korpus impor masih Inggris. Baca `AGENTS.md`, `DESIGN.md`, dan `docs/EVALUATION_03.md`. Panduan Next yang terpasang memakai ekstensi `.md` pada `node_modules/next/dist/docs/`.
 
-## Checkpoint terbaru — 21 Oktober 2026, revisi 0.4
+## Kelanjutan future updates — 22 Oktober 2026, revisi 0.5
+
+Baca **[docs/FUTURE_UPDATES_DISCUSSION.md](docs/FUTURE_UPDATES_DISCUSSION.md)** dan **[docs/REVISION_05.md](docs/REVISION_05.md)**. Pengguna kini mengizinkan penerapan usulan yang sesuai. Tahap pertama mempertahankan ID checklist/ungkapan sebagai ID permanen, menyimpan salinan kunci dan bagian terakhir workbook, menyamakan validasi IndexedDB/JSON/payload akun, dan mengambil pilihan edisi dari katalog. ID serta format progres versi 1 lama dipertahankan; tidak ada reset atau migrasi database.
+
+Model transkripsi, peta kurikulum lengkap, tambahan soal/sumber JLPT, dan autosync belum diterapkan. Koleksi tetap 10 workbook edisi 2012/2018. Draf workbook lama tanpa kunci tersimpan memerlukan pencocokan PDF melalui tombol **Lanjutkan dengan edisi tersedia**; versi aslinya tidak ditebak. Audit draf fitur lain dan batas rollback ada di revisi 0.5. Hasil pemeriksaan terbaru ada di `docs/VALIDATION.md`. Perubahan lokal belum di-commit, di-push, atau di-deploy.
+
+Validasi revisi 0.5: **36 unit, 29 E2E produksi, TypeScript, dan build lulus** lewat `npm run deploy:check` (exit 0). Enam E2E terarah juga lulus. Runner Windows sempat tertahan ketika menutup server pengujian; proses Next milik pengujian dihentikan secara terarah dan kedua runner kemudian selesai normal. Screenshot workbook desktop/ponsel telah diperiksa.
+
+Status layanan terbaru dari percakapan: pengguna sudah melakukan update Vercel, menjalankan SQL Supabase, membuat pengguna Auth, mengisi URL/publishable key pada Vercel sebagai **Config** untuk variabel `NEXT_PUBLIC_`, dan melakukan redeploy. Pengguna melaporkan **“Cadangan akun berhasil disimpan”**. Koneksi penyimpanan ini berhasil menurut UI aplikasi; database/dashboard belum diperiksa langsung oleh agent. Supabase tetap snapshot manual, belum autosync; video tetap lokal. Ini memperbarui catatan lama yang belum mengetahui konfigurasi layanan pengguna.
+
+## Checkpoint implementasi — 21 Oktober 2026, revisi 0.4
 
 Persiapan update Vercel: pengguna menyatakan website sudah pernah di-deploy. Remote lokal adalah `https://github.com/Oikpe/learn-japanese-.git`, branch `main`; jangan lagi menganggap belum ada remote atau deployment. URL/proyek Vercel dan koneksi branch produksi belum terverifikasi pada sesi ini. Panduan update proyek lama ada di `docs/UPDATE_VERCEL.md`.
 

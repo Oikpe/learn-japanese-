@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { ROADMAP, ROADMAP_SOURCES, checkpointId, roadmapEvidence, studyMinutes, type StageId } from "@/lib/roadmap";
+import { ROADMAP, ROADMAP_SOURCES, roadmapEvidence, studyMinutes, type StageId } from "@/lib/roadmap";
 import type { Page, Subject } from "@/lib/types";
 import { useLearning } from "./learning-store";
 import { Icon } from "./icon";
@@ -39,13 +39,13 @@ export function RoadmapPage({ navigate }: { navigate: (page: Page) => void }) {
     <div className="subject-tabs"><button className={tab === "path" ? "active" : ""} aria-pressed={tab === "path"} onClick={() => setTab("path")}>Jalur belajar</button><button className={tab === "phrases" ? "active" : ""} aria-pressed={tab === "phrases"} onClick={() => setTab("phrases")}>Ungkapan & tips</button></div>
     {tab === "phrases" ? <PhraseLibrary/> : <>
       <div className="roadmap-layout">
-        <nav className="roadmap-stages" aria-label="Tahapan roadmap">{ROADMAP.map((item, index) => <button key={item.id} disabled={busy} aria-current={selected === item.id ? "step" : undefined} onClick={() => selectStage(item.id)}><span className="stage-number">{String(index + 1).padStart(2, "0")}</span><span><strong>{item.id === "foundation" ? "Fondasi" : item.id}</strong><small>{item.title}</small></span><span className="stage-count">{item.checkpoints.filter((_, i) => completed.includes(checkpointId(item.id, i))).length}/3</span></button>)}</nav>
+        <nav className="roadmap-stages" aria-label="Tahapan roadmap">{ROADMAP.map((item, index) => <button key={item.id} disabled={busy} aria-current={selected === item.id ? "step" : undefined} onClick={() => selectStage(item.id)}><span className="stage-number">{String(index + 1).padStart(2, "0")}</span><span><strong>{item.id === "foundation" ? "Fondasi" : item.id}</strong><small>{item.title}</small></span><span className="stage-count">{item.checkpoints.filter(checkpoint => completed.includes(checkpoint.id)).length}/{item.checkpoints.length}</span></button>)}</nav>
         <section className="roadmap-detail" aria-label="Rencana tahap terpilih">
           <p className="eyebrow">{stage.id === "foundation" ? "SEBELUM N5" : stage.id} / TARGET KEMAMPUAN</p>
           <h2>{stage.title}</h2><p className="roadmap-aim">{stage.aim}</p>
           <p className="roadmap-focus"><strong>Fokus materi</strong>{stage.focus}</p>
           <button className="primary-button" onClick={() => openStudy(stage.subject)}>Buka materi tahap ini<Icon name="arrow" size={17}/></button>
-          <div className="roadmap-checklist"><h3>Cek kemampuanmu</h3><p>Centang setelah kamu mencobanya sendiri. Ini refleksi pribadi, bukan hasil tes atau sertifikasi level.</p>{stage.checkpoints.map((text, index) => <label key={text}><input type="checkbox" disabled={busy} checked={completed.includes(checkpointId(stage.id, index))} onChange={() => toggle(checkpointId(stage.id, index))}/><span>{text}</span></label>)}</div>
+          <div className="roadmap-checklist"><h3>Cek kemampuanmu</h3><p>Centang setelah kamu mencobanya sendiri. Ini refleksi pribadi, bukan hasil tes atau sertifikasi level.</p>{stage.checkpoints.map(checkpoint => <label key={checkpoint.id}><input type="checkbox" disabled={busy} checked={completed.includes(checkpoint.id)} onChange={() => toggle(checkpoint.id)}/><span>{checkpoint.text}</span></label>)}</div>
           <p className="roadmap-evidence"><Icon name="book" size={16}/>{roadmapEvidence(state, selected)}<span>Catatan aktivitas aplikasi</span></p>
         </section>
       </div>
