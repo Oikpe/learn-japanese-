@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { KANA, LESSONS, WORDS } from "@/lib/content";
 import { addActivity, getDueReviews } from "@/lib/learning";
 import { createId } from "@/lib/id";
@@ -55,6 +55,11 @@ function AppShell() {
   const [modal, setModal] = useState<Modal>(null);
   const [writingDirty, setWritingDirty] = useState(false);
   const mediaDirty = useRef(false);
+  const courseDirty = useRef(false);
+  const writingDirtyRef = useRef(false);
+  const currentPage = useRef<Page>("today");
+  const onCourseDirtyChange = useCallback((dirty: boolean) => { courseDirty.current = dirty; }, []);
+  const onWritingDirtyChange = useCallback((dirty: boolean) => { writingDirtyRef.current = dirty; setWritingDirty(dirty); }, []);
   const dueCount = ready ? getDueReviews(state).length : 0;
 
   useEffect(() => {
@@ -67,8 +72,11 @@ function AppShell() {
   useEffect(() => {
     function readLocation() {
       const next = window.location.hash.slice(1);
+      if (next !== "roadmap" && courseDirty.current && !window.confirm("Progres roadmap belum tersimpan. Tinggalkan halaman dan buang perubahan terakhir?")) { window.history.replaceState(null, "", "#roadmap"); return; }
+      if (writingDirtyRef.current && !window.confirm("Tulisan belum disimpan. Tinggalkan latihan dan buang perubahan?")) { window.history.replaceState(null, "", `#${currentPage.current}`); return; }
       if (next !== "video" && mediaDirty.current && !window.confirm("Video atau transkrip belum disimpan. Tinggalkan halaman dan buang perubahan?")) { window.history.replaceState(null, "", "#video"); return; }
-      setPage(NAVIGATION.some(item => item.id === next) ? next as Page : "today");
+      currentPage.current = NAVIGATION.some(item => item.id === next) ? next as Page : "today";
+      setPage(currentPage.current);
       setModal(null);
     }
     readLocation();
@@ -159,7 +167,7 @@ function AppShell() {
             {page === "library" && <LibraryPage saveWord={saveWord} />}
             {page === "video" && <VideoPage onDirtyChange={value => { mediaDirty.current = value; }} />}
             {page === "tests" && <TestBankPage openLesson={openLesson} />}
-            {page === "roadmap" && <RoadmapPage navigate={navigate} />}
+            {page === "roadmap" && <RoadmapPage openWriting={openWriting} onDirtyChange={onCourseDirtyChange} />}
           </>}
           <footer className="main-footer"><span>Ruang kecil untuk belajar, setiap hari.</span><button onClick={() => setModal({ kind: "credits" })}>Tentang versi awal & sumber</button></footer>
         </main>
@@ -169,7 +177,7 @@ function AppShell() {
       ))}</nav>
       {modal && <Dialog key={modalKey} title={modalTitle} wide={modal.kind === "writing" || modal.kind === "kana"} onClose={closeModal}>
         {modal.kind === "kana" && selectedKana && <KanaDetails character={selectedKana.character} onWriting={() => openWriting(selectedKana.character)} onChange={openKana} />}
-        {modal.kind === "writing" && writingTarget && <WritingPad kana={writingTarget} initial={modal.attempt} onSave={saveWriting} onDirtyChange={setWritingDirty} />}
+        {modal.kind === "writing" && writingTarget && <WritingPad kana={writingTarget} initial={modal.attempt} onSave={saveWriting} onDirtyChange={onWritingDirtyChange} />}
         {modal.kind === "lesson" && <LessonDialog lessonId={modal.id} onClose={() => setModal(null)} />}
         {modal.kind === "settings" && <SettingsDialog openCredits={() => setModal({ kind: "credits" })} />}
         {modal.kind === "progress" && <ProgressDetails />}

@@ -30,6 +30,9 @@ export type ExamAttempt = {
   workbook?: Workbook;
   activeGroupId?: string;
 };
+export type CourseResponse = { choice?: number; checked?: boolean; listened?: boolean; assisted?: boolean };
+export type CourseChapterProgress = { completedSteps: string[]; responses: Record<string, CourseResponse>; notes: Record<string, string> };
+export type CourseProgress = { active?: { chapterId: string; stepId: string }; chapters: Record<string, CourseChapterProgress> };
 export type LearningState = {
   version: 1;
   preferences: Preferences;
@@ -43,6 +46,7 @@ export type LearningState = {
   mnemonics?: Record<string, string>;
   examAttempts?: ExamAttempt[];
   roadmap?: { stage: "foundation" | "N5" | "N4" | "N3" | "N2" | "N1"; checkpoints: string[] };
+  course?: CourseProgress;
 };
 export type Kana = { character: string; romaji: string; script: Script; group: string; category: "basic" | "voiced" | "small" };
 export type KanaAsset = {

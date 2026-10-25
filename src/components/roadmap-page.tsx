@@ -1,64 +1,65 @@
 "use client";
 import { useState } from "react";
-import { ROADMAP, ROADMAP_SOURCES, roadmapEvidence, studyMinutes, type StageId } from "@/lib/roadmap";
-import type { Page, Subject } from "@/lib/types";
+import { ROADMAP, roadmapEvidence, studyMinutes, type StageId } from "@/lib/roadmap";
+import { COURSE_CHAPTERS, COURSE_MODULES, COURSE_SOURCES, chaptersForStage } from "@/lib/course";
+import { completedSteps, openCourseStep, resumeStep } from "@/lib/course-progress";
+import type { CourseChapter } from "@/lib/course-types";
 import { useLearning } from "./learning-store";
-import { Icon } from "./icon";
 import { PhraseLibrary } from "./phrase-library";
+import { CourseReader } from "./course-reader";
+import { useCourseSave } from "./use-course-save";
 
-export function RoadmapPage({ navigate }: { navigate: (page: Page) => void }) {
-  const { state, update } = useLearning();
+export function RoadmapPage({ openWriting, onDirtyChange }: { openWriting: (text: string) => void; onDirtyChange: (dirty: boolean) => void }) {
+  const { state } = useLearning();
   const [tab, setTab] = useState<"path" | "phrases">("path");
-  const [busy, setBusy] = useState(false);
+  const [showIndex, setShowIndex] = useState(false);
+  const { save, blocked, status, retry } = useCourseSave(onDirtyChange);
   const selected = state.roadmap?.stage ?? "foundation";
   const stage = ROADMAP.find(item => item.id === selected) ?? ROADMAP[0];
-  const completed = state.roadmap?.checkpoints ?? [];
+  const chapters = chaptersForStage(selected);
+  const chapter = !showIndex ? chapters.find(item => item.id === state.course?.active?.chapterId) : undefined;
+  const step = chapter ? resumeStep(state, chapter) : undefined;
+  const recommended = chapters.find(item => completedSteps(state, item) < item.steps.length) ?? chapters[0];
+  const checkpoints = state.roadmap?.checkpoints ?? [];
   const plan = studyMinutes(state.preferences.minutes);
-  function openStudy(subject: Subject) {
-    try {
-      window.sessionStorage.setItem("learn-japanese-level", selected === "foundation" ? "N5" : selected);
-      window.sessionStorage.setItem("learn-japanese-subject", subject);
-    } catch {}
-    navigate("learn");
+  const enriched = COURSE_CHAPTERS.filter(item => item.practiceBank?.length);
+  const practiceCount = enriched.reduce((sum, item) => sum + item.practiceBank!.length, 0);
+  async function openChapter(item: CourseChapter) {
+    if (await save(current => openCourseStep(current, item, resumeStep(current, item).id))) {
+      setShowIndex(false);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
   }
   async function selectStage(id: StageId) {
-    setBusy(true);
-    await update(current => ({ ...current, roadmap: { stage: id, checkpoints: current.roadmap?.checkpoints ?? [] } }));
-    setBusy(false);
-  }
-  async function toggle(id: string) {
-    setBusy(true);
-    await update(current => {
-      const previous = current.roadmap?.checkpoints ?? [];
-      return { ...current, roadmap: { stage: current.roadmap?.stage ?? selected, checkpoints: previous.includes(id) ? previous.filter(value => value !== id) : [...previous, id] } };
-    });
-    setBusy(false);
+    if (await save(current => ({ ...current, roadmap: { stage: id, checkpoints: current.roadmap?.checkpoints ?? [] } }))) setShowIndex(true);
   }
   return <>
-    <div className="page-heading"><div><p className="eyebrow">学習の道筋 · arah belajar</p><h1>Satu tahap, satu kemampuan.</h1><p>Pilih titik mulai, latih dalam konteks, lalu periksa apa yang sudah bisa kamu lakukan.</p></div></div>
-    <div className="subject-tabs"><button className={tab === "path" ? "active" : ""} aria-pressed={tab === "path"} onClick={() => setTab("path")}>Jalur belajar</button><button className={tab === "phrases" ? "active" : ""} aria-pressed={tab === "phrases"} onClick={() => setTab("phrases")}>Ungkapan & tips</button></div>
+    <div className="page-heading"><div><p className="eyebrow">学習の道筋 · RUANG KURIKULUM</p><h1>Belajar, satu bab setiap kali.</h1><p>Kenali materi, coba latihan, lalu gunakan sendiri. Semua langkah ada di sini.</p></div></div>
+    <div className="subject-tabs"><button disabled={blocked} className={tab === "path" ? "active" : ""} aria-pressed={tab === "path"} onClick={() => setTab("path")}>Jalur belajar</button><button disabled={blocked} className={tab === "phrases" ? "active" : ""} aria-pressed={tab === "phrases"} onClick={() => setTab("phrases")}>Ungkapan & tips</button></div>
+    <div className="course-save-status" role={status === "error" ? "alert" : "status"}>{status === "saving" ? "Menyimpan progres…" : status === "saved" ? "Progres tersimpan di perangkat ini." : status === "error" ? "Perubahan belum tersimpan. Coba simpan lagi sebelum berpindah." : "Posisi, jawaban, dan catatan disimpan otomatis."}{status === "error" && <button className="text-button" onClick={retry}>Coba simpan lagi</button>}</div>
     {tab === "phrases" ? <PhraseLibrary/> : <>
-      <div className="roadmap-layout">
-        <nav className="roadmap-stages" aria-label="Tahapan roadmap">{ROADMAP.map((item, index) => <button key={item.id} disabled={busy} aria-current={selected === item.id ? "step" : undefined} onClick={() => selectStage(item.id)}><span className="stage-number">{String(index + 1).padStart(2, "0")}</span><span><strong>{item.id === "foundation" ? "Fondasi" : item.id}</strong><small>{item.title}</small></span><span className="stage-count">{item.checkpoints.filter(checkpoint => completed.includes(checkpoint.id)).length}/{item.checkpoints.length}</span></button>)}</nav>
-        <section className="roadmap-detail" aria-label="Rencana tahap terpilih">
-          <p className="eyebrow">{stage.id === "foundation" ? "SEBELUM N5" : stage.id} / TARGET KEMAMPUAN</p>
-          <h2>{stage.title}</h2><p className="roadmap-aim">{stage.aim}</p>
-          <p className="roadmap-focus"><strong>Fokus materi</strong>{stage.focus}</p>
-          <button className="primary-button" onClick={() => openStudy(stage.subject)}>Buka materi tahap ini<Icon name="arrow" size={17}/></button>
-          <div className="roadmap-checklist"><h3>Cek kemampuanmu</h3><p>Centang setelah kamu mencobanya sendiri. Ini refleksi pribadi, bukan hasil tes atau sertifikasi level.</p>{stage.checkpoints.map(checkpoint => <label key={checkpoint.id}><input type="checkbox" disabled={busy} checked={completed.includes(checkpoint.id)} onChange={() => toggle(checkpoint.id)}/><span>{checkpoint.text}</span></label>)}</div>
-          <p className="roadmap-evidence"><Icon name="book" size={16}/>{roadmapEvidence(state, selected)}<span>Catatan aktivitas aplikasi</span></p>
-        </section>
-      </div>
-      <section className="roadmap-session"><div className="section-heading"><div><p className="eyebrow">RUTINITAS YANG BISA DIULANG</p><h2>Rencana {plan.total} menit hari ini.</h2></div><label>Durasi<select aria-label="Durasi rencana belajar" value={state.preferences.minutes} disabled={busy} onChange={async event => { const minutes = Number(event.target.value); setBusy(true); await update(current => ({ ...current, preferences: { ...current.preferences, minutes } })); setBusy(false); }}>{[...new Set([10, 20, 30, 45, 60, state.preferences.minutes])].sort((a,b) => a-b).map(minutes => <option key={minutes} value={minutes}>{minutes} menit</option>)}</select></label></div>
-        <ol className="session-steps">
-          <li><span>{plan.review}′</span><div><h3>Ingat kembali</h3><p>Buka kata yang jatuh tempo. Coba sebutkan arti sebelum membalik kartu.</p></div><button className="text-button" onClick={() => navigate("review")}>Review<Icon name="arrow" size={16}/></button></li>
-          <li><span>{plan.input}′</span><div><h3>Baca atau dengarkan</h3><p>{selected === "foundation" ? "Pilih satu baris kana, dengarkan, lalu cocokkan bunyi dan bentuk." : "Buka satu materi sesuai tahapmu. Cari ide utama sebelum membuka arti kata."}</p></div><button className="text-button" onClick={() => openStudy(selected === "foundation" ? "kana" : "dokkai")}>Materi<Icon name="arrow" size={16}/></button></li>
-          <li><span>{plan.output}′</span><div><h3>Gunakan lagi</h3><p>Pilih satu ungkapan, ucapkan, lalu ganti satu bagiannya dengan informasi tentang dirimu.</p></div><button className="text-button" onClick={() => setTab("phrases")}>Ungkapan<Icon name="arrow" size={16}/></button></li>
-        </ol>
-      </section>
-      <details className="roadmap-notes"><summary>Cara mengevaluasi minggu ini</summary><ol><li>Pilih dua atau tiga target yang masih belum nyaman digunakan.</li><li>Ulangi satu teks tanpa bantuan romaji, lalu cek bagian yang terlewat.</li><li>Kerjakan latihan sesuai tahapmu dan tulis alasan jawaban yang salah.</li><li>Sesuaikan tahap atau durasi. Tidak perlu menunggu seluruh daftar kata hafal untuk mulai membaca.</li></ol><button className="text-button" onClick={() => { try { window.sessionStorage.setItem("learn-japanese-test-level", selected === "foundation" ? "N5" : selected); } catch {} navigate("tests"); }}>Buka bank latihan tahap ini<Icon name="arrow" size={16}/></button></details>
-      <p className="source-caption">Roadmap disusun untuk aplikasi dengan rujukan berikut. Urutan kegiatan dan durasi adalah saran belajar; level JF/CEFR tidak disamakan langsung dengan JLPT.</p>
-      <div className="roadmap-sources">{ROADMAP_SOURCES.map(source => <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.name} ↗</a>)}</div>
+      <nav className="course-levels" aria-label="Tahapan roadmap">{ROADMAP.map(item => {
+        const items = chaptersForStage(item.id), done = items.filter(value => completedSteps(state, value) === value.steps.length).length;
+        return <button key={item.id} disabled={blocked} aria-current={selected === item.id ? "step" : undefined} onClick={() => selectStage(item.id)}><strong>{item.id === "foundation" ? "Fondasi" : item.id}</strong><small>{done}/{items.length} bab</small></button>;
+      })}</nav>
+      {chapter && step ? <>
+        <div className="course-reader-toolbar"><button className="text-button" disabled={blocked} onClick={() => setShowIndex(true)}>← Daftar modul & bab</button><span>{COURSE_MODULES.find(item => item.id === chapter.moduleId)?.title}</span></div>
+        <CourseReader chapter={chapter} step={step} nextChapter={COURSE_CHAPTERS[COURSE_CHAPTERS.findIndex(item => item.id === chapter.id) + 1]} save={save} blocked={blocked} openChapter={openChapter} openWriting={openWriting}/>
+      </> : <>
+        <section className="course-overview" aria-label="Kurikulum tahap terpilih"><div><p className="eyebrow">{selected === "foundation" ? "SEBELUM N5" : selected} / {COURSE_MODULES.filter(item => item.stage === selected).length} MODUL · {chapters.length} BAB · {chapters.reduce((sum, item) => sum + item.steps.length, 0)} LANGKAH</p><h2>{stage.title}</h2><p>{stage.aim}</p><p className="course-scope">{selected === "foundation" ? "Paket kana bertahap: bentuk, bacaan, bunyi, dan praktik. Pilih bab pertama jika baru mulai." : selected === "N5" ? "Kalimat pertama, bentuk て・ない・た, dan lima bab konteks sehari-hari. Bab perkenalan, kegiatan harian, serta ketiga bentuk kata kerja dilengkapi masing-masing 30 soal tambahan. Ini jalur pengantar, belum mencakup seluruh materi ujian N5." : "Lima bab latihan konteks terpilih. Jalur ini belum merupakan silabus lengkap; gunakan prasyarat modul untuk memilih titik mulai."}</p></div><aside><p className="eyebrow">LANGKAH YANG DISARANKAN</p><h3>{recommended.title}</h3><p>{recommended.goal}</p><button className="primary-button" disabled={blocked} onClick={() => openChapter(recommended)}>{completedSteps(state, recommended) ? "Lanjutkan bab" : "Mulai bab"} →</button></aside></section>
+        <p className="course-placement">Sudah pernah belajar? Semua bab dapat dibuka. Urutan ini saran belajar; progres mencatat kegiatan, bukan sertifikasi kemampuan.</p>
+        <div className="course-module-list">{COURSE_MODULES.filter(item => item.stage === selected).map(module => <section className="course-module" key={module.id}><header><h3>{module.title}</h3><p>{module.description}</p><p><strong>Bekal yang disarankan:</strong> {module.prerequisite}</p></header><ol>{module.chapterIds.map(id => {
+          const item = chapters.find(candidate => candidate.id === id)!;
+          const count = completedSteps(state, item);
+          return <li key={id}><button disabled={blocked} onClick={() => openChapter(item)} aria-label={`Buka bab: ${item.title}`}><span className="course-chapter-number">{String(chapters.indexOf(item) + 1).padStart(2, "0")}</span><span className="course-chapter-copy"><strong>{item.title}</strong><small>{item.goal}</small></span><span className="course-chapter-meta">{count === item.steps.length ? "Selesai ✓" : `${count}/${item.steps.length} langkah`}<small>±{item.minutes} menit</small>{!!item.practiceBank?.length && <small>+{item.practiceBank.length} soal opsional</small>}</span><span aria-hidden="true">→</span></button></li>;
+        })}</ol></section>)}</div>
+        <details className="roadmap-checklist course-reflection"><summary>Refleksi kemampuan · {stage.id === "foundation" ? "Fondasi" : stage.id}</summary><p>Checklist pribadimu dari roadmap sebelumnya tetap tersimpan. Centang ini terpisah dari penyelesaian bab.</p>{stage.checkpoints.map(checkpoint => <label key={checkpoint.id}><input type="checkbox" disabled={blocked} checked={checkpoints.includes(checkpoint.id)} onChange={() => save(current => {
+          const previous = current.roadmap?.checkpoints ?? [];
+          return { ...current, roadmap: { stage: selected, checkpoints: previous.includes(checkpoint.id) ? previous.filter(value => value !== checkpoint.id) : [...previous, checkpoint.id] } };
+        })}/><span>{checkpoint.text}</span></label>)}<p className="roadmap-evidence">{roadmapEvidence(state, selected)}<span>Catatan aktivitas aplikasi</span></p></details>
+        <section className="roadmap-session"><div className="section-heading"><div><p className="eyebrow">RUTINITAS YANG BISA DIULANG</p><h2>Rencana {plan.total} menit hari ini.</h2></div><label>Durasi<select aria-label="Durasi rencana belajar" value={state.preferences.minutes} disabled={blocked} onChange={event => { const minutes = Number(event.target.value); void save(current => ({ ...current, preferences: { ...current.preferences, minutes } })); }}>{[...new Set([10, 20, 30, 45, 60, state.preferences.minutes])].sort((a,b) => a-b).map(minutes => <option key={minutes} value={minutes}>{minutes} menit</option>)}</select></label></div><ol className="session-steps"><li><span>{plan.review}′</span><div><h3>Ingat kembali</h3><p>Buka catatan bab sebelumnya. Ucapkan kata atau jelaskan polanya tanpa contoh.</p></div></li><li><span>{plan.input}′</span><div><h3>Pelajari satu bagian</h3><p>Kerjakan materi, lalu periksa pemahaman lewat kuis di dalam bab.</p></div><button className="text-button" disabled={blocked} onClick={() => openChapter(recommended)}>Buka bab →</button></li><li><span>{plan.output}′</span><div><h3>Gunakan sendiri</h3><p>Selesaikan tugas penggunaan dan tulis hal yang ingin kamu ulangi.</p></div></li></ol></section>
+      </>}
+      <details className="roadmap-notes course-sources"><summary>Cakupan dan rujukan kurikulum</summary><p>{COURSE_MODULES.length} modul, {COURSE_CHAPTERS.length} bab orisinal: {chaptersForStage("foundation").length} Fondasi, {chaptersForStage("N5").length} N5, dan masing-masing 5 N4–N1. Fondasi–N5 adalah pengantar; N4–N1 latihan konteks terpilih, bukan kursus lengkap atau jaminan kelulusan JLPT. Bentuk て・ない・た dasar tersedia; adjektiva, fungsi konjugasi lanjutan, dan cakupan tata bahasa yang lebih luas masih perlu ditambah. Materi belum ditinjau pengajar.</p><p>{enriched.length} bab diperkaya dengan {practiceCount} soal opsional, contoh terbimbing, dan sumber per materi. Soal memakai pilihan ganda, termasuk isian terarah dan koreksi kalimat; jawaban tulisan bebas belum dinilai otomatis. Level JF/CEFR tidak disamakan langsung dengan JLPT.</p><div className="roadmap-sources">{COURSE_SOURCES.map(source => <div key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title} ↗</a><p>{source.use}</p></div>)}</div></details>
     </>}
   </>;
 }

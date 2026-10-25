@@ -82,6 +82,7 @@ test("legacy progress stays intact while an unversioned workbook draft is explic
   await seedProgress(page, state);
   await page.goto("/#roadmap");
   await page.reload();
+  await page.getByText("Refleksi kemampuan · N3", { exact: true }).click();
   await expect(page.getByLabel("Saya merangkum isi bacaan dengan kata sendiri.")).toBeChecked();
   await page.getByRole("button", { name: "Ungkapan & tips", exact: true }).click();
   await expect(page.locator(".phrase-entry").first().getByRole("button", { name: "Tersimpan untuk review", exact: true })).toBeDisabled();
@@ -120,6 +121,7 @@ test("invalid nested IndexedDB data is preserved and cannot be overwritten by a 
   await page.reload();
   await expect(page.getByText("Data tersimpan belum dapat dibaca. Data asli tetap dipertahankan.", { exact: true })).toBeVisible();
   await page.goto("/#roadmap");
+  await page.getByText("Refleksi kemampuan · Fondasi", { exact: true }).click();
   await page.getByLabel("Saya membaca kana dasar tanpa romaji.").click();
   await expect(page.getByText("Penyimpanan belum tersedia. Data belum disimpan.", { exact: true })).toBeVisible();
   expect(await storedProgress(page)).toEqual(invalid);

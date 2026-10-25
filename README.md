@@ -2,7 +2,7 @@
 
 Rancangan aplikasi belajar bahasa Jepang pribadi untuk desktop, ponsel, dan iPad.
 
-Status: revisi 0.4, 21 Oktober 2026, dengan persiapan update Vercel. Aplikasi menggunakan Next.js 16.4.2, React 19, dan TypeScript. Lihat [roadmap, romaji, dan video](docs/REVISION_04.md), [cakupan data](docs/EVALUATION_03.md), serta [hasil pemeriksaan](docs/VALIDATION.md).
+Status: revisi 0.8, 25 Oktober 2026, pengayaan kegiatan harian dan konjugasi N5 lokal. Aplikasi menggunakan Next.js 16.4.2, React 19, dan TypeScript. Lihat [kegiatan harian, bentuk ない/た, dan latihan tambahan](docs/REVISION_08.md), [pengayaan awal](docs/REVISION_07.md), [cakupan data](docs/EVALUATION_03.md), serta [hasil pemeriksaan](docs/VALIDATION.md).
 
 ## Menjalankan aplikasi
 
@@ -31,7 +31,7 @@ npm start
 ## Fitur yang sudah berjalan
 
 - Hari ini: jurnal materi berikutnya, antrean review, indeks N5–N1, progres nyata, dan latihan kedai yang dapat dibuka.
-- Roadmap: enam tahap kana–N1, checklist kemampuan tersimpan, rencana harian, akses materi sesuai tahap, serta 48 ungkapan dengan arti Indonesia, contoh, tips, audio, kuis, dan simpan ke review.
+- Roadmap: 14 modul / 40 bab / 222 langkah inti dalam enam tahap kana–N1, ditambah 180 soal opsional pada enam bab Fondasi–N5. Pengayaan mencakup bunyi kana, perkenalan, kegiatan harian, serta bentuk て・ない・た. Materi bertahap, tabel pola, dialog, contoh/audio, pembahasan, sumber per materi, filter kesalahan, serta catatan otomatis berada dalam bab; posisi dan jawaban dapat dilanjutkan setelah reload. N4–N1 berisi latihan konteks terpilih, belum silabus lengkap. Checklist refleksi, rencana harian, dan 48 ungkapan dengan arti Indonesia/tips/kuis/review tetap tersedia.
 - Belajar: hiragana dan katakana dasar, dakuten/handakuten, kana kecil, panduan nomor/panah goresan, dan animasi menulis.
 - Praktik: huruf, kata, enam kalimat, dan teks sendiri hingga 80 karakter; canvas sentuhan/pena/mouse, jiplak/salin/ingatan, undo/redo per kotak, simpan parsial dan lanjutkan.
 - Koreksi geometris: bentuk/panjang, arah, urutan, titik mulai/akhir, goresan hilang/tambahan, toleransi, dan sorotan tinta asli.

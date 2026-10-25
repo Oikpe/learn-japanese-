@@ -4,6 +4,7 @@
 @import "../styles/writing.css";
 @import "../styles/revision.css";
 @import "../styles/roadmap.css";
+@import "../styles/course.css";
 
 :root {
   --background: #fafaf8;

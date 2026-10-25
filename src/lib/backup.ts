@@ -50,6 +50,22 @@ function examAttempt(value: unknown): boolean {
     (value.activeGroupId === undefined || value.workbook.groups.some(group => group.id === value.activeGroupId));
 }
 
+// Archive IDs survive catalog changes; object keys must still be safe to merge.
+const courseId = (value: unknown): value is string => text(value, 120) && /^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(value) && !["__proto__", "prototype", "constructor"].includes(value);
+const courseRecord = (value: unknown): value is Record<string, unknown> => record(value) && Object.keys(value).every(key => !["__proto__", "prototype", "constructor"].includes(key));
+function courseMap(value: unknown, check: (item: unknown) => boolean, limit: number): boolean {
+  return record(value) && Object.keys(value).length <= limit && Object.entries(value).every(([key, item]) => courseId(key) && check(item));
+}
+function courseProgress(value: unknown): boolean {
+  if (!courseRecord(value) || (value.active !== undefined && (!courseRecord(value.active) || !courseId(value.active.chapterId) || !courseId(value.active.stepId)))) return false;
+  return courseMap(value.chapters, chapter => courseRecord(chapter) &&
+    Array.isArray(chapter.completedSteps) && chapter.completedSteps.length <= 200 && chapter.completedSteps.every(courseId) && new Set(chapter.completedSteps).size === chapter.completedSteps.length &&
+    courseMap(chapter.responses, response => courseRecord(response) &&
+      (response.choice === undefined || (number(response.choice, 0, 99) && Number.isInteger(response.choice))) &&
+      [response.checked, response.listened, response.assisted].every(flag => flag === undefined || typeof flag === "boolean"), 200) &&
+    courseMap(chapter.notes, note => text(note, 4000), 200), 1000);
+}
+
 export function validateBackupState(value: unknown): value is LearningState {
   if (!isLearningState(value)) return false;
   const preferences = value.preferences;
@@ -68,6 +84,7 @@ export function validateBackupState(value: unknown): value is LearningState {
     (value.mnemonics === undefined || (record(value.mnemonics) && Object.entries(value.mnemonics).every(([key, note]) => text(key, 200) && text(note, 1000)))) &&
     (value.roadmap === undefined || (record(value.roadmap) && ["foundation", "N5", "N4", "N3", "N2", "N1"].includes(String(value.roadmap.stage)) && list(value.roadmap.checkpoints, item => typeof item === "string" && isCheckpointId(item)) && new Set(value.roadmap.checkpoints).size === value.roadmap.checkpoints.length)) &&
     (value.examAttempts === undefined || list(value.examAttempts, examAttempt)) &&
+    (value.course === undefined || courseProgress(value.course)) &&
     record(value.reviews) && Object.entries(value.reviews).every(([key, review]) => !["__proto__", "constructor", "prototype"].includes(key) &&
       record(review) && text(review.wordId, 200) && key === review.wordId && date(review.dueAt) && number(review.interval) && number(review.repetitions) &&
       (review.lastReviewedAt === undefined || date(review.lastReviewedAt)));

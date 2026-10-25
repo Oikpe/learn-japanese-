@@ -6,22 +6,23 @@ function wav() {
   buffer.write("RIFF"); buffer.writeUInt32LE(buffer.length - 8, 4); buffer.write("WAVEfmt ", 8); buffer.writeUInt32LE(16, 16); buffer.writeUInt16LE(1, 20); buffer.writeUInt16LE(1, 22); buffer.writeUInt32LE(16000, 24); buffer.writeUInt32LE(32000, 28); buffer.writeUInt16LE(2, 32); buffer.writeUInt16LE(16, 34); buffer.write("data", 36); buffer.writeUInt32LE(samples * 2, 40);
   return buffer;
 }
-test("roadmap persists self-assessment and opens the correct level and subject", async ({ page }) => {
+test("roadmap persists reflection and opens a chapter within the selected level", async ({ page }) => {
   await page.goto("/#roadmap");
   await page.getByRole("navigation", { name: "Tahapan roadmap" }).getByRole("button", { name: /N3/ }).click();
+  await page.getByText("Refleksi kemampuan · N3", { exact: true }).click();
   const checkpoint = page.getByLabel("Saya merangkum isi bacaan dengan kata sendiri.");
   await checkpoint.click();
   await expect(checkpoint).toBeChecked();
   await page.getByLabel("Durasi rencana belajar").selectOption("30");
   await expect(page.getByRole("heading", { name: "Rencana 30 menit hari ini." })).toBeVisible();
   await page.reload();
+  await page.getByText("Refleksi kemampuan · N3", { exact: true }).click();
   await expect(checkpoint).toBeChecked();
   await page.screenshot({ path: "artifacts/revision4-roadmap-desktop.png", fullPage: true });
-  await page.getByRole("button", { name: "Buka materi tahap ini", exact: true }).click();
-  await expect(page).toHaveURL(/#learn$/);
-  await expect(page.locator(".level-selector button[aria-pressed=true]")).toHaveText("N3");
-  await expect(page.locator(".subject-tabs button[aria-pressed=true]")).toContainText("Membaca");
-  await page.goto("/#roadmap");
+  await page.getByRole("button", { name: "Buka bab: Rapat dari rumah", exact: true }).click();
+  await expect(page).toHaveURL(/#roadmap$/);
+  await expect(page.getByRole("region", { name: "Ruang pelajaran" })).toContainText("Rapat dari rumah");
+  await expect(page.getByRole("navigation", { name: "Langkah bab" })).toBeVisible();
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

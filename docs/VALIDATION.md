@@ -1,5 +1,30 @@
 ﻿# Catatan validasi
 
+## Revisi 0.8 dan penyelesaian 0.7, 25 Oktober 2026
+
+- **`npm run deploy:check`: exit 0. TypeScript, 44/44 tes unit, build produksi, dan 42/42 E2E Chromium lulus.** Seluruh E2E memakai hasil produksi pada port 3002. Log lengkap: `artifacts/revision8-validation.log`.
+- Sesi dilanjutkan dari file yang sudah tersimpan. Log `enrichment-validation-final.log` lama masih berisi satu tes tampilan gagal: elemen terlepas saat tes menggulir sebelum perpindahan soal selesai. Penantian judul soal dan konfirmasi simpan sudah tersimpan pada tes; tiga E2E pengayaan awal lulus saat dijalankan ulang, kemudian ikut lulus dalam pemeriksaan lengkap di atas.
+- Katalog 14 modul / 40 bab / 222 langkah inti + 180 soal opsional diperiksa. Enam bank memiliki 30 soal, lima topik, dan enam soal audio per bank. Validator memeriksa ID, opsi/kunci, sumber, tabel, tujuan remedial, serta cadangan dan posisi soal. Fixture lama tetap utuh, ditambah 103 langkah; kontrak seluruh 402 langkah tercakup.
+- Pemulihan JSON membuktikan bab kegiatan harian yang sudah selesai tetap memiliki jawaban kuis dan catatan lama serta tampil 5/6. Menyelesaikan pendalaman baru menjadi 6/6; jawaban latihan tambahan bertahan setelah reload tanpa mengubah syarat penyelesaian bab.
+- Alur baru ない diuji dari materi, jawaban salah/benar, audio dengan bantuan, hingga catatan praktik dan bab berikutnya た. Setelah reload, praktik tetap tersimpan; jawaban bank audio た, status bantuan, dan posisi pulih. **Pelajari lagi** membuka bagian bacaan yang sesuai. Seluruh regresi backup, kegagalan penyimpanan, workbook, review, video, tulisan, dan ungkapan lulus.
+- Tidak ada overflow halaman pada lebar 320/390/768/1440 px untuk materi baru. Enam screenshot `artifacts/revision8-{daily,nai,ta}-{390,1440}.png` diperiksa secara visual. Empat screenshot pengayaan awal `enrichment-{table,quiz}-{390,1440}.png` juga diperiksa; tabel, teks, navigasi, serta latihan tetap terbaca.
+- Run terarah pertama di sandbox tertahan saat penutupan server Windows; hanya PID 29968 yang sudah diverifikasi sebagai server tes port 3002 dihentikan, lalu runner keluar 0. Run final di luar sandbox menutup server normal dan keluar 0 tanpa penghentian manual. Peringatan `NO_COLOR`/`FORCE_COLOR` tidak menggagalkan tes.
+- Konsep rujukan Yokubi diperiksa, atribusi ditampilkan. Tidak menguji ulang model Kokoro/Whisper besar atau layanan Supabase/Vercel live. Bantuan/audio diuji sebagai alur aplikasi, bukan validasi pelafalan. Materi belum ditinjau pengajar dan iPad/Safari fisik belum diuji.
+
+Rincian materi dan kompatibilitas: [REVISION_08.md](REVISION_08.md). Tidak ada commit, push, atau deployment. ZIP source dibuat melalui `npm run backup:source`; progres IndexedDB browser dan video tidak termasuk.
+
+## Revisi 0.6, 24 Oktober 2026
+
+- `npm run deploy:check`: **41/41 unit, 36/36 E2E Chromium pada hasil produksi, TypeScript, dan build lulus**, exit 0. Log akhir: `artifacts/roadmap-validation.log`.
+- Data 14 modul / 37 bab / 201 langkah diperiksa untuk ID unik, referensi modul/bab/latihan lama, opsi/jawaban, contoh pola, soal menyimak berbeda dari membaca, dan ketersediaan panduan kana/kanji lokal.
+- Tes progres membuktikan jawaban salah/belum diperiksa, audio belum diputar tanpa bantuan, dan catatan kosong tidak menuntaskan langkah. Pengakuan latihan lama terbatas pada langkah yang sesuai. Cadangan lama, draf baru, dan ID arsip diterima; bentuk rusak, duplikasi, angka tidak valid, catatan terlalu panjang, serta key berbahaya ditolak.
+- Browser membuka materi/kuis/menyimak/praktik pada Fondasi dan N5–N1 tetap di `#roadmap`. Pilihan sebelum diperiksa, hasil, bantuan teks, catatan, dan posisi bertahan setelah reload; bab berikutnya dapat dibuka. Ekspor memuat penyelesaian dan bantuan. Pemulihan JSON juga memperbarui catatan yang sedang terbuka.
+- Kegagalan IndexedDB disimulasikan dengan `QuotaExceededError`: draf tetap dapat diedit, navigasi dilindungi, dan retry menyimpan draf terbaru. Pemeriksaan kuis yang gagal disimpan tidak menampilkan sukses sebelum transaksi ulang berhasil.
+- Ruang menulis dibuka langsung dari Roadmap; batal menutup atau berganti hash mempertahankan goresan. Menyimpan tulisan tidak otomatis menganggap bab selesai. Checklist lama dan kata/jadwal review tetap utuh setelah pemulihan.
+- Screenshot `artifacts/roadmap-index-390.png`, `roadmap-index-1440.png`, `roadmap-reader-390.png`, dan `roadmap-reader-1440.png` diperiksa secara visual. Overflow lulus pada lebar 320/390/768/1440 px. Regresi workbook, ungkapan, review, video, backup, dan tulisan tetap lulus.
+- Konfigurasi produksi mengganti server dasar, sehingga hanya `next start` port 3002 yang dipakai. Teardown Windows masih tertahan; setelah seluruh kasus lulus, hanya PID server tes yang terverifikasi dihentikan dan runner keluar 0. Tes awal radio diperbaiki agar menunggu commit asinkron; screenshot indeks kini menunggu komponen selesai dimuat.
+- Sumber Irodori/Starter dan kemampuan JLPT diperiksa ulang. Model Kokoro/Whisper besar tidak diuji ulang; tes ketiadaan suara memakai fixture daftar suara kosong. Tidak mengklaim validasi pelafalan, penguasaan level, layanan cloud live, atau Safari/iPad fisik. Detail: [REVISION_06.md](REVISION_06.md). Tidak ada commit/push/deployment.
+
 ## Revisi 0.5, 22 Oktober 2026
 
 - `npm run deploy:check`: TypeScript, persiapan aset bacaan, **36/36 tes unit**, build produksi, dan **29/29 E2E Chromium pada hasil produksi** lulus (exit 0).

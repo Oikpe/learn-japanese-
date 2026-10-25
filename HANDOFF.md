@@ -2,6 +2,60 @@
 
 Workspace `D:\LearnJapanese`. Next.js 16.4.2 / React 19 / TypeScript / Node 22.x. Antarmuka Indonesia; korpus impor masih Inggris. Baca `AGENTS.md`, `DESIGN.md`, dan `docs/EVALUATION_03.md`. Panduan Next yang terpasang memakai ekstensi `.md` pada `node_modules/next/dist/docs/`.
 
+## Persiapan update website — revisi 0.8
+
+Pengguna meminta menyiapkan versi saat ini untuk update website lama dan meminta langkah demi langkah; pengayaan N4–N1 tetap ditunda. [docs/UPDATE_VERCEL.md](docs/UPDATE_VERCEL.md) diperbarui ke revisi 0.8, termasuk commit/push GitHub → proyek Vercel lama, ciri versi baru, dan verifikasi progres. Branch lokal `main`, remote `https://github.com/Oikpe/learn-japanese-.git`, commit sebelum persiapan `915f432`.
+
+Sebanyak 5.295 berkas kode/data/tes/konfigurasi dibandingkan dengan ZIP hasil validasi 25 Oktober: tidak berubah dan tidak ada file tambahan. Hasil 44 unit / 42 E2E / TypeScript / build tetap berlaku; tidak dijalankan ulang untuk perubahan dokumentasi. Konfigurasi build/ignore sesuai, tidak ada SQL atau API key baru yang diperlukan. Source tetap lokal; belum ada commit, push, atau deployment oleh agent. Pengguna akan mengikuti panduan. Dashboard Vercel dan deployment live belum diperiksa.
+
+## Implementasi terbaru — kegiatan harian dan bentuk ない/た, revisi 0.8
+
+**Selesai lokal, 25 Oktober 2026.** Pengguna meminta melanjutkan sesi terputus dan mengonfirmasi **kedua pekerjaan**: menuntaskan pemeriksaan pengayaan revisi 0.7 serta menambahkan kegiatan harian dan bentuk ない/た, dengan hasil akhir rapi. Baca [docs/REVISION_08.md](docs/REVISION_08.md) dan [docs/VALIDATION.md](docs/VALIDATION.md).
+
+Katalog sekarang **14 modul / 40 bab / 222 langkah inti + 180 soal opsional**. Ada 9 bab Fondasi, 11 N5, dan masing-masing 5 N4–N1. Kegiatan harian mendapat pendalaman partikel, waktu, empat akhir sopan, dan dialog. Dua bab baru: `n5-nai-form` dan `n5-ta-form`. Urutan modul ketiga N5: **て → ない → た → akhir pekan**. Ketiga bank baru masing-masing 30 soal termasuk enam audio; total enam bank dan 36 soal audio opsional. Bentuk pilihan ganda, bantuan teks, pembahasan, remedial, dan catatan memakai UI/kontrak simpan yang sudah ada.
+
+File baru: `course-daily-enrichment.ts`, `course-negative.ts`, `course-past.ts`, `course-questions-daily.ts`, `course-questions-nai.ts`, `course-questions-ta.ts`; integrasi di `course.ts` dan `course-references.ts`. Delapan rujukan konsep Yokubi tambahan diperiksa dengan atribusi CC BY 4.0; tidak mengimpor kutipan media pihak ketiga. Materi tetap draf berbantuan AI, belum ditinjau pengajar. N5 belum lengkap; adjektiva dan fungsi lanjutan menjadi kemungkinan kelanjutan, N4–N1 belum diperluas pada sesi ini.
+
+**ID/opsi lama dipertahankan; jangan reset database.** Kegiatan harian lama tetap memiliki ID `words/pattern/check/listening/use`; pendalaman baru `daily-workshop-v1` membuat penyelesaian lama tampil 5/6 dengan catatan/jawaban tetap utuh. Bab baru masing-masing enam langkah inti. ID soal baru `extra-v1-daily-*`, `extra-v1-nai-*`, `extra-v1-ta-*`. Fixture `published-course.json` ditambah 103 entri tanpa mengganti yang lama; kini seluruh 402 langkah inti+opsional tercakup. Skema progres tetap v1 dan bank tidak menjadi syarat bab selesai.
+
+**Validasi akhir: `npm run deploy:check` exit 0 — 44/44 unit, 42/42 E2E Chromium produksi, TypeScript, dan build lulus.** Log: `artifacts/revision8-validation.log`. Tiga E2E baru memeriksa pemulihan kegiatan harian lama, penyelesaian ない dan lanjut た, bantuan/soal tersimpan, remedial, serta tabel/sumber pada 320/390/768/1440 px. Screenshot ponsel/desktop diperiksa. Pemeriksaan lengkap dijalankan di luar sandbox agar penutupan server Windows selesai normal; tidak memerlukan penghentian manual pada run final.
+
+Log lama bernama `enrichment-validation-final.log` **bukan hasil lulus penuh**: masih satu tes tampilan gagal saat menggulir sebelum pergantian soal selesai. Perbaikan penantian judul/status sudah tersimpan saat sesi dilanjutkan; seluruh pengayaan awal sekarang ikut lulus pada run final revisi 0.8. Teks cakupan yang rusak menjadi `?` juga diperbaiki dan hitungan cakupan diselaraskan dengan katalog.
+
+Tidak ada commit/push/deploy. Semua perubahan 0.6–0.8 tetap di working tree. Handoff, README, dan catatan revisi tersimpan. ZIP source dibuat melalui `npm run backup:source` di `backups/`; progres browser dan video harus dicadangkan terpisah. Hasil tes tidak membuktikan akurasi pelafalan, tinjauan pengajar, layanan cloud live, atau dukungan iPad/Safari fisik.
+
+Preview produksi revisi 0.8 berjalan di `http://127.0.0.1:3000/#roadmap` pada akhir sesi (exec session 74437). Jika proses sudah berhenti, jalankan `npm start` untuk build yang ada atau `npm run dev` untuk mengembangkan. Catatan preview di bagian riwayat adalah kondisi sesi lama.
+
+## Riwayat — pengayaan materi tahap awal, revisi 0.7
+
+Pengguna meminta **“baca HANDOFF.md dan lanjutkan pengayaan materi cuy.”** Pengayaan sekarang sudah diterapkan secara lokal. Baca **[docs/REVISION_07.md](docs/REVISION_07.md)**; catatan diskusi 24 Oktober di bawah merupakan riwayat, bukan larangan atas implementasi yang diminta pada sesi ini.
+
+Prioritas awal Fondasi–N5: dua bab lama diperdalam (kana kecil/bunyi panjang dan perkenalan), ditambah bab baru bentuk て. Total **14 modul / 38 bab / 209 langkah inti + 90 soal opsional** (30 per bab diperkaya, termasuk 18 soal audio). Penjelasan Indonesia berbagian, tabel aturan, contoh terbimbing, perbandingan/kesalahan umum, dialog, dan pembahasan pilihan benar/salah sudah tersedia. Bank dapat dilipat, difilter per topik/belum diperiksa/perlu diulang, dan mengarahkan kembali ke materi terkait.
+
+Rujukan baru: Yokubi (konsep grammar; CC BY 4.0, atribusi per materi) dan IMABI (tautan pendalaman; tidak mengimpor/menterjemahkan halaman). Contoh/dialog/soal dibuat untuk aplikasi. Sumber kandidat lain belum diimpor. Materi tetap draf berbantuan AI dan belum ditinjau pengajar. N4–N1 belum diperkaya pada tahap ini; bentuk ない/た dan cakupan lebih luas masih menjadi kelanjutan.
+
+Data baru: `course-enrichment.ts`, `course-practice-bank.ts`, `course-questions-intro.ts`, `course-questions-te.ts`, `course-references.ts`. `StudyStep.sections` mendukung contoh/tabel; `CourseChapter.practiceBank` menyimpan soal opsional. `allChapterSteps` dipakai untuk posisi/keanggotaan; hitungan selesai bab hanya langkah inti. Skema progres tetap v1. Posisi bank, jawaban, bantuan, dan catatan memakai kontrak simpan/retry yang sama.
+
+**Pertahankan ID dan urutan opsi.** Semua soal lama tidak diubah; ID soal tambahan `extra-v1-…` permanen. Jika makna soal/kunci/opsi berubah, terbitkan ID revisi baru. Fixture `tests/fixtures/published-course.json` mengunci kontrak lama dan soal baru. Bab yang pernah selesai dapat menampilkan satu langkah pendalaman tambahan tanpa kehilangan progres lama. Jangan mereset IndexedDB.
+
+Validasi sesi ini belum tuntas ketika terputus: `artifacts/enrichment-validation-final.log` masih mencatat satu E2E gagal. Penyelesaiannya ada pada revisi 0.8 di atas dan `docs/VALIDATION.md`. Tidak ada commit/push/deploy. Perubahan revisi 0.6 sebelumnya tetap berada di working tree dan dipertahankan.
+
+## Riwayat — riset pengayaan materi, diskusi saja, 24 Oktober 2026
+
+**Baca [docs/ROADMAP_CONTENT_RESEARCH_HANDOFF.md](docs/ROADMAP_CONTENT_RESEARCH_HANDOFF.md) terlebih dahulu.** Setelah implementasi alur roadmap, pengguna menilai penjelasan masih sangat minim dan sumber terlalu terbatas. Pengguna meminta riset komunitas/proyek tambahan untuk memperkaya materi dan kumpulan soal, dengan instruksi eksplisit **“kita diskusikan dulu jangan di benerin dulu”**. Riset sudah dibahas; belum ada persetujuan menerapkan pengayaan konten. Permintaan paling baru hanya menyimpan handoff karena sisa token kurang dari 10%. Jangan menganggap permintaan handoff sebagai izin implementasi.
+
+Dokumen baru menyimpan shortlist sumber beserta URL/izin/batasnya, temuan penarikan latihan Genki, usulan format bab dan 30–50 soal per bab (belum disetujui), peta kode dan keterbatasan skema soal/progres saat ini, serta langkah melanjutkan diskusi. Tidak ada materi/soal baru diimpor pada tahap riset. Implementasi revisi 0.6 di bawah tetap menjadi keadaan kode terakhir; hasil tesnya adalah hasil sesi implementasi, tidak dijalankan ulang untuk perubahan dokumentasi ini.
+
+## Implementasi terakhir — Roadmap mandiri, revisi 0.6, 24 Oktober 2026
+
+Pengguna meminta melanjutkan handoff 22 Oktober. Perombakan alur selesai secara lokal: Roadmap memiliki indeks tingkat/modul/bab dan pembaca pelajaran sendiri. **14 modul / 37 bab / 201 langkah** memuat materi, kata/arti/audio, panduan goresan, kuis, menyimak dengan bantuan teks opsional, dan catatan praktik otomatis. Kegiatan bab tetap di `#roadmap`; dialog menulis memakai penyimpanan dan perlindungan goresan yang sudah ada.
+
+**Baca [docs/ROADMAP_REBUILD_HANDOFF.md](docs/ROADMAP_REBUILD_HANDOFF.md) dan [docs/REVISION_06.md](docs/REVISION_06.md).** Validator `course` dipakai IndexedDB/JSON/payload akun; cadangan lama tetap diterima, ID arsip dipertahankan, skema tetap v1. Jawaban/draf, bantuan, posisi, dan catatan pulih setelah reload. Penyelesaian menunggu transaksi berhasil; kegagalan memiliki retry. Checklist/refleksi dan review lama utuh. N4–N1 masih latihan konteks terpilih, bukan silabus lengkap; pengantar konjugasi dan perluasan materi tetap gap.
+
+Validasi akhir: `npm run deploy:check` exit 0; **41 unit, 36 E2E Chromium produksi, TypeScript, dan build lulus**. Screenshot indeks/pembaca desktop dan ponsel diperiksa. Tes awal radio diperbaiki dengan klik + tunggu transaksi. Konfigurasi produksi diperbaiki agar tidak ikut menjalankan server dev. Teardown Windows masih tertahan; hanya PID server tes yang terverifikasi dihentikan setelah semua tes selesai.
+
+Preview **hasil produksi terbaru** berjalan di `http://127.0.0.1:3000/#roadmap` pada akhir sesi (exec session 41627). Tidak ada commit/push/deploy. Commit dasar perombakan tetap `915f432`; catatan revisi di bawah adalah riwayat. Log validasi akhir: `artifacts/roadmap-validation.log`.
+
 ## Kelanjutan future updates — 22 Oktober 2026, revisi 0.5
 
 Baca **[docs/FUTURE_UPDATES_DISCUSSION.md](docs/FUTURE_UPDATES_DISCUSSION.md)** dan **[docs/REVISION_05.md](docs/REVISION_05.md)**. Pengguna kini mengizinkan penerapan usulan yang sesuai. Tahap pertama mempertahankan ID checklist/ungkapan sebagai ID permanen, menyimpan salinan kunci dan bagian terakhir workbook, menyamakan validasi IndexedDB/JSON/payload akun, dan mengambil pilihan edisi dari katalog. ID serta format progres versi 1 lama dipertahankan; tidak ada reset atau migrasi database.
@@ -53,7 +107,7 @@ Server pengembangan berjalan pada port 3000 dan dibiarkan untuk evaluasi penggun
 
 ## Data, atribusi, dan rahasia
 
-Progres tetap kompatibel dengan IndexedDB `learn-japanese`, store `learning`, key `state`, version 1. Field opsional baru: `mnemonics`, `examAttempts`, `roadmap`. Validasi JSON ada di `src/lib/backup.ts`; file lama tetap terbaca. Jangan menghapus/migrasi data pengguna secara destruktif.
+Progres tetap kompatibel dengan IndexedDB `learn-japanese`, store `learning`, key `state`, version 1. Field opsional baru: `mnemonics`, `examAttempts`, `roadmap`, `course`. Validasi JSON ada di `src/lib/backup.ts`; file lama tetap terbaca. Jangan menghapus/migrasi data pengguna secara destruktif.
 
 Video/transkrip menggunakan database terpisah `learn-japanese-media`, store `sessions`; menyimpan Blob media. Video tidak ikut backup JSON atau snapshot Supabase. Pengguna bisa mengunduh transkrip VTT. Pergantian halaman melindungi perubahan video yang belum disimpan.
 
