@@ -1,10 +1,10 @@
 # Memperbarui proyek Vercel yang sudah online
 
-Panduan update revisi 0.8, 25 Oktober 2026. Update ini membawa Roadmap dengan pembaca pelajaran mandiri, **14 modul / 40 bab / 222 langkah inti + 180 soal opsional**, pendalaman kegiatan harian, serta bentuk て・ない・た. N4–N1 tetap masing-masing lima bab konteks; pengayaan tingkat tersebut belum dilakukan. Materi tetap dapat dipublikasikan bertahap dengan batas cakupan yang sudah ditampilkan di aplikasi.
+Panduan update revisi 0.10, diperbarui 5 November 2026. Update ini membawa perapihan beranda dan pembaca bab, navigasi ponsel serta pencarian tujuan, Jelajah dengan favorit sumber, kontrol transkrip video, dan perbaikan bantuan menyimak serta pemulihan kegagalan simpan/muat. Katalog tetap **14 modul / 40 bab / 222 langkah inti + 180 soal opsional**. N4–N1 belum diperkaya dan materi belum ditinjau pengajar. Rincian perubahan serta audit visual ada di [EVALUATION_10.md](EVALUATION_10.md).
 
-Pemeriksaan revisi 0.8 sudah lulus: **TypeScript, 44 tes unit, build produksi, dan 42 E2E produksi**, `npm run deploy:check` exit 0. Persiapan update membandingkan 5.295 berkas kode/data/tes/konfigurasi dengan ZIP source hasil validasi: seluruhnya masih sama, tanpa file tambahan. Sesi persiapan ini hanya memperbarui dokumentasi, jadi tidak menjalankan ulang seluruh tes. Jika kode berubah setelah ini, jalankan `npm run deploy:check` lagi sebelum push. Hasil lengkap ada di [VALIDATION.md](VALIDATION.md).
+Pemeriksaan revisi 0.10 pada 4 November lulus: **TypeScript, 47 tes unit, build produksi, dan 51 E2E produksi**, `npm run deploy:check` exit 0. Hasil pemeriksaan ulang sebelum deployment dicatat di [VALIDATION.md](VALIDATION.md). Jika kode berubah setelah pemeriksaan terakhir, jalankan `npm run deploy:check` lagi sebelum push.
 
-Workspace sudah memiliki remote `https://github.com/Oikpe/learn-japanese-.git` dan branch `main`. Pengguna menyatakan aplikasi sudah pernah di-deploy. Hubungan proyek/branch pada dashboard Vercel belum diperiksa dari sesi ini; gunakan **proyek Vercel lama** untuk mempertahankan domainnya.
+Workspace memiliki remote `https://github.com/Oikpe/learn-japanese-.git` dan branch `main`. Pemeriksaan `git ls-remote` pada 5 November menemukan commit remote `780ae2a`, sama dengan HEAD lokal sebelum persiapan ini. Hubungan proyek/branch pada dashboard Vercel belum terverifikasi; gunakan **proyek Vercel lama** untuk mempertahankan domainnya.
 
 ## Persiapan yang sudah dibuat
 
@@ -12,7 +12,7 @@ Workspace sudah memiliki remote `https://github.com/Oikpe/learn-japanese-.git` d
 - `npm run deploy:check` menjalankan TypeScript, persiapan aset, tes unit, build produksi, dan seluruh E2E terhadap `next start` pada port 3002. Server pengembangan port 3000 tidak digunakan untuk pemeriksaan ini.
 - Konfigurasi Vercel tetap Next.js, Node 22.x, Install Command `npm ci`, Build Command `npm run build`, dan Output Directory bawaan framework.
 - Source menyertakan data materi dan panduan lokal di `public/data`, worker di `src/workers`/`public/workers`, serta atribusi/lisensi. Model Whisper/Kokoro dimuat di browser saat digunakan dan tidak dibundel sebagai berkas model besar pada server aplikasi.
-- Tidak ada perubahan SQL Supabase atau versi database untuk update Roadmap ini. Progres lokal tetap memakai database/key versi 1 dengan field opsional `course`. Variabel Supabase yang sudah aktif di proyek Vercel lama tetap digunakan; tidak membutuhkan API key baru.
+- Tidak ada perubahan SQL Supabase atau versi database untuk update ini. Progres lokal tetap versi 1; favorit Jelajah memakai field opsional `savedResourceIds`. Backup lama tetap diterima. Terjemahan transkrip pribadi tersimpan bersama video pada database media terpisah. Pertahankan variabel Supabase yang sudah aktif di proyek Vercel lama; tidak perlu API key baru.
 
 ## Cara update melalui GitHub → Vercel
 
@@ -30,15 +30,15 @@ git status --short
 ```powershell
 git add -A
 git diff --cached --stat
-git commit -m "Add roadmap lessons and enrich foundation and N5 course"
+git commit -m "Refine study navigation and recovery for revision 0.10"
 git push origin main
 ```
 
-Jalankan satu perintah hingga selesai sebelum melanjutkan. `git add -A` biasanya tidak mengeluarkan pesan; `git diff --cached --stat` menampilkan daftar/ringkasan perubahan; `git commit` menghasilkan ID commit; `git push` mengunggah commit tersebut. Pastikan daftar mencakup file baru `src/lib/course-*.ts`, pembaca `src/components/course-reader.tsx`, `src/styles/course.css`, tes dan dokumentasi. Jangan hanya mengunggah file yang sebelumnya sudah dilacak Git, karena banyak file kurikulum baru masih berstatus `??` sebelum `git add`.
+Jalankan satu perintah hingga selesai sebelum melanjutkan. `git add -A` biasanya tidak mengeluarkan pesan; `git diff --cached --stat` menampilkan ringkasan perubahan; `git commit` menghasilkan ID commit; `git push` mengunggah commit tersebut. Pastikan daftar mencakup `explore-page.tsx`, `navigation-menu.tsx`, `src/lib/discovery.ts`, `src/lib/navigation.ts`, stylesheet per fitur, tes, `.agents/skills/`, serta dokumentasi. File baru berstatus `??` juga harus masuk agar build dari GitHub sama dengan source lokal. Jika agent sudah membuat commit untuk update ini, cukup periksa `git log -1 --oneline` dan `git status --short`, lalu lanjutkan push commit tersebut.
 
 `.gitignore` mengecualikan `.env.local`, `node_modules`, `.next`, `.vercel`, isi referensi unduhan, artefak tes, dan ZIP backup. Pemeriksaan nama file yang akan masuk Git hanya menemukan `.env.example` untuk pola `.env*`; tidak membaca atau menyalin nilai rahasia. Jika salah satu perintah gagal, berhenti pada langkah itu dan periksa error sebelum melanjutkan. Jangan memakai force push bila push ditolak.
 
-Setelah push, jalankan `git log -1 --oneline`. Buka [repository GitHub Oikpe/learn-japanese-](https://github.com/Oikpe/learn-japanese-), pilih branch `main`, dan pastikan commit terbaru sama dengan hasil terminal. Commit lokal terakhir sebelum persiapan ini adalah `915f432`; deployment update harus memakai ID commit baru yang baru saja kamu buat.
+Setelah push, jalankan `git log -1 --oneline`. Buka [repository GitHub Oikpe/learn-japanese-](https://github.com/Oikpe/learn-japanese-), pilih branch `main`, dan pastikan commit terbaru sama dengan hasil terminal. Commit dasar sebelum update UI ini adalah `780ae2a`; deployment update harus memakai ID commit baru.
 
 5. Di Vercel → Deployments, tunggu deployment dari **commit baru**, environment **Production**, menjadi **Ready**. Buka domain produksi yang sama dan lakukan pemeriksaan di bawah. Push ke branch produksi yang terhubung memicu deployment otomatis; tidak perlu membuat proyek baru. Alur ini mengikuti [dokumentasi integrasi Git Vercel](https://vercel.com/docs/git).
 
@@ -63,7 +63,7 @@ npx vercel --prod
 
 Perintah ini membuat deployment produksi dari source lokal dan memperbarui domain proyek yang ditautkan. Integrasi GitHub lebih nyaman untuk update rutin karena mencatat commit yang sedang online. Jangan memasukkan token rahasia ke argumen command.
 
-Untuk source yang masih sama dengan hasil validasi revisi 0.8, langkah `npm run deploy:check` di atas boleh dilewati. Pilih satu jalur deployment: GitHub atau CLI; tidak perlu menjalankan keduanya untuk update yang sama.
+Untuk source yang masih sama dengan hasil validasi terakhir di [VALIDATION.md](VALIDATION.md), langkah `npm run deploy:check` di atas boleh dilewati. Pilih satu jalur deployment: GitHub atau CLI; tidak perlu menjalankan keduanya untuk update yang sama.
 
 ## Pengaturan dan data pengguna
 
@@ -76,8 +76,8 @@ Untuk source yang masih sama dengan hasil validasi revisi 0.8, langkah `npm run 
 ## Pemeriksaan setelah Ready
 
 1. Buka domain produksi lama pada browser/profil yang biasa dipakai, kemudian reload. Periksa bahwa deployment yang aktif memakai commit baru dan environment Production.
-2. Buka **Roadmap → N5**. Harus ada **11 bab**, termasuk **Bentuk ない: menyangkal dan meminta jangan** serta **Bentuk た: bercerita tentang kemarin**. Bagian **Cakupan dan rujukan kurikulum** menyebut **40 bab** dan **180 soal opsional**.
-3. Buka bab **Menyampaikan kegiatan sehari-hari**. Langkah **Bengkel rutinitas: kegiatan, tempat, dan waktu** serta **Latihan tambahan · 30 soal** harus tersedia. Materi dan soal dibuka di dalam Roadmap.
+2. Dari beranda buka bab yang disarankan. Posisi tingkat/modul/bab harus terlihat pada pembaca. Buka menu ponsel atau tekan Ctrl+K pada desktop, lalu pilih **Jelajah**. Coba filter dan favorit satu sumber; reload dan pastikan favorit tetap ada. Fitur ini membedakan update UI dari versi sebelumnya.
+3. Buka **Roadmap → N5**, termasuk **Bentuk ない: menyangkal dan meminta jangan**. Pada layar sempit, tabel pola dapat digeser di dalam area tabel. Bank **Latihan tambahan · 30 soal** tetap tersedia. Katalog tetap 40 bab dan 180 soal opsional.
 4. Pilih satu soal tambahan, isi jawaban, periksa, lalu tunggu **Progres tersimpan di perangkat ini.** Reload. Soal, jawaban, dan hasil harus pulih. Untuk soal menyimak, audio atau bantuan teks diperlukan sebelum pemeriksaan.
 5. Periksa catatan Roadmap, checklist lama, kata tersimpan, jadwal review, tulisan, dan workbook lama. Tidak perlu memulihkan cadangan jika progres sudah benar. Jika akun dipakai, coba **Simpan progres ke akun** setelah memastikan progres lokal yang terlihat sudah benar; sinkronisasi tetap manual.
 
@@ -89,4 +89,4 @@ Bila build gagal, buka Build Logs deployment commit baru. Cari kesalahan pertama
 - [Mengelola deployment dan Redeploy](https://vercel.com/docs/deployments/managing-deployments).
 - [Vercel CLI dan opsi produksi](https://vercel.com/docs/cli/deploy).
 
-Dokumentasi Git/production branch dan pengelolaan deployment diperiksa kembali pada 25 Oktober 2026. Dashboard proyek Vercel/GitHub live belum diperiksa; source lokal sudah disiapkan, tetapi commit, push, dan deployment masih dilakukan pengguna mengikuti langkah di atas.
+Dokumentasi Git/production branch dan pengelolaan deployment diperiksa kembali pada 5 November 2026. Remote GitHub dapat dibaca, tetapi akses browser berhenti karena runtime tidak dapat memastikan URL Chrome. Dashboard, domain produksi, dan status deployment live belum terverifikasi. Status commit/push terbaru dicatat di [HANDOFF.md](../HANDOFF.md).

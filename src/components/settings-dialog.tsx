@@ -43,19 +43,17 @@ export function SettingsDialog({ openCredits }: { openCredits: () => void }) {
 
   return <div className="settings-content">
     <form key={JSON.stringify(state.preferences)} onSubmit={save} onChange={() => setSaved(false)}>
-      <p className="section-description">Atur ruang belajar agar terasa lebih cocok untukmu.</p>
       <label>Nama panggilan<input name="name" maxLength={32} defaultValue={state.preferences.name} placeholder="Kamu ingin dipanggil apa?" /></label>
-      <label>Rencana waktu belajar<select name="minutes" defaultValue={state.preferences.minutes}>{[10, 15, 20, 30, 45, 60].map(minutes => <option value={minutes} key={minutes}>{minutes} menit / hari</option>)}</select><span className="field-hint">Preferensi rencana sesi. Durasi belajar aktual belum dicatat.</span></label>
+      <label>Rencana waktu belajar<select name="minutes" defaultValue={state.preferences.minutes}>{[...new Set([10, 15, 20, 30, 45, 60, state.preferences.minutes])].sort((a, b) => a - b).map(minutes => <option value={minutes} key={minutes}>{minutes} menit / hari</option>)}</select><span className="field-hint">Preferensi rencana sesi. Durasi belajar aktual belum dicatat.</span></label>
       <label className="checkbox-label"><input name="romaji" type="checkbox" defaultChecked={state.preferences.showRomaji} /><span>Tampilkan bantuan romaji</span></label>
       <button type="submit" className="primary-button" disabled={busy}>{saved ? <><Icon name="check" size={18} />Preferensi tersimpan</> : busy ? "Menyimpan…" : "Simpan preferensi"}</button>
     </form>
-    <section className="settings-section"><h3>Data belajarmu</h3><p>Progres otomatis tersimpan di browser ini. Domain localhost, Vercel, dan browser iPad memiliki penyimpanan berbeda. Ekspor/pulihkan JSON atau gunakan cadangan akun untuk memindahkannya.</p>
+    <section className="settings-section"><h3>Cadangan progres</h3><p>Progres tersimpan di browser ini. Unduh cadangan sebelum pindah perangkat atau menghapus data browser, lalu pulihkan cadangan di perangkat tujuan.</p>
       <button className="secondary-button" onClick={exportData}><Icon name="download" size={17} />Unduh cadangan JSON</button>
       <BackupRestore />
     </section>
     <section className="settings-section"><h3>Audio pembelajaran</h3><p>Pilih suara Jepang perangkat atau siapkan model suara lokal untuk semua tombol speaker.</p><button className="secondary-button" onClick={openAudioSettings}><Icon name="sound" size={17}/>Atur suara Jepang</button></section>
     <CloudBackup />
-    <section className="settings-section"><h3>Tutor AI</h3><p>Belum diaktifkan. Template key tersedia di proyek; aplikasi belum mengirim data ke layanan AI. Jangan memakai awalan NEXT_PUBLIC untuk OpenAI key.</p></section>
     <button className="text-button" onClick={openCredits}>Sumber materi dan panduan huruf</button>
   </div>;
 }

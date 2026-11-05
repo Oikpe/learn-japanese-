@@ -32,6 +32,7 @@ export function TestBankPage({ openLesson }: { openLesson: (id: string) => void 
   }, []);
   useEffect(() => {
     let active = true;
+    setLoaded(false); setError("");
     Promise.all([loadCorpus<Resource[]>("resources.json"), loadCorpus<Workbook[]>("workbooks.json")]).then(([sources, workbooks]) => { if (active) { setResources(sources.filter(item => item.available !== false)); setBooks(workbooks); setLoaded(true); setError(""); } }).catch(error => { if (active) setError(error.message); });
     return () => { active = false; };
   }, [retry]);
@@ -40,8 +41,8 @@ export function TestBankPage({ openLesson }: { openLesson: (id: string) => void 
   const selectedResources = resources.filter(item => item.source === "jlpt-workbooks" && item.level === level && item.year === book?.year);
   const sourceResources = resources.filter(item => item.source === source && (!yearFilter || item.year === yearFilter) && item.name.toLowerCase().includes(query.toLowerCase()));
   return <>
-    <div className="page-heading"><div><p className="eyebrow">問題集 · latihan dan sumber</p><h1>Kerjakan. Periksa. Pelajari lagi.</h1><p>Workbook resmi, latihan konteks, dan arsip materi dari beberapa penerbit.</p></div></div>
-    <div className="subject-tabs" aria-label="Jenis bank latihan"><button className={tab === "workbook" ? "active" : ""} onClick={() => setTab("workbook")}>Workbook JLPT</button><button className={tab === "practice" ? "active" : ""} onClick={() => setTab("practice")}>Latihan aplikasi</button><button className={tab === "sources" ? "active" : ""} onClick={() => setTab("sources")}>J.TEST, JFT & Irodori</button></div>
+    <div className="page-heading"><div><h1>Bank latihan</h1><p>Kerjakan workbook resmi atau latihan aplikasi, lalu periksa jawabannya.</p></div></div>
+    <div className="subject-tabs" aria-label="Jenis bank latihan"><button aria-pressed={tab === "workbook"} className={tab === "workbook" ? "active" : ""} onClick={() => setTab("workbook")}>Workbook JLPT</button><button aria-pressed={tab === "practice"} className={tab === "practice" ? "active" : ""} onClick={() => setTab("practice")}>Latihan aplikasi</button><button aria-pressed={tab === "sources"} className={tab === "sources" ? "active" : ""} onClick={() => setTab("sources")}>J.TEST, JFT & Irodori</button></div>
     {error && <div className="storage-warning" role="alert">{error}<button className="text-button" onClick={() => setRetry(value => value + 1)}>Coba muat lagi</button></div>}
     {tab !== "sources" && <div className="level-selector" aria-label="Tingkat latihan">{LEVELS.map(item => <button key={item} aria-pressed={level === item} onClick={() => setLevel(item)}>{item}</button>)}</div>}
     {tab === "workbook" && <>
@@ -50,7 +51,7 @@ export function TestBankPage({ openLesson }: { openLesson: (id: string) => void 
       {loaded && <p className="source-caption">Koleksi aplikasi untuk {level}: {editions.length} edisi workbook. Latihan aplikasi, J.TEST, JFT-Basic, dan Irodori tersedia pada tab terpisah.</p>}
       <div className="workbook-documents">{selectedResources.filter(item => item.format === "PDF").map(item => <a key={item.url} href={item.url} target="_blank" rel="noreferrer"><span>{documentTitle(item)}</span><small>PDF ↗</small></a>)}</div>
       <div className="official-audio"><h3>Rekaman menyimak asli</h3>{selectedResources.filter(item => item.format === "Audio").map(item => <a href={item.url} key={item.url} target="_blank" rel="noreferrer"><Icon name="sound" size={17}/>{documentTitle(item)}<span>MP3 ↗</span></a>)}</div>
-      {book ? <WorkbookSession key={book.id} book={book}/> : !error && <p className="loading-message">{loaded ? "Belum ada workbook untuk tingkat ini dalam koleksi aplikasi." : "Menyiapkan lembar jawaban…"}</p>}
+      {book ? <WorkbookSession key={book.id} book={book}/> : !error && <p className="loading-message" role="status">{loaded ? "Belum ada workbook untuk tingkat ini dalam koleksi aplikasi." : "Menyiapkan lembar jawaban…"}</p>}
       <p className="source-caption"><a href="https://www.jlpt.jp/e/samples/sampleindex.html" target="_blank" rel="noreferrer">Halaman resmi workbook & ketentuan penggunaan ↗</a> · PDF dan rekaman milik penerbit masing-masing. Beberapa bacaan serta audio mengandung karya pihak ketiga.</p>
     </>}
     {tab === "practice" && <>
@@ -58,11 +59,16 @@ export function TestBankPage({ openLesson }: { openLesson: (id: string) => void 
       {(practice === "goi" || practice === "kanji") ? <CurriculumBrowser level={level} kind={practice === "goi" ? "vocab" : "kanji"}/> : <><p className="section-description">Latihan buatan aplikasi dengan pembahasan Indonesia. Ketuk kata untuk membuka kamus; audio menyimak menggunakan suara Jepang perangkat.</p>{LESSONS.filter(item => (item.level ?? "N5") === level && item.subject === practice).map(lesson => <button className="lesson-list-item" key={lesson.id} onClick={() => openLesson(lesson.id)}><span className="lesson-status"><Icon name={practice === "choukai" ? "sound" : "book"}/></span><span><strong>{lesson.title}</strong><span>{lesson.description}</span></span><Icon name="chevron" size={17}/></button>)}</>}
     </>}
     {tab === "sources" && <>
-      <div className="source-filters"><label>Penerbit / seri<select aria-label="Sumber materi" value={source} onChange={event => { setSource(event.target.value); setYearFilter(0); setLimit(24); }}>{Object.entries(SOURCE_NAMES).filter(([id]) => id !== "jlpt-workbooks").map(([id, name]) => <option value={id} key={id}>{name}</option>)}</select></label><label>Tahun<select aria-label="Tahun sumber" value={yearFilter} onChange={event => { setYearFilter(Number(event.target.value)); setLimit(24); }}><option value="0">Semua tahun</option>{[...new Set(resources.filter(item => item.source === source && item.year).map(item => item.year))].sort((a, b) => b - a).map(year => <option key={year} value={year}>{year}</option>)}</select></label><label className="search-field"><Icon name="search" size={17}/><input aria-label="Cari dokumen sumber" placeholder="Cari judul / nomor bab" value={query} onChange={event => { setQuery(event.target.value); setLimit(24); }}/></label></div>
+      <div className="source-filters">
+        <label>Penerbit / seri<select aria-label="Sumber materi" value={source} onChange={event => { setSource(event.target.value); setYearFilter(0); setLimit(24); }}>{Object.entries(SOURCE_NAMES).filter(([id]) => id !== "jlpt-workbooks").map(([id, name]) => <option value={id} key={id}>{name}</option>)}</select></label>
+        <label>Tahun<select aria-label="Tahun sumber" value={yearFilter} onChange={event => { setYearFilter(Number(event.target.value)); setLimit(24); }}><option value="0">Semua tahun</option>{[...new Set(resources.filter(item => item.source === source && item.year).map(item => item.year))].sort((a, b) => b - a).map(year => <option key={year} value={year}>{year}</option>)}</select></label>
+        <label className="search-control">Cari dokumen sumber<span className="search-field"><Icon name="search" size={17}/><input placeholder="Judul atau nomor bab" value={query} onChange={event => { setQuery(event.target.value); setLimit(24); }}/></span></label>
+      </div>
       <div className="section-heading"><h2>{SOURCE_NAMES[source]}</h2><span>{sourceResources.length} dokumen / tautan</span></div>
       <p className="section-description">{source.startsWith("jtest") ? "Arsip resmi berisi latihan atau bacaan beserta materi pemeriksaan sesuai berkas penerbit. Tingkat J.TEST memakai pengelompokan sendiri; tidak disamakan otomatis dengan N5–N1." : source === "jft-basic" ? "Contoh interaktif dari Japan Foundation untuk mengenal format JFT-Basic. Terbuka di situs resmi." : "Materi kehidupan sehari-hari level A1–A2 dari Japan Foundation. Halaman sumber menyediakan pilihan bahasa dan unduhan audio lengkap."}</p>
       <div className="source-document-list">{sourceResources.slice(0, limit).map(item => <a href={item.url} key={item.url} target="_blank" rel="noreferrer"><span>{item.name}<small>{item.year || "Tahun terbit tidak dinyatakan"} · {item.format}</small></span><span>Buka ↗</span></a>)}</div>
-      {!sourceResources.length && !error && <p className="empty-state">Belum ada dokumen yang cocok dengan filter ini.</p>}
+      {!loaded && !error && <p className="loading-message" role="status">Memuat daftar dokumen sumber…</p>}
+      {loaded && !sourceResources.length && !error && <p className="empty-state" role="status">Belum ada dokumen yang cocok dengan filter ini. Coba ubah tahun atau kata pencarian.</p>}
       {sourceResources.length > limit && <button className="secondary-button" onClick={() => setLimit(limit + 24)}>Tampilkan 24 berikutnya</button>}
       {!!sourceResources.length && <p className="source-caption">Dikumpulkan dari <a href={sourceResources[0].sourceUrl} target="_blank" rel="noreferrer">halaman penerbit ↗</a>. Judul dan tautan diindeks; berkas asli tetap di situs sumber. Tahun Irodori menandai seri 2020, bukan tanggal revisi setiap PDF.</p>}
     </>}

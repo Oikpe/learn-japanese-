@@ -17,6 +17,7 @@ export async function readMediaSessions(): Promise<MediaSession[]> {
     request.onsuccess = () => resolve(request.result.sort((a: MediaSession, b: MediaSession) => b.createdAt.localeCompare(a.createdAt)));
     request.onerror = () => reject(new Error("Daftar video gagal dibaca."));
     transaction.oncomplete = () => db.close();
+    transaction.onabort = transaction.onerror = () => { db.close(); reject(new Error("Daftar video gagal dibaca. Coba muat ulang.")); };
   });
 }
 export async function writeMediaSession(session: MediaSession): Promise<void> {

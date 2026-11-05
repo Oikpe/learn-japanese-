@@ -25,6 +25,7 @@
     "assets:curriculum": "node scripts/import-curriculum.mjs && node scripts/import-extra-sources.mjs && node scripts/import-workbooks.mjs && node scripts/import-kanji.mjs && node scripts/check-curriculum-sources.mjs",
     "verify:media": "node scripts/qa-media.mjs",
     "verify:audio": "node scripts/qa-audio.mjs",
+    "verify:ui": "node scripts/qa-ui.mjs",
     "check": "npm run typecheck && npm run build",
     "backup:source": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/backup-source.ps1"
   },

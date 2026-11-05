@@ -25,6 +25,7 @@ test("all six course stages open study, reading, listening, and practice inside 
     await steps.nth(count - 1).click();
     await expect(page.getByLabel("Jawaban atau catatanmu")).toBeVisible();
     await expect(page).toHaveURL(/#roadmap$/);
+    await page.getByRole("button", { name: "← Daftar modul & bab", exact: true }).click();
   }
   expect(errors).toEqual([]);
 });
@@ -43,7 +44,7 @@ test("a foundation chapter preserves unchecked answers, feedback, audio assistan
   await page.getByRole("button", { name: "Periksa jawaban", exact: true }).click();
   await expect(page.locator(".course-feedback")).toContainText("Belum tepat");
   await expect(page.getByRole("button", { name: "Langkah berikutnya →", exact: true })).toBeDisabled();
-  await expect(page.locator(".course-chapter-heading")).toContainText("1 dari 4 langkah selesai");
+  await expect(page.locator(".course-chapter-heading")).toContainText("1 dari 4 langkah inti selesai");
   await page.reload();
   await expect(page.locator(".course-feedback")).toContainText("Belum tepat");
   await page.getByRole("button", { name: "Coba lagi", exact: true }).click();
@@ -131,10 +132,10 @@ test("failed quiz completion does not appear as saved success until retry commit
   await page.getByRole("button", { name: "Periksa jawaban", exact: true }).click();
   await expect(page.locator(".course-save-status")).toContainText("belum tersimpan");
   await expect(page.locator(".course-feedback")).toHaveCount(0);
-  await expect(page.locator(".course-chapter-heading")).toContainText("0 dari 4 langkah selesai");
+  await expect(page.locator(".course-chapter-heading")).toContainText("0 dari 4 langkah inti selesai");
   await page.getByRole("button", { name: "Coba simpan lagi", exact: true }).click();
   await expect(page.locator(".course-feedback")).toContainText("Tepat.");
-  await expect(page.locator(".course-chapter-heading")).toContainText("1 dari 4 langkah selesai");
+  await expect(page.locator(".course-chapter-heading")).toContainText("1 dari 4 langkah inti selesai");
 });
 
 test("writing opens inside roadmap and protects unsaved strokes", async ({ page }) => {
@@ -159,7 +160,7 @@ test("writing opens inside roadmap and protects unsaved strokes", async ({ page 
   await page.getByRole("button", { name: "Tutup panel", exact: true }).click();
   await expect(page).toHaveURL(/#roadmap$/);
   await page.reload();
-  await expect(page.locator(".course-chapter-heading")).toContainText("0 dari 4 langkah selesai");
+  await expect(page.locator(".course-chapter-heading")).toContainText("0 dari 4 langkah inti selesai");
 });
 
 test("course backup restores drafts and acknowledges only matching old lessons while review stays intact", async ({ page }) => {
@@ -179,7 +180,7 @@ test("course backup restores drafts and acknowledges only matching old lessons w
   await page.getByRole("button", { name: "Tutup panel", exact: true }).click();
   await page.goto("/#roadmap");
   await expect(page.getByLabel("Jawaban atau catatanmu")).toHaveValue("Catatan dari cadangan");
-  await expect(page.locator(".course-chapter-heading")).toContainText("1 dari 6 langkah selesai");
+  await expect(page.locator(".course-chapter-heading")).toContainText("1 dari 6 langkah inti selesai");
   await page.getByLabel("Jawaban atau catatanmu").fill("Catatan lokal setelah pemulihan");
   await saved(page);
   await page.getByRole("button", { name: "Pengaturan", exact: true }).click();

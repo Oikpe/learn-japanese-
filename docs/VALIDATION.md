@@ -1,5 +1,40 @@
 ﻿# Catatan validasi
 
+## Persiapan deployment revisi 0.10, 5 November 2026
+
+- `npm run deploy:check` dijalankan ulang: **exit 0, TypeScript, 47/47 tes unit, build produksi, dan 51/51 E2E Chromium produksi lulus**. Log final `artifacts/deploy-check-20261105-final.log`; suite browser selesai dalam 1,4 menit dan teardown normal di luar sandbox.
+- Run pertama juga menyelesaikan 51 kasus tetapi tertahan saat menutup server Windows. PID 12020 diverifikasi sebagai `next start --hostname 127.0.0.1 --port 3002`, dihentikan secara terarah, dan runner keluar 0. Log awal `artifacts/deploy-check-20261105.log` dipertahankan. Tidak mengubah assertion atau source aplikasi untuk meluluskan pemeriksaan.
+- Remote GitHub `Oikpe/learn-japanese-`, branch `main`, masih menunjuk `780ae2afd09afbd2b524676fc15ed297965533bb` saat diperiksa dengan `git ls-remote`. Berkas yang akan masuk Git hanya memuat `.env.example` untuk pola nama environment/key/credential; semua nilai pada contoh tersebut kosong.
+- Panduan [UPDATE_VERCEL.md](UPDATE_VERCEL.md) diselaraskan dengan revisi 0.10 dan dokumentasi resmi Vercel terkini. Pengaturan build, skema database, variabel Supabase, serta kontrak progres tetap. Domain dan proyek produksi belum terverifikasi; browser runtime menghentikan akses karena URL Chrome tidak dapat dipastikan. Belum ada push atau bukti deployment live.
+- Lingkup sesi ini adalah pemeriksaan produksi dan dokumentasi. Tidak ada perubahan UI, materi, atau source aplikasi. Audit visual dan empat blok gate revisi 0.10 tetap merujuk pemeriksaan 4 November di [EVALUATION_10.md](EVALUATION_10.md); tidak mengklaim audit visual manual baru.
+
+Delivery Gate untuk dokumentasi: **Hard Gate PASS**, angka dan status berasal dari log/remote serta batas layanan disebutkan; **Purpose-Gate tidak berlaku** dan **Liveliness tidak berlaku**, karena tidak membuat UI; **Craftsmanship & Quality Locks PASS**, langkah update memakai repository/branch nyata serta membedakan backup source dari progres browser. Checklist copywriting: tindakan spesifik, tanpa angka rekaan, jargon promosi, atau em dash pada teks tambahan.
+
+## Revisi 0.10, penuntasan audit dan pemulihan, 4 November 2026
+
+- `npm run deploy:check`: **exit 0, 47/47 unit, 51/51 E2E Chromium produksi, TypeScript, dan build lulus**. Log final `artifacts/revision10-validation.log`.
+- Empat E2E pemulihan memeriksa jawaban kuis kamus yang tidak bocor, status bantuan menyimak, retry katalog, dan retry daftar video. Unit kelanjutan bab memeriksa perpindahan saran setelah selesai, catatan lama, serta ID arsip. Seluruh regresi backup/IndexedDB, workbook, tulisan, review, bab, dan media tetap lulus.
+- Satu run antara gagal pada romaji setelah reload video. Tes sekarang menggulir ke baris romaji yang diperiksa, dengan penantian pemuatan yang sama seperti awal sesi. Semua assertion bacaan/waktu/offset/playback/VTT dipertahankan. Tiga pengulangan terarah lulus (`revision10-romaji-check.log`), lalu suite lengkap final lulus. Log gagal: `revision10-romaji-timing-failure.log`.
+- `npm run verify:ui`: 98 keadaan layar pada 320/390/600/768/900/1024/1440 px. Nol overflow halaman, pelanggaran kontras teks yang diperiksa, sasaran kontrol audit di bawah 44 px, dan error browser. Bukti `artifacts/revision10-ui.json`, `revision10-ui.log`, serta screenshot `revision10-*.png`. Audit membaca sembilan halaman dan lima keadaan pembaca/dialog/detail; skrip sekarang memeriksa bab ない yang tepat tanpa fallback ke bab lain.
+- Pemeriksaan gambar menemukan kolom contoh tabel terlalu sempit pada 320 px meskipun tidak overflow. Lebar minimum 440 px dan area gulir berfokus memperbaiki keterbacaan. Panah keyboard menggeser tabel, outline 3 px terlihat; konten halaman tetap muat. Teks dialog kamus 200% melalui CSS tidak overflow pada 390 px. Footer dapat diklik, Escape mengembalikan fokus. Bukti `revision10-details.json`, `revision10-reader-table-scrolled-320.png`, dan `revision10-word-text200-390.png`.
+- Kontras terukur: batas kontrol terhadap putih 3,78:1; fokus/audio terhadap latar 7,05:1; putih/coral 5,80:1. Pengukuran teks mengecualikan kontrol nonaktif dan SVG; ini bukan sertifikasi WCAG seluruh aplikasi. Screenshot beranda, pembaca, tabel, kana, detail kata, fokus, pengaturan, dan video diperiksa langsung.
+- Run pertama di sandbox selesai menguji tetapi tertahan saat teardown. PID 30304 diverifikasi sebagai server tes port 3002 dan dihentikan; runner keluar 0. Run final di luar sandbox selesai normal. Peringatan `NO_COLOR`/`FORCE_COLOR` tidak menggagalkan pemeriksaan.
+- Materi, ID/urutan opsi, fixture terbit, dan skema progres v1 tetap. Tidak ada pengayaan baru N4–N1, reset database, commit, push, atau deployment. Zoom browser penuh, keyboard layar/iPad/Safari/Pencil fisik, Supabase/Vercel live, dan model audio besar belum diperiksa ulang.
+
+Peta perubahan, alasan desain, checklist skill, serta empat blok Delivery Gate ada di [EVALUATION_10.md](EVALUATION_10.md). Pemeriksaan teknis dan visual ini bukan persetujuan desain pengguna atau tinjauan bahasa oleh pengajar.
+
+## Revisi 0.9 — UI, navigasi, dan Jelajah, 26 Oktober 2026
+
+- **`npm run deploy:check`: exit 0. TypeScript, 46/46 unit, build produksi, dan 47/47 E2E Chromium lulus.** Log: `artifacts/revision9-validation.log`. PowerShell mencatat warning `NO_COLOR`/`FORCE_COLOR` sebagai `NativeCommandError`; proses selesai 0 dan seluruh tes lulus.
+- Dua unit baru memeriksa roundtrip favorit sumber bersama progres lama, ID arsip, serta penolakan format/duplikasi/ukuran tidak valid. Cadangan lama tanpa field baru tetap diterima.
+- Lima E2E baru memeriksa filter/pencarian/favorit media setelah reload, semua tujuan dalam menu ponsel, Ctrl+K/Escape/focus return, melanjutkan bab aktual, pintasan Kanji, terjemahan pribadi video tersimpan, navigasi kalimat/loop, dan pembatalan navigasi saat transkrip belum disimpan.
+- Seluruh 42 regresi sebelumnya tetap lulus, termasuk restore JSON, state IndexedDB tidak valid, kegagalan transaksi, catatan materi, konjugasi/soal, panduan/tinta, review, workbook, transkrip, romaji, offset, dan ekspor VTT.
+- Tidak ada overflow halaman untuk beranda/Jelajah/Roadmap/Belajar pada 320/390/768/1024/1440 px. Tes lama juga memeriksa fitur lain dan dialog. Screenshot `artifacts/refresh-{today,explore,roadmap,learn}-{390,1440}.png` dan `refresh-video-desktop.png` dibuat; tampilan beranda, Jelajah, kisi kana, roadmap ponsel, dan studio diperiksa visual. Screenshot full-page dapat menempatkan elemen fixed pada posisi viewport saat pengambilan; bukan bukti sidebar berpindah posisi.
+- Run terarah awal: 5/5 tes lulus, runner sandbox tertahan saat menutup server. PID 40136 diverifikasi sebagai proses `next start --hostname 127.0.0.1 --port 3002`, lalu dihentikan; runner keluar 0. Run lengkap di luar sandbox selesai normal dalam sekitar 1,2 menit untuk E2E, tanpa penghentian manual.
+- Sumber editorial diperiksa pada halaman resmi penyedia. Belum ada request API terautentikasi jpdb, streaming pihak ketiga, atau sinkronisasi akun jpdb yang diuji/diterapkan. Tidak mengunduh/menguji ulang model Kokoro/Whisper besar; audio sintetis contoh dan penilaian pedagogis bukan hasil pemeriksaan ini. iPad/Safari/Pencil fisik dan Supabase/Vercel live belum diuji sesi ini.
+
+Rincian referensi/implementasi: [UI_REDESIGN_09.md](UI_REDESIGN_09.md). Tidak ada commit/push/deploy. Data belajar dan media tetap memakai penyimpanan yang sudah ada.
+
 ## Revisi 0.8 dan penyelesaian 0.7, 25 Oktober 2026
 
 - **`npm run deploy:check`: exit 0. TypeScript, 44/44 tes unit, build produksi, dan 42/42 E2E Chromium lulus.** Seluruh E2E memakai hasil produksi pada port 3002. Log lengkap: `artifacts/revision8-validation.log`.

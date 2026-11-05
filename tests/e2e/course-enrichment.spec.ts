@@ -28,7 +28,7 @@ test("optional practice preserves drafts, isolates core progress, filters mistak
   await expect(page.getByRole("radio", { name: "1", exact: true })).toBeChecked();
   await page.getByRole("button", { name: "Periksa jawaban", exact: true }).click();
   await expect(page.locator(".course-feedback")).toContainText("Tepat. Jawaban latihan tercatat.");
-  await expect(page.locator(".course-chapter-heading")).toContainText("0 dari 5 langkah selesai");
+  await expect(page.locator(".course-chapter-heading")).toContainText("0 dari 5 langkah inti selesai");
   await expect(page.getByRole("navigation", { name: "Pilih soal tambahan" }).getByRole("button")).toHaveCount(0);
   await saved(page);
   await page.reload();
@@ -57,7 +57,7 @@ test("te-form listening requires audio or assistance and optional response resto
   await page.reload();
   await expect(page.locator(".course-assisted")).toBeVisible();
   await expect(page.locator(".course-feedback")).toContainText("Tepat.");
-  await expect(page.locator(".course-chapter-heading")).toContainText("0 dari 6 langkah selesai");
+  await expect(page.locator(".course-chapter-heading")).toContainText("0 dari 6 langkah inti selesai");
   const state = createInitialState();
   state.roadmap = { stage: "N5", checkpoints: ["N5-0"] };
   state.course = { active: { chapterId: "n5-te-form", stepId: "extra-v1-te-25" }, chapters: { "n5-te-form": { completedSteps: [], responses: { "extra-v1-te-25": { choice: 0, checked: false } }, notes: {} }, "n5-introductions": { completedSteps: ["words", "pattern", "check", "listening", "use"], responses: { check: { choice: 1, checked: true } }, notes: { use: "Catatan lama" } } } };
@@ -72,7 +72,7 @@ test("te-form listening requires audio or assistance and optional response resto
   await expect(page.getByRole("button", { name: "Periksa jawaban", exact: true })).toBeDisabled();
   await page.getByRole("button", { name: "← Daftar modul & bab", exact: true }).click();
   await page.getByRole("button", { name: "Buka bab: Memperkenalkan diri dan bertanya", exact: true }).click();
-  await expect(page.locator(".course-chapter-heading")).toContainText("5 dari 6 langkah selesai");
+  await expect(page.locator(".course-chapter-heading")).toContainText("5 dari 6 langkah inti selesai");
   await page.getByRole("navigation", { name: "Langkah bab" }).getByRole("button", { name: /Pakai untuk dirimu/ }).click();
   await expect(page.getByLabel("Jawaban atau catatanmu")).toHaveValue("Catatan lama");
 });

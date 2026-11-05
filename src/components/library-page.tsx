@@ -52,7 +52,7 @@ export function LibraryPage({ saveWord }: { saveWord: (id: string) => Promise<vo
 
   return (
     <>
-      <div className="page-heading"><div><p className="eyebrow">語彙 · kosakata</p><h1>Pustaka kata.</h1><p>Kamus N5–N1, konteks bacaan, dan koleksi untuk review.</p></div>
+      <div className="page-heading"><div><h1>Koleksi kata</h1><p>Kata yang kamu simpan akan tersedia untuk review.</p></div>
         <button className="primary-button" onClick={() => setAdding(!adding)}><Icon name={adding ? "close" : "plus"} size={18} />{adding ? "Tutup formulir" : "Tambah kata"}</button>
       </div>
       {adding && <form className="add-word-form" onSubmit={addWord}>
@@ -67,17 +67,17 @@ export function LibraryPage({ saveWord }: { saveWord: (id: string) => Promise<vo
       </form>}
       <div className="library-toolbar">
         <div className="small-tabs"><button aria-pressed={tab === "saved"} onClick={() => setTab("saved")}>Koleksiku <span>{state.savedWordIds.length}</span></button><button aria-pressed={tab === "dictionary"} onClick={() => setTab("dictionary")}>Kamus N5–N1</button><button aria-pressed={tab === "examples"} onClick={() => setTab("examples")}>Kata awal</button></div>
-        {tab !== "dictionary" && <label className="search-field"><Icon name="search" size={17} /><input aria-label="Cari kosakata" placeholder="Cari kata, bacaan, atau arti" value={query} onChange={event => { setQuery(event.target.value); setLimit(24); }} /></label>}
+        {tab !== "dictionary" && <label className="search-control">Cari kosakata<span className="search-field"><Icon name="search" size={17} /><input placeholder="Kata, bacaan, atau arti" value={query} onChange={event => { setQuery(event.target.value); setLimit(24); }} /></span></label>}
       </div>
       {tab === "dictionary" ? <><div className="level-selector" aria-label="Tingkat kamus">{LEVELS.map(item => <button key={item} aria-pressed={item === level} onClick={() => setLevel(item)}>{item}</button>)}</div><CurriculumBrowser kind="vocab" level={level}/></> : words.length ? <div className="word-collection">{words.slice(0, limit).map(word => (
         <article key={word.id} className="collection-word">
           <div className="collection-word-top"><ruby lang="ja">{word.japanese}<rt>{word.reading}</rt></ruby><button className="icon-button" aria-label={`Dengarkan ${word.japanese}`} onClick={() => speak(word.reading)}><Icon name="sound" size={18} /></button></div>
           <h3>{word.meaning}</h3>{word.example && <JapaneseText text={word.example} compact/>}
           {state.mnemonics?.[word.japanese] && <p className="saved-mnemonic">{state.mnemonics[word.japanese]}</p>}
-          <button className={`text-button ${state.savedWordIds.includes(word.id) ? "saved-word" : ""}`} onClick={() => saveWord(word.id)}><Icon name={state.savedWordIds.includes(word.id) ? "check" : "plus"} size={16} />{state.savedWordIds.includes(word.id) ? "Tersimpan untuk review" : "Simpan kata"}</button>
+          <button className={`text-button ${state.savedWordIds.includes(word.id) ? "saved-word" : ""}`} disabled={state.savedWordIds.includes(word.id)} onClick={() => saveWord(word.id)}><Icon name={state.savedWordIds.includes(word.id) ? "check" : "plus"} size={16} />{state.savedWordIds.includes(word.id) ? "Tersimpan untuk review" : "Simpan kata"}</button>
         </article>
       ))}</div> : <div className="large-empty-state">
-        <span className="empty-glyph" lang="ja">言</span><h2>{query ? "Kata belum ditemukan." : "Koleksimu dimulai dari satu kata."}</h2>
+        <h2>{query ? "Kata tidak ditemukan" : "Belum ada kata tersimpan"}</h2>
         <p>{query ? "Coba gunakan kata pencarian lain." : "Tambahkan kata sendiri atau pilih dari kata awal yang sudah disiapkan."}</p>
         {!query && <button className="secondary-button" onClick={() => setTab("examples")}>Lihat kata awal</button>}
       </div>}

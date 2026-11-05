@@ -42,11 +42,11 @@ export const CONTEXT_CHAPTERS: CourseChapter[] = CONTEXTS.map(context => {
     id: key.toLowerCase(), stage: context.level, moduleId: `${context.level.toLowerCase()}-contexts`, title: context.title, goal: plan.goal, minutes: context.level === "N1" || context.level === "N2" ? 30 : 20,
     steps: [
       { id: "words", kind: "study", title: "Bekal kata & kanji", subject: "goi", body: ["Pelajari kata berikut sebelum masuk ke teks. Dengarkan, baca, dan gunakan arti Indonesianya untuk membangun gambaran situasi."], words: plan.words.map(([japanese, reading, meaning]) => ({ japanese, reading, meaning })), kanji: [...new Set(plan.words.flatMap(([word]) => Array.from(word).filter(char => /\p{Script=Han}/u.test(char))))].slice(0, 3).join("") },
-      { id: "pattern", kind: "study", title: "Pahami pola", subject: "bunpou", body: [context.rule], example: context.text.split("。").find(sentence => sentence.includes(context.pattern))! + "。", translation: "Cari pola yang dibahas, lalu perhatikan hubungan makna sebelum dan sesudahnya." },
+      { id: "pattern", kind: "study", title: "Pahami pola", subject: "bunpou", body: [context.rule, "Baca contoh berikut. Cari pola yang dibahas, lalu perhatikan hubungan makna sebelum dan sesudahnya."], example: context.text, translation: context.translation },
       { id: "grammar-check", kind: "quiz", title: "Latih pola", subject: "bunpou", sourceLessonId: grammar.id, question: grammar.question, options, answer, explanation: context.rule },
       { id: "reading", kind: "quiz", title: "Baca & pahami", subject: "dokkai", sourceLessonId: `${context.level}-read-${context.slug}`, passage: context.text, translation: context.translation, question: context.question, options: context.options, answer: context.answer, explanation: context.explanation },
       { id: "listening", kind: "quiz", title: "Dengarkan detail", subject: "choukai", audioFirst: true, passage: context.text, translation: context.translation, question: plan.listening[0], options: plan.listening[1], answer: plan.listening[2], explanation: plan.listening[3] },
-      { id: "use", kind: "practice", title: "Terapkan & simpulkan", subject: "bunpou", prompt: plan.output, example: context.text.split("。")[0] + "。", translation: "Gunakan pola yang baru dipelajari; tuliskan jawabanmu sendiri di bawah.", checks: ["Saya menyampaikan maksud sesuai tugas.", "Saya memeriksa pola dan kata yang saya gunakan."] },
+      { id: "use", kind: "practice", title: "Terapkan & simpulkan", subject: "bunpou", prompt: plan.output, example: context.text, translation: context.translation, checks: ["Saya menyampaikan maksud sesuai tugas.", "Saya memeriksa pola dan kata yang saya gunakan."] },
     ],
   };
 });

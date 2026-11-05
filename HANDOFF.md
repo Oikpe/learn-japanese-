@@ -1,6 +1,56 @@
-﻿# Lanjutkan dari sini
+﻿q# Lanjutkan dari sini
 
 Workspace `D:\LearnJapanese`. Next.js 16.4.2 / React 19 / TypeScript / Node 22.x. Antarmuka Indonesia; korpus impor masih Inggris. Baca `AGENTS.md`, `DESIGN.md`, dan `docs/EVALUATION_03.md`. Panduan Next yang terpasang memakai ekstensi `.md` pada `node_modules/next/dist/docs/`.
+
+## Titik lanjut terbaru: siap update revisi 0.10, 5 November 2026
+
+Pengguna meminta mengingat pekerjaan terakhir, melanjutkan sampai siap/dites, lalu deploy dan mengajarkan langkahnya. Revisi 0.10 sudah selesai lokal pada sesi sebelumnya. Sesi ini tidak mengubah source aplikasi atau materi; pemeriksaan produksi dijalankan ulang dan [panduan update Vercel](docs/UPDATE_VERCEL.md) diperbarui dari revisi 0.8 ke 0.10.
+
+**Validasi final: `npm run deploy:check` exit 0, 47/47 unit, 51/51 E2E Chromium produksi, TypeScript, dan build lulus.** Log `artifacts/deploy-check-20261105-final.log`. Run awal sandbox tertahan saat teardown Windows; server tes PID 12020 diverifikasi/dihentikan, lalu run final di luar sandbox selesai normal. Rincian lingkup dan Delivery Gate dokumentasi ada di [VALIDATION.md](docs/VALIDATION.md). Audit visual manual tetap hasil 4 November; tidak diperiksa ulang pada sesi dokumentasi ini.
+
+Remote GitHub `https://github.com/Oikpe/learn-japanese-.git`, branch `main`, telah diperiksa secara live dan masih menunjuk `780ae2a` sebelum update. Source disiapkan untuk commit lokal; periksa `git log -1 --oneline` serta `git status --short` untuk hasilnya. **Push dan deployment belum dilakukan.** Jalur berikutnya: pastikan proyek Vercel lama terhubung ke repository tersebut dengan production branch `main`, backup progres dari domain lama, lalu push commit terbaru dan tunggu deployment commit yang sama berstatus Ready.
+
+Link website/proyek Vercel lama sudah diminta lewat pertanyaan kepada pengguna dan belum tersedia saat catatan ini ditulis. Konektor/CLI Vercel tidak tersedia. Computer Use dihentikan runtime karena URL Chrome tidak dapat dipastikan; jangan menyatakan dashboard atau deployment telah diperiksa. Tidak ada perubahan SQL/key yang diperlukan. Progres browser dan video tidak masuk ZIP source; unduh JSON serta simpan video/VTT secara terpisah.
+
+## Revisi 0.10 selesai lokal, 4 November 2026
+
+Pengguna meminta melanjutkan sesi yang terlupa/terputus. Handoff sebelumnya berhenti pada pemasangan anti-slop 29 Oktober, tetapi source, `docs/EVALUATION_10.md`, dan artefak menunjukkan perapihan serta audit lanjutan sampai 31 Oktober. Pekerjaan tersebut sudah dituntaskan. Baca [evaluasi 0.10 dan Delivery Gate](docs/EVALUATION_10.md) serta [validasi terbaru](docs/VALIDATION.md). Bagian 0.9 dan pemasangan skill di bawah adalah riwayat, bukan keadaan pekerjaan terakhir.
+
+Yang dipulihkan dan diperiksa: beranda menyarankan bab yang belum selesai; pembaca menampilkan posisi serta bekal modul; contoh konteks memakai terjemahan yang sesuai; kuis kamus menyembunyikan bacaan/arti sampai pembahasan; bantuan menyimak tetap tercatat; status gagal/kosong dan retry katalog/video tersedia. Navigasi, fokus, dan CSS per fitur dari sesi sebelumnya dipertahankan.
+
+Penuntasan sesi ini memperbesar sasaran kata/tautan sumber/header ponsel menjadi minimal 44 px. Tabel pembaca memakai lebar minimum 440 px dalam area gulir yang dapat difokuskan agar contoh Jepang tidak pecah berlebihan pada 320 px; petunjuk geser muncul pada ponsel sempit. Skrip audit lama salah memilih bab pengganti; `scripts/qa-ui.mjs` sekarang wajib memeriksa bab ない yang benar. Jalankan lewat `npm run verify:ui` dengan server aktif; `AUDIT_BASE_URL` opsional. Dokumentasi desain, README, dan peta implementasi diselaraskan dengan source.
+
+**Hasil final `npm run deploy:check`: exit 0, 47 unit / 51 E2E Chromium produksi / TypeScript / build lulus.** Log `artifacts/revision10-validation.log`. Tes video sempat gagal menunggu romaji setelah reload; kini menggulir ke baris yang diperiksa dan menunggu pemuatan, lulus tiga kali terarah serta suite lengkap. Log kegagalan antara dipertahankan; bukan hasil final. Run awal tertahan saat teardown Windows dan server tes yang terverifikasi dihentikan; run final di luar sandbox selesai normal.
+
+Audit visual: 98 keadaan pada 320/390/600/768/900/1024/1440 px, nol overflow halaman, pelanggaran kontras teks terukur, target kontrol audit terlalu kecil, atau error browser. Screenshot dan pasangan warna ada di `artifacts/revision10-*.png` dan `revision10-ui.json`. Bukti tambahan `revision10-details.json` mencakup fokus/gulir tabel, akses footer, Escape, dan teks dialog kamus 200%. Empat blok Delivery Gate beserta batas cakupan tercatat di evaluasi. Ini hasil pemeriksaan agent, **bukan persetujuan desain pengguna**.
+
+Katalog tetap 14 modul / 40 bab / 222 langkah inti + 180 soal opsional. ID, urutan opsi, fixture terbit, progres v1, dan database media dipertahankan; tidak ada reset. Materi N4–N1 belum diperkaya. Uji zoom browser menyeluruh, keyboard layar/iPad/Safari/Pencil fisik, model audio besar, serta Supabase/Vercel live belum dilakukan pada sesi ini.
+
+Tidak ada commit/push/deploy. Seluruh perubahan lokal lama tetap ada, termasuk `q` pada baris pertama file ini dan gambar referensi pengguna. Preview produksi terakhir berjalan di `http://127.0.0.1:3000` (exec session 36661); jika berhenti jalankan `npm start`. Jangan memakai hasil tes lama untuk perubahan baru. Kelanjutan berikutnya mengikuti evaluasi pengguna terhadap tampilan ini; pengayaan N5 (misalnya adjektiva) dan perluasan N4–N1 masih pekerjaan terpisah.
+
+## Aturan kerja terbaru: anti-slop, 29 Oktober 2026
+
+Pengguna menilai komponen UI masih mengandung AI slop dan susunan materi belum rapi/jelas, meskipun referensi sudah tersedia. Pengguna meminta memasang semua aturan dari `miqdadbadjuber/anti-slop` dan menerapkannya untuk pekerjaan ke depan. Penilaian ini memperbarui status revisi 0.9: hasil tes fungsional tidak berarti desain telah disetujui.
+
+Enam skill versi `3.2.24`, commit `3005235d030b4793146ad9afe8d01045efd90e1d`, sudah dipasang utuh di `.agents/skills/`. `AGENTS.md` memuat pointer serta default proyek `during`; instruksi terbaru pengguna tetap didahulukan. Baca [docs/ANTI_SLOP.md](docs/ANTI_SLOP.md) untuk aturan komponen, struktur kode, susunan materi, verifikasi, dan pembaruan. Skill `antislop-code` hanya mengatur komentar, sehingga standar arsitektur dan materi dicatat terpisah sebagai aturan proyek.
+
+Instalasi ini mengubah aturan kerja dan dokumentasi. Source aplikasi, CSS, materi, dependensi, serta progres tidak diubah pada sesi pemasangan. UI lama belum diaudit ulang atau dinyatakan lolos Delivery Gate; perapihan tampilan dan materi masih pekerjaan berikutnya. Saat mengerjakannya, lihat langsung referensi pengguna dan catat bukti visual, alur belajar, interaksi, serta kompatibilitas progres. Jangan menganggap hasil tes revisi sebelumnya sebagai validasi perubahan baru.
+
+Verifikasi instalasi lulus: enam skill, 16 hash berkas sesuai manifest, pointer/path/tautan valid, blok Next.js utuh, file dapat dilacak Git, dan self-test pemeriksa kontras lulus untuk sembilan pasangan referensi. Build dan tes aplikasi tidak dijalankan pada sesi instalasi ini.
+
+## Implementasi terbaru — perombakan UI, revisi 0.9, 26 Oktober 2026
+
+Pengguna mendahulukan perombakan UI/ikon/navigasi sebelum melanjutkan pengayaan materi. Sembilan JPEG dalam `docsforevaluateUI+Icon+Features/` sudah diperiksa. Baca [docs/UI_REDESIGN_09.md](docs/UI_REDESIGN_09.md) untuk pemetaan tiap referensi, pembanding platform, batas API jpdb, dan peta kode.
+
+UI baru memakai coral/biru/hijau/ungu, ikon membulat, sidebar berkelompok, lima tombol navigasi ponsel, dan pencarian tujuan melalui Ctrl/Cmd+K. Beranda melanjutkan bab nyata dan menampilkan aktivitas tersimpan. `#explore` berisi delapan koleksi sumber eksternal, filter/pencarian/favorit. Studio video memiliki sebelumnya/berikutnya/ulang dan terjemahan pribadi per bagian. Kana, kamus, roadmap, pembaca bab, dan mnemonik diselaraskan.
+
+`savedResourceIds` adalah field opsional LearningState v1; validator menerima backup lama dan dipakai penyimpanan lokal/JSON/cloud. Terjemahan memakai `Cue.translation` dan tetap berada di database media terpisah. Tidak ada ID materi/opsi soal/database yang di-reset. Pengayaan materi belum dilanjutkan; cakupan 0.8 tetap berlaku.
+
+**jpdb:** public API terkonfirmasi di changelog resmi, tetapi dokumentasi endpoint/akses belum berhasil diverifikasi. Tidak ada integrasi live, API key, scraping katalog, streaming anime, atau pembaca manga internal. Jelajah memakai tautan kurasi dan penanda situs penyedia. Jangan menyebutnya katalog jpdb yang sudah terhubung. Gambar video pengguna adalah acuan desain; identitas aplikasinya tidak diasumsikan.
+
+Hasil akhir `npm run deploy:check` exit 0: **46 unit / 47 E2E Chromium produksi / TypeScript / build lulus**. Rincian di [docs/VALIDATION.md](docs/VALIDATION.md), log `artifacts/revision9-validation.log`, screenshot `artifacts/refresh-*.png`. Lima E2E baru mencakup navigasi ponsel/keyboard, favorit, kelanjutan bab, transkrip, dan viewport. Tidak ada commit/push/deploy oleh agent. Perubahan awal pengguna di baris pertama handoff serta folder referensi dipertahankan.
+
+Preview produksi terbaru berjalan di `http://localhost:3000` pada akhir sesi (exec session 51949); `#explore` membuka Jelajah. Server telah dimulai ulang setelah build final. Jika berhenti, jalankan `npm start` atau `npm run dev` untuk pengembangan.
 
 ## Persiapan update website — revisi 0.8
 

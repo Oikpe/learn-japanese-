@@ -1,0 +1,74 @@
+{
+    "repository":  "https://github.com/miqdadbadjuber/anti-slop",
+    "commit":  "3005235d030b4793146ad9afe8d01045efd90e1d",
+    "version":  "3.2.24",
+    "installedOn":  "2026-10-29",
+    "scope":  "project",
+    "method":  "Codex skill-installer, pinned GitHub archive",
+    "files":  [
+                  {
+                      "path":  ".agents/skills/antislop/SKILL.md",
+                      "sha256":  "f41b30da1602e936f88ac62c13193a52dac6db1c92c77eb68ce7af42857f1280"
+                  },
+                  {
+                      "path":  ".agents/skills/antislop/VERSION",
+                      "sha256":  "ad6ec83aba730d26aa31a30f607c1ef43809974e6ed17c9191d80304da10b950"
+                  },
+                  {
+                      "path":  ".agents/skills/antislop-code/SKILL.md",
+                      "sha256":  "004933009d352710dcbea7817101d5c188474a442e3ece26a6e0c18d3223898f"
+                  },
+                  {
+                      "path":  ".agents/skills/antislop-copywriting/SKILL.md",
+                      "sha256":  "2434a6fb0603dea1e62d4c1968382def47af779bd0e43b2130edd49df41ba444"
+                  },
+                  {
+                      "path":  ".agents/skills/antislop-human/contrast-check.py",
+                      "sha256":  "393e6433d120632aa11184792a16cd7b325924dbc9993477825d9aa67fdbfe6e"
+                  },
+                  {
+                      "path":  ".agents/skills/antislop-human/contrast-mcp.py",
+                      "sha256":  "66e990a84e90e87f17f0591ea211d93cbe2a4edbfbdc00460948704aca585653"
+                  },
+                  {
+                      "path":  ".agents/skills/antislop-human/LICENSE-web-quality-skills",
+                      "sha256":  "c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3"
+                  },
+                  {
+                      "path":  ".agents/skills/antislop-human/references/A11Y-PATTERNS.md",
+                      "sha256":  "4cb6276a237fbe05616b53688075461732454365eb7674d732f7197dddb14fff"
+                  },
+                  {
+                      "path":  ".agents/skills/antislop-human/references/WCAG.md",
+                      "sha256":  "409ac9e24007f09f3704f890585c880cdd66780e9f14274b1a0e0c4557672330"
+                  },
+                  {
+                      "path":  ".agents/skills/antislop-human/SKILL.md",
+                      "sha256":  "49421878e0c014fa03deea8dcfbfcfae526a8423a43bb517ebfa3ef2cb4a80ef"
+                  },
+                  {
+                      "path":  ".agents/skills/antislop-layoutmobile/SKILL.md",
+                      "sha256":  "8613395a5109f637837f5c24f0ce5e58a96df1c2567a9f7666fcaecc47ff39cd"
+                  },
+                  {
+                      "path":  ".agents/skills/antislop-ui/LICENSE-web-quality-skills",
+                      "sha256":  "c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3"
+                  },
+                  {
+                      "path":  ".agents/skills/antislop-ui/references/CORE-WEB-VITALS.md",
+                      "sha256":  "782bc99ba1fc68e25aabb396967468ec8cb7ea33cd681bccf4b7b04a679acf23"
+                  },
+                  {
+                      "path":  ".agents/skills/antislop-ui/references/WEB-BASELINE.md",
+                      "sha256":  "f9a4c8d71a6e2ddf5ad0e46a11553eb188617c36f0bfb331e3d3930aecf772a2"
+                  },
+                  {
+                      "path":  ".agents/skills/antislop-ui/SKILL.md",
+                      "sha256":  "e8cb54f3d436de9253e0e66e0a31b18be80b6054d67b3ad50a4f61fb9f4557f2"
+                  },
+                  {
+                      "path":  "docs/third-party/anti-slop/LICENSE.txt",
+                      "sha256":  "9fd83fb1fda52ca0094b96e2ed5a3d6c42a81b95a6c6326553f5bbe570f443de"
+                  }
+              ]
+}

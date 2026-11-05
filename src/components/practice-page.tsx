@@ -39,13 +39,12 @@ export function PracticePage({ openWriting, openAttempt, openKana }: PracticePag
   return (
     <>
       <div className="page-heading">
-        <div><p className="eyebrow">手書き · tegaki</p><h1>Buku tulis.</h1><p>Dari satu huruf, ke kata, lalu kalimat yang benar-benar kamu pakai.</p></div>
+        <div><h1>Menulis</h1><p>Latih kana, kata, atau kalimat dengan panduan goresan.</p></div>
       </div>
       <section className="practice-start">
         <div>
-          <span className="eyebrow">Pemanasan tangan</span>
-          <h2>Kenali jalurnya.<br />Temukan ritmemu.</h2>
-          <p>Putar contoh, perhatikan arah, lalu coba sendiri.<br />Koreksi membandingkan bentuk, urutan, dan titik goresan.</p>
+          <h2>Latihan <span lang="ja">{kana.character}</span></h2>
+          <p>Lihat urutan goresan di samping, lalu coba tulis sendiri. Koreksi otomatis membandingkan bentuk, urutan, dan titik goresan.</p>
           <div className="practice-start-actions">
             <button className="primary-button" onClick={() => openWriting(kana.character)}>Latih {kana.romaji}<Icon name="pen" size={18} /></button>
             <button className="text-button" onClick={openKana}>Pilih huruf lain</button>
@@ -54,7 +53,7 @@ export function PracticePage({ openWriting, openAttempt, openKana }: PracticePag
         <div className="practice-guide"><KanaGuide character={kana.character} showArrows /><span>{kana.romaji} / {kana.script}</span></div>
       </section>
       <section className="section-block prompt-section">
-        <div className="section-heading"><h2>Tulis sesuatu yang bermakna</h2>
+        <div className="section-heading"><h2>Latihan kata dan kalimat</h2>
           <div className="segmented" aria-label="Jenis latihan tulisan">
             <button aria-pressed={category === "word"} onClick={() => setCategory("word")}>Kata</button>
             <button aria-pressed={category === "sentence"} onClick={() => setCategory("sentence")}>Kalimat</button>

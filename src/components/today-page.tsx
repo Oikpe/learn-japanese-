@@ -1,45 +1,97 @@
 "use client";
-import { KANA, LESSONS, WORD_OF_DAY } from "@/lib/content";
-import { getDueReviews, localDateKey } from "@/lib/learning";
-import type { Page } from "@/lib/types";
-import { Icon } from "./icon";
-import { KanaGuide } from "./kana-guide";
-import { LearningScene } from "./learning-scene";
-import { useLearning } from "./learning-store";
-import { JapaneseText } from "./japanese-text";
-import { AudioButton } from "./audio-button";
-import { COUNTS, LEVELS } from "@/lib/curriculum";
 
-type TodayPageProps = { navigate: (page: Page) => void; openKana: (character: string) => void; openLesson: (id: string) => void; openProgress: () => void; saveWord: (id: string) => Promise<void> };
+import dynamic from "next/dynamic";
+import { useState } from "react";
+import { KANA, LESSONS, WORD_OF_DAY } from "@/lib/content";
+import { getDueReviews } from "@/lib/learning";
+import { chaptersForStage, COURSE_MODULES } from "@/lib/course";
+import { completedSteps, openCourseStep, resumeStep, suggestedChapter } from "@/lib/course-progress";
+import type { Page, Subject } from "@/lib/types";
+import { Icon } from "./icon";
+import { useLearning } from "./learning-store";
+import { AudioButton } from "./audio-button";
+
+const LearningScene = dynamic(() => import("./learning-scene").then(module => module.LearningScene), { loading: () => <p role="status">Memuat latihan gambar…</p> });
+const JapaneseText = dynamic(() => import("./japanese-text").then(module => module.JapaneseText), { loading: () => <p role="status">Memuat contoh kalimat…</p> });
+
+type TodayPageProps = {
+  navigate: (page: Page) => void;
+  openKana: (character: string) => void;
+  openLesson: (id: string) => void;
+  openProgress: () => void;
+  saveWord: (id: string) => Promise<void>;
+};
+
+const subjects = [
+  { id: "kana", glyph: "あ", title: "Kana", detail: "Hiragana & katakana" },
+  { id: "kanji", glyph: "漢", title: "Kanji", detail: "Bacaan & goresan" },
+  { id: "goi", glyph: "言", title: "Kosakata", detail: "Arti & contoh kalimat" },
+  { id: "bunpou", glyph: "文", title: "Tata bahasa", detail: "Pola & penggunaan" },
+] as const;
+
 export function TodayPage({ navigate, openKana, openLesson, openProgress, saveWord }: TodayPageProps) {
-  const { state } = useLearning();
-  const today = localDateKey();
-  const activities = state.activities.filter(item => localDateKey(item.createdAt) === today);
+  const { state, update } = useLearning();
+  const [opening, setOpening] = useState(false);
+  const [sceneOpen, setSceneOpen] = useState(false);
+  const [wordOpen, setWordOpen] = useState(false);
   const due = getDueReviews(state).length;
+  const chapter = suggestedChapter(state, chaptersForStage(state.roadmap?.stage ?? "foundation"))!;
+  const module = COURSE_MODULES.find(item => item.id === chapter.moduleId)!;
+  const currentStep = resumeStep(state, chapter);
+  const count = completedSteps(state, chapter);
+  const complete = count === chapter.steps.length;
+  const started = state.course?.active?.chapterId === chapter.id || count > 0;
+  const study = chapter.steps.find(item => item.kind === "study");
+  const previewCharacters = Array.from(study?.kana ?? study?.kanji ?? "").slice(0, 5);
   const nextLesson = LESSONS.find(lesson => lesson.subject === "dokkai" && !state.completedLessons.includes(lesson.id)) ?? LESSONS[0];
   const kana = KANA.find(item => item.character === state.lastCharacter) ?? KANA[0];
-  const practiced = new Set(state.writing.flatMap(attempt => attempt.cells ? attempt.cells.filter(cell => cell.strokes.length).map(cell => cell.character) : [attempt.character]));
+  const savedWord = state.savedWordIds.includes(WORD_OF_DAY.id);
   const date = new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Jakarta" }).format(new Date());
-  return <>
-    <div className="page-heading"><div><p className="eyebrow">CATATAN BELAJAR / {date}</p><h1>Selamat belajar{state.preferences.name ? ", " + state.preferences.name : ""}.</h1><p>Materi, latihan, dan kata yang ingin kamu ingat.</p></div><button className="quiet-button" onClick={openProgress}>Catatan progres<Icon name="arrow" size={16}/></button></div>
-    <div className="journal-grid">
-      <section className="journal-main">
-        <div className="section-heading"><span className="eyebrow">01 / LANJUTKAN BELAJAR</span><span>{nextLesson.level ?? "N5"} · membaca · {nextLesson.minutes} menit</span></div>
-        <h2 className="journal-title">{nextLesson.title}</h2>
-        <JapaneseText text={nextLesson.japanese}/>
-        <div className="journal-lesson-footer"><button className="primary-button" onClick={() => openLesson(nextLesson.id)}>Buka pelajaran<Icon name="arrow" size={17}/></button><button className="text-button" onClick={() => navigate("learn")}>Pilih materi lain</button></div>
-        <div className="journal-practice"><div className="journal-kana"><KanaGuide character={kana.character} showNumbers={false}/></div><div><h3>Latihan tulisan</h3><p>{kana.script} · {kana.romaji} · {practiced.size} karakter pernah dicoba</p></div><button className="text-button" onClick={() => openKana(kana.character)}>{practiced.size ? "Lanjutkan latihan huruf" : "Mulai belajar hiragana"}<Icon name="arrow" size={16}/></button></div>
+
+  function openSubject(subject: Subject) {
+    try { window.sessionStorage.setItem("learn-japanese-subject", subject); } catch {}
+    navigate("learn");
+  }
+
+  async function continueChapter() {
+    if (opening) return;
+    setOpening(true);
+    const saved = await update(current => openCourseStep(current, chapter, resumeStep(current, chapter).id));
+    setOpening(false);
+    if (saved) navigate("roadmap");
+  }
+
+  return <div className="today-dashboard">
+    <header className="home-heading"><h1>{state.preferences.name ? `Hari ini, ${state.preferences.name}` : "Belajar hari ini"}</h1><p>{date}</p></header>
+    <section className="continue-card" aria-labelledby="next-chapter-title">
+      <div className="continue-copy">
+        <p className="continue-context">{chapter.stage === "foundation" ? "Fondasi" : chapter.stage}<span>·</span>{module.title.replace(/^\d+\s*\/\s*/, "")}<span>·</span>± {chapter.minutes} menit</p>
+        <h2 id="next-chapter-title">{chapter.title}</h2>
+        <p className="continue-goal">{chapter.goal}</p>
+        <div className="continue-progress"><progress max={chapter.steps.length} value={count} aria-label="Progres bab"/><span>{count} dari {chapter.steps.length} langkah selesai</span></div>
+        <p className="continue-current">{complete ? "Untuk mengulang" : "Berikutnya"}: <strong>{currentStep.title}</strong></p>
+        <div className="continue-actions"><button className="primary-button" disabled={opening} onClick={continueChapter}>{opening ? "Membuka…" : complete ? "Ulangi bab" : started ? "Lanjutkan bab" : "Mulai bab"}<Icon name="arrow" size={18}/></button><a href="#roadmap" className="text-button">Lihat semua bab</a></div>
+      </div>
+      <div className="lesson-preview"><span>Di bab ini</span>
+        {previewCharacters.length ? <div className="lesson-preview-kana">{previewCharacters.map(character => <div key={character}><span lang="ja">{character}</span>{state.preferences.showRomaji && <small>{KANA.find(item => item.character === character)?.romaji}</small>}</div>)}</div> : <p lang="ja" className="lesson-preview-example">{study?.words?.[0]?.japanese ?? study?.example ?? chapter.steps.find(item => item.kind === "practice")?.example}</p>}
+        <p>{previewCharacters.length ? "Bentuk dan bunyi huruf" : study?.words?.[0]?.meaning ?? study?.translation}</p>
+      </div>
+    </section>
+    <div className="home-tools">
+      <section aria-labelledby="home-materials"><div className="section-heading"><h2 id="home-materials">Cari materi</h2><a className="text-button" href="#learn">Semua materi</a></div>
+        <div className="subject-launchers">{subjects.map(item => <button className="subject-launcher" key={item.id} onClick={() => openSubject(item.id)}><span className="subject-glyph" lang="ja" aria-hidden="true">{item.glyph}</span><span><strong>{item.title}</strong><small>{item.detail}</small></span></button>)}</div>
       </section>
-      <aside className="journal-side">
-        <div className="section-heading"><span className="eyebrow">HARI INI</span><span>{state.preferences.minutes} menit direncanakan</span></div>
-        <button className="review-due" onClick={() => navigate(due ? "review" : "library")}><strong>{due.toString().padStart(2, "0")}</strong><span>kata menunggu review<small>{due ? "Mulai sesi review →" : "Kumpulkan kata dari materi →"}</small></span></button>
-        <div className="journal-stats"><div><strong>{activities.length}</strong><span>aktivitas hari ini</span></div><div><strong>{state.completedLessons.length}</strong><span>materi selesai</span></div></div>
-        <div className="journal-word"><div className="section-heading"><span className="eyebrow">SATU KATA</span><AudioButton text={WORD_OF_DAY.reading} label="Dengarkan kata teman"/></div><ruby lang="ja">{WORD_OF_DAY.japanese}<rt>{WORD_OF_DAY.reading}</rt></ruby><h3>{WORD_OF_DAY.meaning}</h3><JapaneseText text={WORD_OF_DAY.example!} compact/><button className="text-button" onClick={() => saveWord(WORD_OF_DAY.id)}><Icon name={state.savedWordIds.includes(WORD_OF_DAY.id) ? "check" : "plus"} size={15}/>{state.savedWordIds.includes(WORD_OF_DAY.id) ? "Sudah di koleksi" : "Simpan kata ini"}</button></div>
-      </aside>
+      <section aria-labelledby="home-practice"><div className="section-heading"><h2 id="home-practice">Latihan singkat</h2><button className="text-button" onClick={openProgress}>Catatan progres</button></div>
+        <div className="routine-list">
+          <button className="routine-row" onClick={() => navigate(due ? "review" : "library")}><Icon name="repeat" size={23}/><span><strong>{due ? `Ulangi ${due} kata` : "Kumpulkan kata untuk review"}</strong><small>{due ? "Kata yang sudah masuk jadwal pengulangan" : "Pilih kata dari kamus atau tambahkan sendiri"}</small></span></button>
+          <button className="routine-row" onClick={() => openKana(kana.character)}><Icon name="pen" size={23}/><span><strong>Latihan menulis <span lang="ja">{kana.character}</span></strong><small>{kana.romaji} · lihat goresan, lalu coba menulis</small></span></button>
+          <button className="routine-row" onClick={() => openLesson(nextLesson.id)}><Icon name="book" size={23}/><span><strong>{nextLesson.title}</strong><small>Membaca · {nextLesson.level ?? "N5"} · ± {nextLesson.minutes} menit</small></span></button>
+        </div>
+      </section>
     </div>
-    <section className="level-index"><div className="section-heading"><div><span className="eyebrow">02 / INDEKS MATERI</span><h2>Dari dasar sampai tingkat lanjut.</h2></div><button className="text-button" onClick={() => navigate("learn")}>Buka ruang belajar<Icon name="arrow" size={16}/></button></div><div className="level-index-table"><div className="level-index-header"><span>Tingkat</span><span>Kosakata</span><span>Kanji</span><span>Pola bahasa</span></div>{LEVELS.map(level => <button key={level} onClick={() => { window.sessionStorage.setItem("learn-japanese-level", level); navigate("learn"); }}><strong>{level}</strong><span>{COUNTS[level].vocab.toLocaleString("id-ID")}</span><span>{COUNTS[level].kanji.toLocaleString("id-ID")}</span><span>{COUNTS[level].grammar}<Icon name="arrow" size={16}/></span></button>)}</div><p className="source-caption">Indeks komunitas OpenJLPT / JMdict / KANJIDIC2. Definisi impor dalam bahasa Inggris; latihan konteks dengan pembahasan Indonesia.</p></section>
-    <section className="journal-tools"><button onClick={() => navigate("video")}><Icon name="video" size={25}/><span><strong>Belajar dari videomu</strong><small>Unggah klip, ikuti transkrip, ulangi percakapan.</small></span><Icon name="arrow" size={18}/></button><button onClick={() => navigate("tests")}><Icon name="test" size={25}/><span><strong>Bank latihan & workbook</strong><small>JLPT 2012/2018, J.TEST, JFT-Basic, dan Irodori.</small></span><Icon name="arrow" size={18}/></button></section>
-    <a className="roadmap-home-link" href="#roadmap"><Icon name="roadmap" size={23}/><span><strong>{state.course?.active ? "Lanjutkan bab di Roadmap" : "Mulai jalur belajar di Roadmap"}</strong><small>Modul berurutan · materi, kuis, dan catatan dalam satu bab</small></span><Icon name="arrow" size={18}/></a>
-    <details className="scene-disclosure"><summary>Latihan tambahan: kosakata di kedai Jepang<span>4 benda · kata & partikel</span></summary><LearningScene saveWord={saveWord}/></details>
-  </>;
+    <details className="home-word" onToggle={event => setWordOpen(event.currentTarget.open)}><summary><span>Kata pilihan</span><ruby lang="ja">{WORD_OF_DAY.japanese}<rt>{WORD_OF_DAY.reading}</rt></ruby><span>{WORD_OF_DAY.meaning}</span></summary>
+      {wordOpen && <div className="home-word-content"><AudioButton text={WORD_OF_DAY.reading} label="Dengarkan kata teman"/><JapaneseText text={WORD_OF_DAY.example!} compact/><button className="secondary-button" disabled={savedWord} onClick={() => saveWord(WORD_OF_DAY.id)}>{savedWord ? "Sudah di koleksi" : "Simpan kata ini"}</button></div>}
+    </details>
+    <details className="scene-disclosure" onToggle={event => setSceneOpen(event.currentTarget.open)}><summary>Latihan gambar: kosakata di kedai Jepang</summary>{sceneOpen && <LearningScene saveWord={saveWord}/>}</details>
+  </div>;
 }

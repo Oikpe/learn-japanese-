@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("writing is saved, survives a reload, and can be reopened", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Mulai belajar hiragana" }).click();
+  await page.getByRole("button", { name: /Latihan menulis あ/ }).click();
   await expect(page.getByRole("dialog", { name: "Kenali huruf" }).getByRole("img", { name: "Panduan あ, 3 goresan" })).toBeVisible();
   await page.getByRole("button", { name: "Coba tulis sendiri" }).click();
   const canvas = page.getByLabel("Area menulis a", { exact: true });
@@ -32,6 +32,7 @@ test("writing is saved, survives a reload, and can be reopened", async ({ page }
 
 test("a saved vocabulary word is reviewed and scheduled out of the current queue", async ({ page }) => {
   await page.goto("/");
+  await page.locator(".home-word > summary").click();
   await page.getByRole("button", { name: "Simpan kata ini" }).click();
   await expect(page.getByRole("button", { name: "Sudah di koleksi" })).toBeVisible();
   await page.goto("/#review");
@@ -78,7 +79,7 @@ test("personal vocabulary, preferences, and a JSON backup work", async ({ page }
   expect((await download).suggestedFilename()).toMatch(/^learn-japanese-.*\.json$/);
   await page.getByRole("button", { name: "Tutup panel" }).click();
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Selamat belajar, Raka." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Hari ini, Raka" })).toBeVisible();
 });
 
 test("phone and tablet layouts fit the viewport", async ({ page }) => {
@@ -96,7 +97,7 @@ test("touch input can be saved on a phone-sized screen", async ({ browser }) => 
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const page = await context.newPage();
   await page.goto("/");
-  await page.getByRole("button", { name: "Mulai belajar hiragana" }).tap();
+  await page.getByRole("button", { name: /Latihan menulis あ/ }).tap();
   await page.getByRole("button", { name: "Coba tulis sendiri" }).tap();
   const canvas = page.getByLabel("Area menulis a", { exact: true });
   await expect(canvas).toBeVisible();
@@ -113,6 +114,7 @@ test("unavailable storage is reported and cannot produce fake saved progress", a
   await page.addInitScript(() => Object.defineProperty(window, "indexedDB", { get() { throw new Error("Penyimpanan dinonaktifkan untuk pengujian."); } }));
   await page.goto("/");
   await expect(page.getByRole("alert").filter({ hasText: "Data belum dapat disimpan." })).toBeVisible();
+  await page.locator(".home-word > summary").click();
   await page.getByRole("button", { name: "Simpan kata ini", exact: true }).click();
   await expect(page.getByRole("button", { name: "Simpan kata ini", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Sudah di koleksi", exact: true })).toHaveCount(0);
@@ -122,7 +124,7 @@ test("desktop and phone screenshots", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 1440, height: 1100 });
   await page.goto("/");
-  await expect(page.getByRole("button", { name: "Mulai belajar hiragana" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Mulai bab", exact: true })).toBeVisible();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.screenshot({ path: "artifacts/today-desktop.png", fullPage: true });
   await page.goto("/#learn");
@@ -138,6 +140,6 @@ test("desktop and phone screenshots", async ({ page }) => {
   await page.getByRole("button", { name: "Tutup panel" }).click();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await expect(page.getByRole("button", { name: "Mulai belajar hiragana" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Mulai bab", exact: true })).toBeVisible();
   await page.screenshot({ path: "artifacts/today-phone.png", fullPage: true });
 });

@@ -1,7 +1,7 @@
 import type { Workbook } from "./workbooks.ts";
 
 export type Subject = "kana" | "goi" | "bunpou" | "kanji" | "dokkai" | "choukai";
-export type Page = "today" | "learn" | "review" | "practice" | "library" | "video" | "tests" | "roadmap";
+export type Page = "today" | "learn" | "review" | "practice" | "library" | "video" | "tests" | "roadmap" | "explore";
 export type Script = "hiragana" | "katakana";
 export type Point = { x: number; y: number; pressure: number; time: number };
 export type Stroke = Point[];
@@ -39,6 +39,7 @@ export type LearningState = {
   activities: Activity[];
   writing: WritingAttempt[];
   savedWordIds: string[];
+  savedResourceIds?: string[];
   personalWords: PersonalWord[];
   reviews: Record<string, ReviewState>;
   completedLessons: string[];

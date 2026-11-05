@@ -2,7 +2,11 @@
 
 Rancangan aplikasi belajar bahasa Jepang pribadi untuk desktop, ponsel, dan iPad.
 
-Status: revisi 0.8, 25 Oktober 2026, pengayaan kegiatan harian dan konjugasi N5 lokal. Aplikasi menggunakan Next.js 16.4.2, React 19, dan TypeScript. Lihat [kegiatan harian, bentuk ない/た, dan latihan tambahan](docs/REVISION_08.md), [pengayaan awal](docs/REVISION_07.md), [cakupan data](docs/EVALUATION_03.md), serta [hasil pemeriksaan](docs/VALIDATION.md).
+Aturan kerja agent: seluruh skill [anti-slop](https://github.com/miqdadbadjuber/anti-slop) versi `3.2.24` terpasang lokal di `.agents/skills/` dan diarahkan melalui [AGENTS.md](AGENTS.md). [Panduan proyek](docs/ANTI_SLOP.md) mencakup UI, teks, aksesibilitas, mobile, komentar kode, struktur implementasi, dan susunan materi. Perapihan lanjutan revisi 0.10 memiliki bukti pemeriksaan tersendiri; hasil tes tidak berarti desain telah disetujui pengguna.
+
+Status: revisi 0.10, 4 November 2026, penuntasan perapihan UI, alur bab, dan pemulihan progres secara lokal. Aplikasi menggunakan Next.js 16.4.2, React 19, dan TypeScript. Lihat [evaluasi dan bukti terbaru](docs/EVALUATION_10.md), [pengayaan N5 sebelumnya](docs/REVISION_08.md), [cakupan data](docs/EVALUATION_03.md), serta [hasil pemeriksaan](docs/VALIDATION.md).
+
+Beranda menawarkan bab yang belum selesai, pintasan bidang, serta latihan singkat. Pembaca bab menunjukkan posisi dan bekal modul. Navigasi ponsel memakai lima tombol; menu Lainnya dan Ctrl/Cmd+K membuka pencarian tujuan. **Jelajah** menyediakan delapan koleksi sumber video/audio, manga, anime, dan bacaan dengan filter, pencarian, serta favorit yang ikut cadangan progres. Sumber dibuka di situs penyedia; integrasi API jpdb dan streaming belum tersedia. Studio video mendukung navigasi percakapan dan terjemahan pribadi per bagian, tersimpan bersama video lokal.
 
 ## Menjalankan aplikasi
 
@@ -64,6 +68,8 @@ npm run test:e2e
 ```
 
 Jika Chromium Playwright belum tersedia pada mesin lain, jalankan `npx playwright install chromium` terlebih dahulu. Pengujian E2E dapat memakai server yang sudah aktif di port 3000 atau menjalankan server pengembangan sendiri.
+
+Untuk memeriksa tampilan hasil produksi, jalankan `npm run build`, `npm start`, lalu `npm run verify:ui` di terminal lain. Audit membuka browser pengujian terpisah, memeriksa 98 keadaan layar pada tujuh lebar, dan menulis screenshot serta laporan ke `artifacts/revision10-ui.json`. URL server dapat diganti melalui `AUDIT_BASE_URL`. Audit ini melengkapi `npm run deploy:check`; pemeriksaan visual tetap dilakukan dari screenshot.
 
 Screenshot dihasilkan oleh pengujian pada folder `artifacts`. Detail hasil verifikasi dan batasnya dicatat dalam [catatan validasi](docs/VALIDATION.md).
 

@@ -17,7 +17,7 @@ test("a backup restores progress after confirmation and survives reload", async 
   await expect(page.getByLabel("Nama panggilan")).toHaveValue("Dari cadangan");
   await page.getByRole("button", { name: "Tutup panel" }).click();
   await page.reload();
-  await expect(page.getByRole("heading", { name: "Selamat belajar, Dari cadangan." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Hari ini, Dari cadangan" })).toBeVisible();
 });
 
 test("invalid backup data does not replace local progress and cloud is honestly optional", async ({ page }) => {
@@ -26,6 +26,6 @@ test("invalid backup data does not replace local progress and cloud is honestly 
   await page.getByLabel("Pilih cadangan JSON").setInputFiles({ name: "broken.json", mimeType: "application/json", buffer: Buffer.from('{"version":1,"writing":[null]}') });
   await expect(page.getByText("Struktur cadangan tidak cocok", { exact: false })).toBeVisible();
   await expect(page.getByRole("button", { name: "Pulihkan cadangan JSON", exact: true })).toHaveCount(0);
-  await expect(page.getByText("Supabase belum dikonfigurasi.", { exact: false })).toBeVisible();
+  await expect(page.getByText("Cadangan akun belum tersedia.", { exact: false })).toBeVisible();
   await expect(page.getByLabel("Nama panggilan")).toHaveValue("");
 });

@@ -3,7 +3,7 @@ import test from "node:test";
 import { access } from "node:fs/promises";
 import { COURSE_CHAPTERS, COURSE_MODULES, chaptersForStage } from "../src/lib/course.ts";
 import { CONTEXTS, CONTEXT_LESSONS } from "../src/lib/context-lessons.ts";
-import { chapterRecord, changeChapter, completedSteps, finishCourseStep, openCourseStep, resumeStep, saveResponse } from "../src/lib/course-progress.ts";
+import { chapterRecord, changeChapter, completedSteps, finishCourseStep, openCourseStep, resumeStep, saveResponse, suggestedChapter } from "../src/lib/course-progress.ts";
 import { createInitialState } from "../src/lib/learning.ts";
 import { parseLearningBackup, validateBackupState } from "../src/lib/backup.ts";
 
@@ -37,6 +37,20 @@ test("course modules resolve unique chapters, valid questions, source lessons, a
   }
 });
 
+test("chapter suggestions advance after completion and retain unfinished or archived progress", () => {
+  const chapters = chaptersForStage("foundation");
+  let state = openCourseStep(createInitialState(), chapters[0], "use");
+  assert.equal(suggestedChapter(state, chapters)?.id, chapters[0].id);
+  state = changeChapter(state, chapters[0].id, record => ({ ...record, completedSteps: chapters[0].steps.map(step => step.id), notes: { use: "Keep my note" } }));
+  assert.equal(suggestedChapter(state, chapters)?.id, chapters[1].id);
+  assert.equal(chapterRecord(state, chapters[0].id).notes.use, "Keep my note");
+  for (const chapter of chapters) state = changeChapter(state, chapter.id, record => ({ ...record, completedSteps: chapter.steps.map(step => step.id) }));
+  assert.equal(suggestedChapter(state, chapters)?.id, chapters[0].id);
+  state = { ...state, course: { ...state.course!, active: { chapterId: "archived-chapter", stepId: "old-step" } } };
+  assert.equal(suggestedChapter(state, chapters)?.id, chapters[0].id);
+  assert.equal(suggestedChapter(state, []), undefined);
+});
+
 test("context course questions and examples stay attached to their source material", () => {
   for (const context of CONTEXTS) {
     const chapter = COURSE_CHAPTERS.find(chapter => chapter.id === `${context.level}-${context.slug}`.toLowerCase())!;
@@ -48,6 +62,7 @@ test("context course questions and examples stay attached to their source materi
     assert.ok(reading.kind === "quiz" && reading.options[reading.answer] === context.options[context.answer]);
     assert.ok(listening.kind === "quiz" && listening.question !== context.question && listening.passage === context.text);
     assert.ok(pattern.kind === "study" && pattern.example?.includes(context.pattern));
+    assert.ok(pattern.kind === "study" && pattern.example === context.text && pattern.translation === context.translation);
   }
 });
 

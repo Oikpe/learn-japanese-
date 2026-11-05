@@ -71,6 +71,7 @@ export function validateBackupState(value: unknown): value is LearningState {
   const preferences = value.preferences;
   return text(preferences.name, 32) && number(preferences.minutes, 1, 240) && number(preferences.dailyWords, 0, 500) &&
     text(value.lastCharacter, 160) && strings(value.savedWordIds) && strings(value.completedLessons) &&
+    (value.savedResourceIds === undefined || (Array.isArray(value.savedResourceIds) && value.savedResourceIds.length <= 500 && value.savedResourceIds.every(courseId) && new Set(value.savedResourceIds).size === value.savedResourceIds.length)) &&
     list(value.activities, activity => record(activity) && text(activity.id, 200) && text(activity.title) && subjects.has(String(activity.subject)) && date(activity.createdAt) &&
       (activity.correct === undefined || typeof activity.correct === "boolean") && (activity.assisted === undefined || typeof activity.assisted === "boolean") &&
       (activity.reviewRating === undefined || ["again", "hard", "good", "easy"].includes(String(activity.reviewRating)))) &&

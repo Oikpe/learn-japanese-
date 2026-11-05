@@ -12,6 +12,14 @@ export function stepCompleted(state: LearningState, chapter: CourseChapter, step
 export function completedSteps(state: LearningState, chapter: CourseChapter): number {
   return chapter.steps.filter(step => stepCompleted(state, chapter, step)).length;
 }
+export function suggestedChapter(state: LearningState, chapters: CourseChapter[]): CourseChapter | undefined {
+  const activeIndex = chapters.findIndex(chapter => chapter.id === state.course?.active?.chapterId);
+  const unfinished = (chapter: CourseChapter) => completedSteps(state, chapter) < chapter.steps.length;
+  return chapters.slice(Math.max(0, activeIndex)).find(unfinished)
+    ?? chapters.find(unfinished)
+    ?? chapters[activeIndex]
+    ?? chapters[0];
+}
 export function resumeStep(state: LearningState, chapter: CourseChapter): CourseStep {
   const active = state.course?.active;
   return (active?.chapterId === chapter.id && allChapterSteps(chapter).find(step => step.id === active.stepId)) || chapter.steps.find(step => !stepCompleted(state, chapter, step)) || chapter.steps[0];

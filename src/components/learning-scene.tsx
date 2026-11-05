@@ -20,7 +20,7 @@ export function LearningScene({ saveWord }: { saveWord: (id: string) => Promise<
     <section className="learning-scene" aria-label="Belajar melalui gambar">
       <div className="scene-visual">
         <div className="scene-picture">
-          <img src="/images/morning-cafe.webp" alt="Ilustrasi kedai Jepang: air di atas meja, kucing di dekat jendela, buku terbuka, dan semangkuk nasi." width="1400" height="933" fetchPriority="high" />
+          <img src="/images/morning-cafe.webp" alt="Ilustrasi kedai Jepang: air di atas meja, kucing di dekat jendela, buku terbuka, dan semangkuk nasi." width="1400" height="933" loading="lazy" />
           {CAFE_WORDS.map((item, index) => <button key={item.id} className={`scene-hotspot ${selected === index ? "selected" : ""}`}
             style={{ left: `${item.x}%`, top: `${item.y}%` }} aria-label={`Pelajari ${item.meaning.toLowerCase()}`} aria-pressed={selected === index} onClick={() => selectWord(index)}>{index + 1}</button>)}
           <span className="scene-image-note">Ilustrasi pembelajaran</span>
@@ -32,7 +32,7 @@ export function LearningScene({ saveWord }: { saveWord: (id: string) => Promise<
         </div>
       </div>
       <div className="scene-content">
-        <div className="scene-heading"><span className="eyebrow">日常 · bahasa sehari-hari</span><h2>Pagi di kedai kecil.</h2><p>Ketuk benda. Kenali katanya.<br />Lalu pahami cara memakainya.</p></div>
+        <div className="scene-heading"><h2>Kosakata di kedai</h2><p>Pilih benda untuk membaca contoh dan penjelasan partikelnya.</p></div>
         <div className="scene-word-detail" key={word.id}>
           <div className="scene-word-title"><ruby lang="ja">{word.japanese}<rt>{word.reading}</rt></ruby><button className="icon-button" aria-label={`Dengarkan kata ${word.meaning.toLowerCase()}`} onClick={() => speak(word.reading)}><Icon name="sound" /></button></div>
           <p className="scene-word-meaning">{state.preferences.showRomaji && <span>{word.romaji}</span>}{word.meaning}</p>

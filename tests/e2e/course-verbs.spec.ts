@@ -17,7 +17,7 @@ test("daily enrichment preserves a completed legacy chapter and its saved answer
   await page.getByRole("button", { name: "Pulihkan cadangan JSON", exact: true }).click();
   await expect(page.getByText("Cadangan berhasil dipulihkan.", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Tutup panel", exact: true }).click();
-  await expect(page.locator(".course-chapter-heading")).toContainText("5 dari 6 langkah selesai");
+  await expect(page.locator(".course-chapter-heading")).toContainText("5 dari 6 langkah inti selesai");
   await expect(page.getByLabel("Jawaban atau catatanmu")).toHaveValue(state.course.chapters["n5-daily-actions"].notes.use);
   await page.getByRole("navigation", { name: "Langkah bab" }).getByRole("button", { name: /Cek pemahaman/ }).click();
   await expect(page.getByRole("radio", { name: "を", exact: true })).toBeChecked();
@@ -25,7 +25,7 @@ test("daily enrichment preserves a completed legacy chapter and its saved answer
   await page.getByRole("navigation", { name: "Langkah bab" }).getByRole("button", { name: /Bengkel rutinitas/ }).click();
   await heading(page, "Bengkel rutinitas: kegiatan, tempat, dan waktu").waitFor();
   await page.getByRole("button", { name: "Selesai & lanjut →", exact: true }).click();
-  await expect(page.locator(".course-chapter-heading")).toContainText("6 dari 6 langkah selesai");
+  await expect(page.locator(".course-chapter-heading")).toContainText("6 dari 6 langkah inti selesai");
   await page.getByText("Latihan tambahan · 30 soal", { exact: true }).click();
   await page.getByRole("button", { name: "Soal 1: Objek dan tujuan", exact: true }).click();
   await page.getByRole("radio", { name: "を", exact: true }).click();
@@ -33,7 +33,7 @@ test("daily enrichment preserves a completed legacy chapter and its saved answer
   await saved(page);
   await page.reload();
   await expect(page.getByRole("radio", { name: "を", exact: true })).toBeChecked();
-  await expect(page.locator(".course-chapter-heading")).toContainText("6 dari 6 langkah selesai");
+  await expect(page.locator(".course-chapter-heading")).toContainText("6 dari 6 langkah inti selesai");
 });
 
 test("negative chapter completes through saved practice and leads into past tense with audio remediation", async ({ page }) => {
@@ -65,7 +65,7 @@ test("negative chapter completes through saved practice and leads into past tens
   await page.getByLabel("Jawaban atau catatanmu").fill("今日は本を買わない。ここに住所を書かないでください。");
   await saved(page);
   await page.getByRole("button", { name: "Catat praktik selesai", exact: true }).click();
-  await expect(page.locator(".course-chapter-heading")).toContainText("6 dari 6 langkah selesai");
+  await expect(page.locator(".course-chapter-heading")).toContainText("6 dari 6 langkah inti selesai");
   await saved(page);
   await page.reload();
   await expect(page.getByLabel("Jawaban atau catatanmu")).toHaveValue("今日は本を買わない。ここに住所を書かないでください。");
@@ -82,7 +82,7 @@ test("negative chapter completes through saved practice and leads into past tens
   await saved(page);
   await page.reload();
   await expect(page.locator(".course-assisted")).toBeVisible();
-  await expect(page.locator(".course-chapter-heading")).toContainText("0 dari 6 langkah selesai");
+  await expect(page.locator(".course-chapter-heading")).toContainText("0 dari 6 langkah inti selesai");
   await page.getByRole("button", { name: "Pelajari lagi: Baca dan susun cerita kemarin", exact: true }).click();
   await expect(heading(page, "Baca dan susun cerita kemarin")).toBeVisible();
 });

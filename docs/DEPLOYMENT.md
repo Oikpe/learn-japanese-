@@ -68,7 +68,7 @@ Belum ada proyek/kredensial Supabase yang diberikan pada sesi implementasi ini, 
 
 ## Kelanjutan
 
-Jalankan `npm run check` sebelum deploy dan `npm run test:e2e` untuk regresi browser. Buat cadangan source dengan `npm run backup:source`. Baca `HANDOFF.md` sebelum melanjutkan pekerjaan.
+Jalankan `npm run deploy:check` sebelum deploy agar TypeScript, unit, build, dan seluruh tes browser berjalan pada hasil produksi. Buat cadangan source dengan `npm run backup:source`. Baca `HANDOFF.md` sebelum melanjutkan pekerjaan.
 
 Alternatif deploy tanpa Git integration: pasang/jalankan Vercel CLI melalui `npx vercel`, masuk ke akun sendiri, tautkan proyek yang benar, lalu `npx vercel --prod`. Jangan mengetik token rahasia sebagai argumen command yang tersimpan dalam history. `vercel.json` tidak berisi identitas akun atau credential.
 

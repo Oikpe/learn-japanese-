@@ -4,6 +4,7 @@ import { chapterRecord, changeChapter, completedSteps, finishCourseStep, openCou
 import type { CourseChapter, CourseStep, PracticeStep, QuizStep, StudyStep } from "@/lib/course-types";
 import { KANA } from "@/lib/content";
 import { COURSE_REFERENCES } from "@/lib/course-references";
+import { COURSE_MODULES } from "@/lib/course";
 import { AudioButton } from "./audio-button";
 import { JapaneseText } from "./japanese-text";
 import { KanaGuide } from "./kana-guide";
@@ -15,14 +16,18 @@ type ReaderProps = { chapter: CourseChapter; step: CourseStep; nextChapter?: Cou
 export function CourseReader({ chapter, step, nextChapter, save, blocked, openChapter, openWriting }: ReaderProps) {
   const { state } = useLearning();
   const heading = useRef<HTMLHeadingElement>(null);
+  const previousStep = useRef(step.id);
   const position = chapter.steps.findIndex(item => item.id === step.id);
   const bankPosition = chapter.practiceBank?.findIndex(item => item.id === step.id) ?? -1;
   const isBank = bankPosition >= 0;
   const count = completedSteps(state, chapter);
   const done = stepCompleted(state, chapter, step);
   const record = chapterRecord(state, chapter.id);
+  const module = COURSE_MODULES.find(item => item.id === chapter.moduleId)!;
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
+    if (previousStep.current !== step.id) heading.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    previousStep.current = step.id;
     return () => { window.dispatchEvent(new Event("learn-japanese-stop-audio")); };
   }, [chapter.id, step.id]);
   async function advance() {
@@ -33,12 +38,12 @@ export function CourseReader({ chapter, step, nextChapter, save, blocked, openCh
     });
   }
   return <section className="course-reader" aria-label="Ruang pelajaran">
-    <header className="course-chapter-heading"><p className="eyebrow">{chapter.stage === "foundation" ? "FONDASI" : chapter.stage} / {chapter.minutes} MENIT · PERKIRAAN</p><h2>{chapter.title}</h2><p>{chapter.goal}</p><span>{count} dari {chapter.steps.length} langkah selesai</span></header>
+    <header className="course-chapter-heading"><p className="eyebrow">{chapter.stage === "foundation" ? "Fondasi" : chapter.stage} · Bab {module.chapterIds.indexOf(chapter.id) + 1} dari {module.chapterIds.length} dalam modul · ± {chapter.minutes} menit</p><h2>{chapter.title}</h2><p>{chapter.goal}</p><span>{count} dari {chapter.steps.length} langkah inti selesai</span><details className="course-preparation"><summary>Bekal sebelum mulai</summary><p>{module.prerequisite}</p><p>{chapter.stage === "foundation" || chapter.stage === "N5" ? "Bab ini bagian dari jalur pengantar." : "Bab ini latihan konteks terpilih; belum mencakup seluruh materi tingkat ini."} Contoh dan latihan disusun untuk aplikasi, belum ditinjau pengajar.</p></details></header>
     <aside className="course-navigation"><nav className="course-steps" aria-label="Langkah bab">{chapter.steps.map((item, index) => <button key={item.id} disabled={blocked} aria-current={step.id === item.id ? "step" : undefined} onClick={() => save(current => openCourseStep(current, chapter, item.id))}><span>{stepCompleted(state, chapter, item) ? "✓" : String(index + 1).padStart(2, "0")}</span>{item.title}<small>{stepCompleted(state, chapter, item) ? "Selesai" : item.kind === "study" ? "Materi" : item.kind === "quiz" ? "Latihan" : "Praktik"}</small></button>)}</nav>
       {!!chapter.practiceBank?.length && <PracticeBankNavigation key={chapter.id} chapter={chapter} step={step} save={save} blocked={blocked}/>}
     </aside>
     <article className="course-step" key={`${chapter.id}/${step.id}`}>
-      <p className="eyebrow">{isBank ? `LATIHAN TAMBAHAN ${bankPosition + 1} / ${chapter.practiceBank!.length} · OPSIONAL` : `LANGKAH ${position + 1} / ${chapter.steps.length}`}</p><h3 ref={heading} tabIndex={-1}>{step.title}</h3>
+      <p className="eyebrow">{isBank ? `Latihan tambahan ${bankPosition + 1} / ${chapter.practiceBank!.length} · Opsional` : `Langkah inti ${position + 1} / ${chapter.steps.length}`}</p><h3 ref={heading} tabIndex={-1}>{step.title}</h3>
       {step.sourceLessonId && state.completedLessons.includes(step.sourceLessonId) && !record.completedSteps.includes(step.id) && <p className="course-feedback">Latihan ini sudah selesai di Belajar dan diakui di bab ini. Kamu tetap bisa mengulangnya.</p>}
       {step.kind === "study" && <StudyContent step={step} openWriting={openWriting}/>}
       {step.kind === "quiz" && <QuizContent chapter={chapter} step={step} save={save} blocked={blocked}/>}
@@ -89,7 +94,7 @@ function StudyContent({ step, openWriting }: { step: StudyStep; openWriting: (te
     {step.words && <dl className="course-words">{step.words.map(word => <div key={word.japanese}><dt><span lang="ja">{word.japanese}</span><small>{word.reading}</small></dt><dd>{word.meaning}</dd><AudioButton text={/[a-z]/i.test(word.reading) ? word.japanese : word.reading} label={`Dengarkan kata ${word.japanese}`}/></div>)}</dl>}
     {step.example && <div className="course-example"><JapaneseText text={step.example}/><p>{step.translation}</p></div>}
     {step.sections?.map(section => <section className="course-study-section" key={section.title}><h4>{section.title}</h4><div className="course-prose">{section.body.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
-      {section.table && <div className="course-table-scroll" role="region" aria-label={section.title} tabIndex={0}><table><thead><tr>{section.table.headers.map(header => <th scope="col" key={header}>{header}</th>)}</tr></thead><tbody>{section.table.rows.map((row, index) => <tr key={index}>{row.map((cell, column) => column === 0 ? <th scope="row" key={column}>{cell}</th> : <td key={column}>{cell}</td>)}</tr>)}</tbody></table></div>}
+      {section.table && <><p className="course-table-hint">Geser tabel untuk melihat semua kolom.</p><div className="course-table-scroll" role="region" aria-label={section.title} tabIndex={0}><table><thead><tr>{section.table.headers.map(header => <th scope="col" key={header}>{header}</th>)}</tr></thead><tbody>{section.table.rows.map((row, index) => <tr key={index}>{row.map((cell, column) => column === 0 ? <th scope="row" key={column}>{cell}</th> : <td key={column}>{cell}</td>)}</tr>)}</tbody></table></div></>}
       {section.examples?.map(example => <div className="course-example" key={example.japanese}><JapaneseText text={example.japanese}/><p>{example.translation}</p><p className="course-example-note"><strong>Perhatikan:</strong> {example.note}</p></div>)}
     </section>)}
   </>;

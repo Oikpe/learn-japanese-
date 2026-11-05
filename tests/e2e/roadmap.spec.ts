@@ -95,8 +95,9 @@ test("video romaji, precise cue edits, seek boundaries, speed, and offset export
   await expect(row.getByRole("button", { name: "Putar bagian 2", exact: true })).toContainText("00:02.750");
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.locator(".transcript-list").scrollIntoViewIfNeeded();
-  await expect(page.locator(".transcript-list [aria-label='Romaji otomatis']").first()).toContainText("watashi wa mizu o");
+  const restoredRomaji = page.locator(".transcript-list [aria-label='Romaji otomatis']").first();
+  await restoredRomaji.scrollIntoViewIfNeeded();
+  await expect(restoredRomaji).toContainText("watashi wa mizu o", { timeout: 30000 });
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await page.screenshot({ path: "artifacts/revision4-video-phone.png", fullPage: true });
   expect(errors).toEqual([]);

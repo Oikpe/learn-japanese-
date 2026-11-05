@@ -41,7 +41,7 @@ export function CloudBackup() {
     client.from("learning_backups").select("revision,updated_at").eq("user_id", user.id).abortSignal(AbortSignal.timeout(15000)).maybeSingle()
       .then(({ data, error }) => {
         if (!mounted) return;
-        if (error) setMessage("Info cadangan belum dapat dibaca. Periksa koneksi, migrasi SQL, dan izin RLS.");
+        if (error) setMessage("Info cadangan belum dapat dibaca. Periksa koneksi lalu buka kembali Pengaturan.");
         else setRemote(data ?? { revision: 0, updated_at: "" });
       });
     return () => { mounted = false; };
@@ -56,7 +56,7 @@ export function CloudBackup() {
     setMessage("");
     try {
       const { error } = await client.auth.signInWithPassword({ email: String(values.get("email")).trim(), password: String(values.get("password")) });
-      if (error) setMessage("Login gagal. Periksa email, kata sandi, dan konfigurasi Auth.");
+      if (error) setMessage("Login gagal. Periksa email dan kata sandi, lalu coba lagi.");
       else form.reset();
     } catch { setMessage("Tidak dapat terhubung. Progres lokal tidak berubah."); }
     finally { setBusy(false); }
@@ -106,10 +106,10 @@ export function CloudBackup() {
     finally { setBusy(false); }
   }
 
-  if (!client) return <section className="settings-section"><h3>Akun & cadangan cloud</h3><p>Supabase belum dikonfigurasi. Aplikasi tetap bisa dipakai dan di-deploy ke Vercel dengan penyimpanan lokal. Panduan tersedia di <code>docs/DEPLOYMENT.md</code>.</p></section>;
+  if (!client) return <section className="settings-section"><h3>Cadangan akun</h3><p>Cadangan akun belum tersedia. Gunakan unduhan JSON di atas untuk memindahkan progres.</p></section>;
 
   return <section className="settings-section cloud-backup"><h3>Akun & cadangan cloud</h3>
-    <p>Cadangan akun tahap pertama bersifat manual, bukan sinkron otomatis/realtime. Di perangkat pertama simpan ke akun; di perangkat kedua masuk ke akun yang sama, lalu muat cadangan. Perubahan lokal tidak langsung dikirim.</p>
+    <p>Simpan progres ke akun sebelum pindah perangkat. Di perangkat tujuan, masuk ke akun yang sama lalu muat cadangan. Kamu perlu menyimpan ulang setelah belajar; cadangan ini tidak diperbarui otomatis.</p>
     {checking ? <p role="status">Memeriksa sesi akun…</p> : user ? <>
       <p>Masuk sebagai <strong>{user.email}</strong><br />{remote ? remote.revision ? `Cadangan revisi ${remote.revision} · ${new Date(remote.updated_at).toLocaleString("id-ID")}` : "Belum ada cadangan akun." : "Memeriksa cadangan. Jika gagal, tutup lalu buka Pengaturan untuk mencoba lagi."}</p>
       <div className="cloud-actions"><button className="secondary-button" disabled={busy || !remote} onClick={saveCloud}>Simpan progres ke akun</button><button className="secondary-button" disabled={busy} onClick={loadCloud}>Muat progres dari akun</button><button className="text-button" disabled={busy} onClick={logout}>Keluar akun</button></div>

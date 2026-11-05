@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { ROADMAP, roadmapEvidence, studyMinutes, type StageId } from "@/lib/roadmap";
 import { COURSE_CHAPTERS, COURSE_MODULES, COURSE_SOURCES, chaptersForStage } from "@/lib/course";
-import { completedSteps, openCourseStep, resumeStep } from "@/lib/course-progress";
+import { completedSteps, openCourseStep, resumeStep, suggestedChapter } from "@/lib/course-progress";
 import type { CourseChapter } from "@/lib/course-types";
 import { useLearning } from "./learning-store";
 import { PhraseLibrary } from "./phrase-library";
@@ -19,7 +19,7 @@ export function RoadmapPage({ openWriting, onDirtyChange }: { openWriting: (text
   const chapters = chaptersForStage(selected);
   const chapter = !showIndex ? chapters.find(item => item.id === state.course?.active?.chapterId) : undefined;
   const step = chapter ? resumeStep(state, chapter) : undefined;
-  const recommended = chapters.find(item => completedSteps(state, item) < item.steps.length) ?? chapters[0];
+  const recommended = suggestedChapter(state, chapters)!;
   const checkpoints = state.roadmap?.checkpoints ?? [];
   const plan = studyMinutes(state.preferences.minutes);
   const enriched = COURSE_CHAPTERS.filter(item => item.practiceBank?.length);
@@ -34,14 +34,14 @@ export function RoadmapPage({ openWriting, onDirtyChange }: { openWriting: (text
     if (await save(current => ({ ...current, roadmap: { stage: id, checkpoints: current.roadmap?.checkpoints ?? [] } }))) setShowIndex(true);
   }
   return <>
-    <div className="page-heading"><div><p className="eyebrow">学習の道筋 · RUANG KURIKULUM</p><h1>Belajar, satu bab setiap kali.</h1><p>Kenali materi, coba latihan, lalu gunakan sendiri. Semua langkah ada di sini.</p></div></div>
+    <div className={`page-heading ${chapter ? "reader-heading" : ""}`}><div><h1>Jalur belajar</h1>{!chapter && <p>Pilih tahap dan bab. Posisi belajar, jawaban, dan catatan tersimpan otomatis.</p>}</div></div>
     <div className="subject-tabs"><button disabled={blocked} className={tab === "path" ? "active" : ""} aria-pressed={tab === "path"} onClick={() => setTab("path")}>Jalur belajar</button><button disabled={blocked} className={tab === "phrases" ? "active" : ""} aria-pressed={tab === "phrases"} onClick={() => setTab("phrases")}>Ungkapan & tips</button></div>
     <div className="course-save-status" role={status === "error" ? "alert" : "status"}>{status === "saving" ? "Menyimpan progres…" : status === "saved" ? "Progres tersimpan di perangkat ini." : status === "error" ? "Perubahan belum tersimpan. Coba simpan lagi sebelum berpindah." : "Posisi, jawaban, dan catatan disimpan otomatis."}{status === "error" && <button className="text-button" onClick={retry}>Coba simpan lagi</button>}</div>
     {tab === "phrases" ? <PhraseLibrary/> : <>
-      <nav className="course-levels" aria-label="Tahapan roadmap">{ROADMAP.map(item => {
+      {(!chapter || !step) && <nav className="course-levels" aria-label="Tahapan roadmap">{ROADMAP.map(item => {
         const items = chaptersForStage(item.id), done = items.filter(value => completedSteps(state, value) === value.steps.length).length;
         return <button key={item.id} disabled={blocked} aria-current={selected === item.id ? "step" : undefined} onClick={() => selectStage(item.id)}><strong>{item.id === "foundation" ? "Fondasi" : item.id}</strong><small>{done}/{items.length} bab</small></button>;
-      })}</nav>
+      })}</nav>}
       {chapter && step ? <>
         <div className="course-reader-toolbar"><button className="text-button" disabled={blocked} onClick={() => setShowIndex(true)}>← Daftar modul & bab</button><span>{COURSE_MODULES.find(item => item.id === chapter.moduleId)?.title}</span></div>
         <CourseReader chapter={chapter} step={step} nextChapter={COURSE_CHAPTERS[COURSE_CHAPTERS.findIndex(item => item.id === chapter.id) + 1]} save={save} blocked={blocked} openChapter={openChapter} openWriting={openWriting}/>
