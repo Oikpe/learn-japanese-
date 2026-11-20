@@ -13,6 +13,7 @@ export function useKanaAsset(character: string) {
     const controller = new AbortController();
     setError(false);
     setAsset(assetCache.get(character) ?? null);
+    if (/[。、！？]/u.test(character)) { setError(true); return; }
     if (!assetCache.has(character)) {
       const collection = /[\u3040-\u30ff]/u.test(character) ? "kana" : "kanji";
       fetch(`/data/${collection}/${character.codePointAt(0)}.json`, { signal: controller.signal })

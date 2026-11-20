@@ -76,8 +76,12 @@ function AppShell() {
       if (next !== "video" && mediaDirty.current && !window.confirm("Video atau transkrip belum disimpan. Tinggalkan halaman dan buang perubahan?")) { window.history.replaceState(null, "", "#video"); return; }
       currentPage.current = NAVIGATION.some(item => item.id === next) ? next as Page : "today";
       setPage(currentPage.current);
+      try { window.localStorage.setItem("learn-japanese-last-page", currentPage.current); } catch {}
       setModal(null);
       window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    if (!window.location.hash) {
+      try { const saved = window.localStorage.getItem("learn-japanese-last-page"); if (NAVIGATION.some(item => item.id === saved)) window.history.replaceState(null, "", `#${saved}`); } catch {}
     }
     readLocation();
     window.addEventListener("hashchange", readLocation);
@@ -126,7 +130,7 @@ function AppShell() {
     const saved = await update(current => current.writing.some(existing => existing.id === attempt.id) ? current : addActivity({
       ...current,
       writing: [...current.writing, attempt],
-      lastCharacter: practicedKana?.character ?? (attempt.cells ? current.lastCharacter : attempt.character),
+      lastCharacter: practicedKana?.character ?? (attempt.cells || attempt.lines ? current.lastCharacter : attempt.character),
     }, { id: attempt.id, title: `Menulis ${attempt.character}`, subject: "kana", createdAt: attempt.createdAt }));
     if (saved) notify("Tulisan tersimpan di halaman Menulis.");
     return saved;

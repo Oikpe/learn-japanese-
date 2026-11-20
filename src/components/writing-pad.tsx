@@ -4,11 +4,14 @@ import { useEffect, useState } from "react";
 import { createId } from "@/lib/id";
 import { assessHandwriting, type Coordinate, type Strictness, type HandwritingAssessment } from "@/lib/handwriting";
 import { writingCharacters } from "@/lib/writing-prompts";
+import { downloadWriting } from "@/lib/writing-export";
 import type { KanaAsset, Stroke, WritingAttempt, WritingCell } from "@/lib/types";
 import { KanaGuide, useKanaAsset } from "./kana-guide";
 import { Icon } from "./icon";
 import { InkCanvas } from "./writing/ink-canvas";
 import { StrokeAssessment } from "./writing/stroke-assessment";
+import { LineNotebook } from "./writing/line-notebook";
+import { InkReading } from "./writing/ink-reading";
 
 function templatePoints(asset: KanaAsset): Coordinate[][] {
   const [originX, originY, width, height] = asset.viewBox.split(" ").map(Number);
@@ -30,7 +33,13 @@ type WritingPadProps = {
   onDirtyChange: (dirty: boolean) => void;
 };
 
-export function WritingPad({ kana, initial, onSave, onDirtyChange }: WritingPadProps) {
+export function WritingPad(props: WritingPadProps) {
+  const [lined, setLined] = useState(props.initial ? !!props.initial.lines : writingCharacters(props.kana.character).length > 20);
+  if (lined) return <LineNotebook text={props.kana.character} romaji={props.kana.romaji} initial={props.initial} onSave={props.onSave} onDirtyChange={props.onDirtyChange} openBoxes={() => setLined(false)}/>;
+  return <BoxNotebook {...props} openLines={() => setLined(true)}/>;
+}
+
+function BoxNotebook({ kana, initial, onSave, onDirtyChange, openLines }: WritingPadProps & { openLines: () => void }) {
   const [cells, setCells] = useState<WritingCell[]>(() => initial?.cells ?? writingCharacters(kana.character).map((character, index) => ({
     character,
     strokes: index === 0 ? initial?.strokes ?? [] : [],
@@ -43,6 +52,7 @@ export function WritingPad({ kana, initial, onSave, onDirtyChange }: WritingPadP
   const [selectedStroke, setSelectedStroke] = useState<number>();
   const [saved, setSaved] = useState(Boolean(initial));
   const [saving, setSaving] = useState(false);
+  const [exportError, setExportError] = useState("");
   const [animation, setAnimation] = useState(0);
   const cell = cells[active];
   const { asset, error } = useKanaAsset(cell.character);
@@ -88,17 +98,18 @@ export function WritingPad({ kana, initial, onSave, onDirtyChange }: WritingPadP
     <div className="writing-workspace">
       <div className="writing-instructions">
         <span className="eyebrow">{multiple ? "Buku tulis kata & kalimat" : "Latihan menulis"}</span>
-        <h3>{multiple ? kana.romaji || "Tulis kalimatmu" : <>Tulis <em>{kana.romaji || kana.character}</em> dengan {kana.script}.</>}</h3>
+        <h3>{multiple ? (cells.length > 30 ? "Tulis paragraf" : "Tulis kata atau kalimat") : <>Tulis <em>{kana.romaji || kana.character}</em> dengan {kana.script}.</>}</h3>
         {multiple && mode !== "recall" && <p className="notebook-target" lang="ja">{kana.character}</p>}
         <p>{mode === "trace" ? "Ikuti bentuk samar. Angkat pena setiap berganti goresan." : mode === "copy" ? "Lihat contoh, lalu tulis pada kotak kosong." : "Ingat bentuknya tanpa bantuan. Ubah ke Salin bila ingin membandingkan."}</p>
       </div>
       <div className="writing-options">
+        {multiple && !initial && <button className="secondary-button" disabled={!!totalStrokes || saving} onClick={openLines}>Tulis di kertas bergaris</button>}
         <div className="segmented" aria-label="Mode latihan">
           {([["trace", "Jiplak"], ["copy", "Salin"], ["recall", "Dari ingatan"]] as const).map(([value, label]) => (
             <button key={value} disabled={saving} aria-pressed={mode === value} onClick={() => { setMode(value); setSaved(false); setAssessment(null); }}>{label}</button>
           ))}
         </div>
-        <label className="strictness-label">Toleransi
+        <label className="strictness-label">Toleransi goresan
           <select value={strictness} onChange={event => { setStrictness(event.target.value as Strictness); setAssessment(null); }}>
             <option value="relaxed">Longgar</option><option value="standard">Sedang</option><option value="strict">Ketat</option>
           </select>
@@ -124,7 +135,7 @@ export function WritingPad({ kana, initial, onSave, onDirtyChange }: WritingPadP
             <p>{asset ? `${asset.strokes.length} goresan pada panduan` : error ? "Belum ada panduan untuk karakter ini. Tinta tetap bisa disimpan." : "Memuat panduan…"}</p>
             {asset && <button className="text-button" onClick={() => setAnimation(current => current + 1)}><Icon name="play" size={16} />Putar urutan</button>}
           </> : <div className="recall-note"><Icon name="eye" size={28} /><p>Bantuan disembunyikan.</p></div>}
-          <div className="writing-note"><strong>Tinta ini tetap milikmu.</strong><p>Goresan asli tidak diganti bentuk komputer. Periksa satu kotak, sorot bagian yang keliru, lalu coba ulang.</p></div>
+
         </aside>
       </div>
       <div className="canvas-toolbar">
@@ -149,12 +160,15 @@ export function WritingPad({ kana, initial, onSave, onDirtyChange }: WritingPadP
       </div>
       {mode === "recall" && <p className="small-print">Beralih ke Salin untuk memeriksa goresan tanpa membocorkan contoh saat latihan ingatan.</p>}
       {assessment && <StrokeAssessment assessment={assessment} selected={selectedStroke} onSelect={setSelectedStroke} />}
+      <InkReading cells={cells}/>
       <div className="writing-footer">
+        <button className="secondary-button" disabled={!totalStrokes || saving} onClick={() => { try { downloadWriting(cells); setExportError(""); } catch { setExportError("Gambar gagal dibuat. Simpan latihan lalu coba lagi."); } }}>Unduh tulisan PNG</button>
         <p><Icon name="pen" size={16} />{multiple ? `${cells.filter(item => item.strokes.length).length}/${cells.length} kotak terisi. Bisa dilanjutkan nanti.` : "Mendukung pena, sentuhan, dan mouse."}</p>
         <button className="primary-button" disabled={!totalStrokes || saved || saving} onClick={handleSave}>
           {saved ? <><Icon name="check" size={18} />Tersimpan</> : saving ? "Menyimpan…" : "Simpan latihan"}
         </button>
       </div>
+      {exportError && <p role="alert">{exportError}</p>}
     </div>
   );
 }

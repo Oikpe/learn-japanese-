@@ -1,5 +1,6 @@
 import type { LearningState } from "./types.ts";
 import { isLearningState } from "./learning.ts";
+import { LINE_COLUMNS } from "./writing-lines.ts";
 import { isCheckpointId } from "./roadmap.ts";
 import type { Workbook } from "./workbooks.ts";
 
@@ -58,7 +59,12 @@ function courseMap(value: unknown, check: (item: unknown) => boolean, limit: num
 }
 function courseProgress(value: unknown): boolean {
   if (!courseRecord(value) || (value.active !== undefined && (!courseRecord(value.active) || !courseId(value.active.chapterId) || !courseId(value.active.stepId)))) return false;
+  const stages = ["foundation", "N5", "N4", "N3", "N2", "N1"];
+  if (value.view !== undefined && value.view !== "index" && value.view !== "reader") return false;
+  if (value.stagePositions !== undefined && (!courseRecord(value.stagePositions) || !Object.entries(value.stagePositions).every(([key, id]) => stages.includes(key) && courseId(id)))) return false;
+  if (value.plans !== undefined && (!courseRecord(value.plans) || !Object.entries(value.plans).every(([key, plan]) => stages.includes(key) && courseRecord(plan) && number(plan.minutes, 5, 120) && Number.isInteger(plan.minutes) && number(plan.daysPerWeek, 1, 7) && Number.isInteger(plan.daysPerWeek)))) return false;
   return courseMap(value.chapters, chapter => courseRecord(chapter) &&
+    (chapter.cursor === undefined || (courseRecord(chapter.cursor) && courseId(chapter.cursor.stepId) && number(chapter.cursor.page, 0, 199) && Number.isInteger(chapter.cursor.page))) &&
     Array.isArray(chapter.completedSteps) && chapter.completedSteps.length <= 200 && chapter.completedSteps.every(courseId) && new Set(chapter.completedSteps).size === chapter.completedSteps.length &&
     courseMap(chapter.responses, response => courseRecord(response) &&
       (response.choice === undefined || (number(response.choice, 0, 99) && Number.isInteger(response.choice))) &&
@@ -77,6 +83,8 @@ export function validateBackupState(value: unknown): value is LearningState {
       (activity.reviewRating === undefined || ["again", "hard", "good", "easy"].includes(String(activity.reviewRating)))) &&
     list(value.writing, attempt => record(attempt) && text(attempt.id, 200) && text(attempt.character, 160) && attempt.character.length > 0 && text(attempt.romaji, 1000) &&
       date(attempt.createdAt) && modes.has(String(attempt.mode)) && strokes(attempt.strokes) &&
+      (attempt.lines === undefined || (attempt.cells === undefined && Array.from(attempt.character).length <= 80 &&
+        Array.isArray(attempt.lines) && attempt.lines.length === Math.ceil(Array.from(attempt.character).length / LINE_COLUMNS) && attempt.lines.every(strokes))) &&
       (attempt.cells === undefined || (Array.isArray(attempt.cells) && attempt.cells.length > 0 && attempt.cells.length <= 80 &&
         attempt.cells.every(cell => record(cell) && text(cell.character, 4) && Array.from(cell.character).length === 1 && strokes(cell.strokes)) &&
         attempt.cells.map(cell => cell.character).join("") === attempt.character))) &&

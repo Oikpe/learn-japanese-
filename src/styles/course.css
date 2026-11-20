@@ -1,5 +1,6 @@
 .course-save-status { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; min-height: 44px; margin-bottom: 16px; font-size: 12px; color: var(--muted); }
 .course-save-status[role="alert"] { color: var(--accent); }
+.course-save-status:empty { min-height: 0; margin-bottom: 16px; }
 .course-levels { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-block: 1px solid var(--line); margin-bottom: 30px; }
 .course-levels button { min-height: 64px; padding: 16px 12px; border: 0; border-bottom: 2px solid transparent; background: none; text-align: left; }
 .course-levels button:hover:not(:disabled) { background: var(--paper); }
@@ -25,6 +26,7 @@
 .course-chapter-number { font: 20px var(--sans); font-variant-numeric: tabular-nums; color: var(--muted); }
 .course-chapter-copy { flex: 1; min-width: 0; }
 .course-chapter-copy strong { font-size: 16px; }
+.course-chapter-copy small { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.5; }
 .course-module small { display: block; font-size: 13px; color: var(--muted); margin-top: 5px; line-height: 1.8; }
 .course-chapter-meta { font-size: 12px; white-space: nowrap; }
 .course-reflection { margin-bottom: 26px; }
@@ -119,6 +121,10 @@
   .course-overview { gap: 25px; }
 }
 @media (max-width: 900px) {
+  .reader-heading { margin-bottom: 12px; }
+  .course-chapter-heading { padding: 6px 0 12px; margin-bottom: 12px; }
+  .course-chapter-heading h2 { margin: 6px 0; }
+  .course-chapter-heading > span { margin-top: 6px; }
   .course-overview { grid-template-columns: 1fr; gap: 24px; }
   .course-overview aside { padding: 20px; }
   .course-reader { grid-template-columns: 1fr; }
@@ -150,3 +156,18 @@
   .course-guide { flex-wrap: wrap; }
   .course-bank-nav label { display: block; width: 100%; margin-right: 0; }
 }
+.course-pages { display: flex; gap: 16px; align-items: center; margin: 20px 0; }
+.course-pages label { flex: 1; min-width: 0; font-size: 13px; }
+.course-pages select { display: block; width: 100%; min-height: 44px; margin-top: 6px; }
+.course-pages > span { flex-shrink: 0; color: var(--muted); }
+.course-plan { margin: 28px 0; border-block: 1px solid var(--line); padding: 24px 0; }
+.course-plan p, .course-plan li { line-height: 1.8; }
+.course-plan summary, .course-module summary { min-height: 44px; padding: 10px 0; cursor: pointer; }
+.course-plan form { display: flex; align-items: end; flex-wrap: wrap; gap: 16px; margin: 12px 0; }
+.course-plan label { flex: 1; min-width: 140px; }
+.course-plan select { display: block; width: 100%; min-height: 44px; margin-top: 8px; }
+.course-plan ol { padding-left: 24px; }
+.course-plan li { padding: 8px 0; }
+.course-plan li span { display: block; color: var(--muted); font-size: 13px; }
+.course-resume { padding: 24px; line-height: 1.8; }
+.course-resume > div { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }

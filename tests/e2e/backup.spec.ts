@@ -4,7 +4,7 @@ import { createInitialState } from "../../src/lib/learning";
 test("a backup restores progress after confirmation and survives reload", async ({ page }) => {
   const restored = createInitialState();
   restored.preferences.name = "Dari cadangan";
-  await page.goto("/");
+  await page.goto("/#today");
   await page.getByRole("button", { name: "Pengaturan", exact: true }).click();
   await page.getByLabel("Pilih cadangan JSON").setInputFiles({ name: "backup.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify({ state: restored })) });
   await expect(page.getByText("0 aktivitas · 0 latihan tulisan · 0 kata", { exact: true })).toBeVisible();
@@ -21,7 +21,7 @@ test("a backup restores progress after confirmation and survives reload", async 
 });
 
 test("invalid backup data does not replace local progress and cloud is honestly optional", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#today");
   await page.getByRole("button", { name: "Pengaturan", exact: true }).click();
   await page.getByLabel("Pilih cadangan JSON").setInputFiles({ name: "broken.json", mimeType: "application/json", buffer: Buffer.from('{"version":1,"writing":[null]}') });
   await expect(page.getByText("Struktur cadangan tidak cocok", { exact: false })).toBeVisible();

@@ -1,3 +1,4 @@
+import { resumeDialogs } from "./course-helpers";
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 
@@ -6,6 +7,8 @@ function wav() {
   buffer.write("RIFF"); buffer.writeUInt32LE(buffer.length - 8, 4); buffer.write("WAVEfmt ", 8); buffer.writeUInt32LE(16, 16); buffer.writeUInt16LE(1, 20); buffer.writeUInt16LE(1, 22); buffer.writeUInt32LE(16000, 24); buffer.writeUInt32LE(32000, 28); buffer.writeUInt16LE(2, 32); buffer.writeUInt16LE(16, 34); buffer.write("data", 36); buffer.writeUInt32LE(samples * 2, 40);
   return buffer;
 }
+test.beforeEach(async ({ page }) => { await resumeDialogs(page); });
+
 test("roadmap persists reflection and opens a chapter within the selected level", async ({ page }) => {
   await page.goto("/#roadmap");
   await page.getByRole("navigation", { name: "Tahapan roadmap" }).getByRole("button", { name: /N3/ }).click();
@@ -13,8 +16,10 @@ test("roadmap persists reflection and opens a chapter within the selected level"
   const checkpoint = page.getByLabel("Saya merangkum isi bacaan dengan kata sendiri.");
   await checkpoint.click();
   await expect(checkpoint).toBeChecked();
-  await page.getByLabel("Durasi rencana belajar").selectOption("30");
-  await expect(page.getByRole("heading", { name: "Rencana 30 menit hari ini." })).toBeVisible();
+  await page.getByText("Atur waktu belajar", { exact: true }).click();
+  await page.getByLabel("Menit per sesi").selectOption("30");
+  await page.getByRole("button", { name: "Simpan jadwal" }).click();
+  await expect(page.getByRole("region", { name: "Jadwal course" })).toContainText("30 menit");
   await page.reload();
   await page.getByText("Refleksi kemampuan · N3", { exact: true }).click();
   await expect(checkpoint).toBeChecked();

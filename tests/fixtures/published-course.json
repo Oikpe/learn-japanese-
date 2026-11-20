@@ -1839,6 +1839,18 @@
         "answer": 3
       },
       {
+        "id": "transfer-v1",
+        "kind": "quiz",
+        "question": "Apa yang dilakukan adik sebagai kegiatan utama?",
+        "options": [
+          "Bernyanyi sebelum berjalan",
+          "Berjalan sambil bernyanyi",
+          "Berjalan sesudah bernyanyi"
+        ],
+        "answer": 1,
+        "passage": "妹は歌いながら歩いています。"
+      },
+      {
         "id": "reading",
         "kind": "quiz",
         "question": "Bagaimana penutur berlatih pada akhir pekan?",
@@ -1893,6 +1905,18 @@
           "てもいいです"
         ],
         "answer": 1
+      },
+      {
+        "id": "transfer-v1",
+        "kind": "quiz",
+        "question": "Tindakan mana yang memenuhi permintaan pada papan ini?",
+        "options": [
+          "Meletakkan sepeda tepat di pintu masuk",
+          "Meninggalkan sepeda di pintu sebentar",
+          "Mencari tempat parkir selain di depan pintu"
+        ],
+        "answer": 2,
+        "passage": "入口の前に自転車を置かないでください。"
       },
       {
         "id": "reading",
@@ -1951,6 +1975,18 @@
         "answer": 3
       },
       {
+        "id": "transfer-v1",
+        "kind": "quiz",
+        "question": "Pukul 15.30 kamu belum mengambil nomor. Batas mana yang sudah lewat?",
+        "options": [
+          "Batas mengambil nomor",
+          "Jam tutup loket",
+          "Kedua batas sekaligus"
+        ],
+        "answer": 0,
+        "passage": "受付は四時までです。三時までに番号を取ってください。"
+      },
+      {
         "id": "reading",
         "kind": "quiz",
         "question": "Kapan kaleng dan botol dikeluarkan?",
@@ -2005,6 +2041,18 @@
           "ても"
         ],
         "answer": 1
+      },
+      {
+        "id": "transfer-v1",
+        "kind": "quiz",
+        "question": "Bagaimana penutur pergi ke stasiun saat bus tidak datang?",
+        "options": [
+          "Naik sepeda",
+          "Berjalan kaki",
+          "Menunggu bus berikutnya"
+        ],
+        "answer": 1,
+        "passage": "バスが来なかったので、駅まで歩きました。明日は自転車で行きます。"
       },
       {
         "id": "reading",
@@ -2063,6 +2111,18 @@
         "answer": 1
       },
       {
+        "id": "transfer-v1",
+        "kind": "quiz",
+        "question": "Siapa yang memeriksa jam pelayanan?",
+        "options": [
+          "Penutur untuk kakaknya",
+          "Petugas untuk kakaknya",
+          "Kakak untuk penutur"
+        ],
+        "answer": 2,
+        "passage": "私は姉に受付の時間を調べてもらいました。"
+      },
+      {
         "id": "reading",
         "kind": "quiz",
         "question": "Apa yang berubah pada reservasi?",
@@ -2117,6 +2177,18 @@
           "はずだった"
         ],
         "answer": 2
+      },
+      {
+        "id": "transfer-v1",
+        "kind": "quiz",
+        "question": "Di mana pegawai baru mengikuti pelatihan bulan depan?",
+        "options": [
+          "Di ruang rapat",
+          "Secara daring dari rumah",
+          "Di mana saja sesuai pilihan"
+        ],
+        "answer": 0,
+        "passage": "来月から会議はオンラインで行うことになった。ただし、新人研修は会議室で行う。"
       },
       {
         "id": "reading",
@@ -2175,6 +2247,18 @@
         "answer": 2
       },
       {
+        "id": "transfer-v1",
+        "kind": "quiz",
+        "question": "Apa yang masih diperlukan mahasiswa yang ingin melihat pameran khusus?",
+        "options": [
+          "Biaya masuk biasa saja",
+          "Tiket terpisah",
+          "Reservasi pagi hari"
+        ],
+        "answer": 1,
+        "passage": "学生なら入場は無料です。ただし、特別展を見るには別の券が要ります。"
+      },
+      {
         "id": "reading",
         "kind": "quiz",
         "question": "Pengunjung tanpa reservasi sebaiknya memilih kapan?",
@@ -2229,6 +2313,18 @@
           "ばかり"
         ],
         "answer": 2
+      },
+      {
+        "id": "transfer-v1",
+        "kind": "quiz",
+        "question": "Apa yang diketahui petugas dari tindakan yang disebutkan?",
+        "options": [
+          "Isi kantong setelah dibuka",
+          "Nama penerima dari isi kantong",
+          "Nama pengirim dengan kantong tetap tertutup"
+        ],
+        "answer": 2,
+        "passage": "担当者は袋を開けずに、送り主の名前を確認した。"
       },
       {
         "id": "reading",
@@ -2287,6 +2383,18 @@
         "answer": 2
       },
       {
+        "id": "transfer-v1",
+        "kind": "quiz",
+        "question": "Layanan tambahan apa yang disebut setelah peminjaman buku?",
+        "options": [
+          "Berkonsultasi tentang sejarah setempat",
+          "Membeli buku sejarah",
+          "Mendaftarkan bangunan bersejarah"
+        ],
+        "answer": 0,
+        "passage": "図書室では本を借りられるだけでなく、地域の歴史について相談もできる。"
+      },
+      {
         "id": "reading",
         "kind": "quiz",
         "question": "Apa manfaatnya selain hasil sayuran?",
@@ -2341,6 +2449,18 @@
           "について"
         ],
         "answer": 1
+      },
+      {
+        "id": "transfer-v1",
+        "kind": "quiz",
+        "question": "Informasi mana yang berasal dari pengumuman stasiun?",
+        "options": [
+          "Kedua orang harus pulang berjalan kaki",
+          "Kereta berikutnya tiba setengah jam lagi",
+          "Semua kereta hari itu dibatalkan"
+        ],
+        "answer": 1,
+        "passage": "駅の案内によると、次の電車は三十分後だそうだ。二人は歩いて帰ることにした。"
       },
       {
         "id": "reading",
@@ -2399,6 +2519,18 @@
         "answer": 2
       },
       {
+        "id": "transfer-v1",
+        "kind": "quiz",
+        "question": "Evaluasi mana yang mencakup kedua sisi perubahan?",
+        "options": [
+          "Waktu tunggu lebih lama karena konsultasi mendadak",
+          "Reservasi memudahkan semua jenis konsultasi",
+          "Antrean lebih singkat, tetapi konsultasi mendadak lebih sulit"
+        ],
+        "answer": 2,
+        "passage": "窓口の予約制で待ち時間は減ったものの、急な相談には対応しづらくなった。"
+      },
+      {
         "id": "reading",
         "kind": "quiz",
         "question": "Apa tujuan pilihan bus kecil berdasarkan konteks?",
@@ -2453,6 +2585,18 @@
           "を問わず"
         ],
         "answer": 0
+      },
+      {
+        "id": "transfer-v1",
+        "kind": "quiz",
+        "question": "Apa yang bertambah seiring pengalaman?",
+        "options": [
+          "Ragam barang yang bisa diperbaiki sendiri",
+          "Jumlah barang yang harus diganti",
+          "Jumlah orang yang membantu"
+        ],
+        "answer": 0,
+        "passage": "修理の経験を重ねるにつれて、一人で直せる品物の種類が増えた。"
       },
       {
         "id": "reading",
@@ -2511,6 +2655,18 @@
         "answer": 3
       },
       {
+        "id": "transfer-v1",
+        "kind": "quiz",
+        "question": "Berapa toko yang secara eksplisit menginginkan jam buka lebih panjang?",
+        "options": [
+          "Lima puluh toko",
+          "Sepuluh toko",
+          "Dua puluh toko"
+        ],
+        "answer": 1,
+        "passage": "百店に聞いたが、答えたのは二十店にすぎない。その半数が延長営業を望んだ。"
+      },
+      {
         "id": "reading",
         "kind": "quiz",
         "question": "Mengapa kesimpulan menyeluruh belum dapat diambil?",
@@ -2565,6 +2721,18 @@
           "て以来"
         ],
         "answer": 1
+      },
+      {
+        "id": "transfer-v1",
+        "kind": "quiz",
+        "question": "Langkah apa yang ditekankan agar catatan membantu perbaikan?",
+        "options": [
+          "Menambah jumlah catatan",
+          "Memindahkan arsip ke kantor pusat",
+          "Menelaah ulang catatan bersama petugas lapangan"
+        ],
+        "answer": 2,
+        "passage": "記録は集めるだけでは足りない。現場の人と読み直してこそ、改善に役立つ。"
       },
       {
         "id": "reading",
@@ -2623,6 +2791,18 @@
         "answer": 0
       },
       {
+        "id": "transfer-v1",
+        "kind": "quiz",
+        "question": "Usulan mana yang menangani keberatan warga sambil mempertahankan manfaat acara?",
+        "options": [
+          "Mengakhiri acara sebelum larut malam",
+          "Memindahkan semua toko keluar kota",
+          "Mengadakan lebih banyak acara tengah malam"
+        ],
+        "answer": 0,
+        "passage": "広場での催しは店の売上を伸ばす反面、近所の人には夜の音が気になるという。"
+      },
+      {
         "id": "reading",
         "kind": "quiz",
         "question": "Apa sikap penulis?",
@@ -2677,6 +2857,18 @@
           "あまり"
         ],
         "answer": 3
+      },
+      {
+        "id": "transfer-v1",
+        "kind": "quiz",
+        "question": "Bukti mana yang paling langsung mendukung kritik terhadap kebijakan itu?",
+        "options": [
+          "Jumlah pinjaman bisa dihitung tiap hari",
+          "Bahan penting bagi sejarah lokal tersisih karena jarang dipinjam",
+          "Perpustakaan mempunyai rak yang terbatas"
+        ],
+        "answer": 1,
+        "passage": "図書館は貸出数を増やすあまり、利用は少なくても地域史に欠かせない資料を棚から外した。"
       },
       {
         "id": "reading",
@@ -2735,6 +2927,18 @@
         "answer": 2
       },
       {
+        "id": "transfer-v1",
+        "kind": "quiz",
+        "question": "Tindakan mana yang paling memenuhi definisi penulis?",
+        "options": [
+          "Menggandakan berkas ke banyak folder",
+          "Membatasi akses pada pembuat keputusan",
+          "Mencatat alasan beserta alternatif yang dipertimbangkan"
+        ],
+        "answer": 2,
+        "passage": "記録の共有とは、ファイルを配ることではなく、判断の経緯を他者がたどれるようにすることにほかならない。"
+      },
+      {
         "id": "reading",
         "kind": "quiz",
         "question": "Apa yang dimaksud penulis dengan pelestarian?",
@@ -2789,6 +2993,18 @@
           "と相まって"
         ],
         "answer": 1
+      },
+      {
+        "id": "transfer-v1",
+        "kind": "quiz",
+        "question": "Temuan mana yang paling memperjelas keberatan penulis?",
+        "options": [
+          "Kehadiran wajib dan peserta belum diminta menyatakan sikap",
+          "Ruang pertemuan cukup luas untuk semua peserta",
+          "Peserta datang sebelum acara dimulai"
+        ],
+        "answer": 0,
+        "passage": "説明会に全員が出席したからといって、案が支持されたとは言えない。"
       },
       {
         "id": "reading",
@@ -2847,6 +3063,18 @@
         "answer": 1
       },
       {
+        "id": "transfer-v1",
+        "kind": "quiz",
+        "question": "Revisi mana yang menjawab kedua tuntutan penulis?",
+        "options": [
+          "Mengganti istilah teknis lalu menghapus semua syarat",
+          "Memakai kata sehari-hari dan menyebut keadaan yang berbahaya",
+          "Menambah daftar istilah teknis tanpa contoh keadaan"
+        ],
+        "answer": 1,
+        "passage": "注意書きは易しい語に直せば済むというものでもない。どの場合に危険が生じるかを示す必要がある。"
+      },
+      {
         "id": "reading",
         "kind": "quiz",
         "question": "Apa tuntutan utama dalam penjelasan menurut penulis?",
@@ -2901,6 +3129,18 @@
           "ときたら"
         ],
         "answer": 0
+      },
+      {
+        "id": "transfer-v1",
+        "kind": "quiz",
+        "question": "Perubahan mana yang paling langsung menguji hambatan yang disoroti?",
+        "options": [
+          "Mengulang pengumuman bahwa semua orang boleh hadir",
+          "Menambah kursi pada pertemuan siang",
+          "Mencoba jam pertemuan berbeda dan melihat siapa yang kini dapat hadir"
+        ],
+        "answer": 2,
+        "passage": "会議の傍聴が認められたとしても、開催時刻が毎回平日の昼なら、参加できる人は限られる。"
       },
       {
         "id": "reading",

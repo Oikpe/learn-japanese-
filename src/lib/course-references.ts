@@ -5,6 +5,7 @@ function yokubi(id: string, lesson: number, title: string, use: string): CourseR
 }
 
 export const COURSE_REFERENCES: CourseReference[] = [
+  { id: "irodori-starter-grammar", title: "Irodori Starter · topik dan catatan tata bahasa", creator: "The Japan Foundation", url: "https://www.irodori.jpf.go.jp/en/starter/pdf.html", rights: "Rujukan eksternal; tidak menyalin buku atau latihan.", use: "Rujukan konsep tempat, sifat, ajakan, waktu dan kegiatan. Penjelasan Indonesia serta contoh aplikasi ditulis sendiri.", checkedAt: "2026-11-14" },
   yokubi("yokubi-negative", 7, "Negated verbs", "Rujukan pembentukan negatif ichidan/godan dan akhiran う → わない."),
   yokubi("yokubi-past", 9, "Past verbs", "Rujukan perubahan bunyi pada lampau positif kata kerja."),
   yokubi("yokubi-polite", 17, "Basic politeness and ます form", "Rujukan pasangan ragam biasa/sopan dan empat akhir kata kerja."),

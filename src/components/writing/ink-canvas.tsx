@@ -11,11 +11,12 @@ type InkCanvasProps = {
   trace: boolean;
   selectedStroke?: number;
   disabled?: boolean;
+  columns?: number;
   onStart: () => void;
   onChange: (strokes: Stroke[]) => void;
 };
 
-export function InkCanvas({ character, label, strokes, trace, selectedStroke, disabled, onStart, onChange }: InkCanvasProps) {
+export function InkCanvas({ character, label, strokes, trace, selectedStroke, disabled, columns = 1, onStart, onChange }: InkCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pointerRef = useRef<number | null>(null);
   const inkRef = useRef<Stroke>([]);
@@ -29,7 +30,7 @@ export function InkCanvas({ character, label, strokes, trace, selectedStroke, di
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return;
     context.clearRect(0, 0, canvas.width, canvas.height);
-    const scale = canvas.width;
+    const scale = canvas.height;
     allStrokes.forEach((stroke, index) => {
       context.strokeStyle = selectedRef.current === index ? "#ba442d" : "#202e48";
       context.fillStyle = context.strokeStyle;
@@ -37,7 +38,7 @@ export function InkCanvas({ character, label, strokes, trace, selectedStroke, di
       context.lineJoin = "round";
       if (stroke.length === 1) {
         context.beginPath();
-        context.arc(stroke[0].x * scale, stroke[0].y * scale, scale * 0.009, 0, Math.PI * 2);
+        context.arc(stroke[0].x * canvas.width, stroke[0].y * scale, scale * 0.009, 0, Math.PI * 2);
         context.fill();
       }
       for (let pointIndex = 1; pointIndex < stroke.length; pointIndex++) {
@@ -46,8 +47,8 @@ export function InkCanvas({ character, label, strokes, trace, selectedStroke, di
         const pressure = point.pressure > 0 ? point.pressure : 0.5;
         context.lineWidth = scale * (0.009 + pressure * 0.014);
         context.beginPath();
-        context.moveTo(previous.x * scale, previous.y * scale);
-        context.lineTo(point.x * scale, point.y * scale);
+        context.moveTo(previous.x * canvas.width, previous.y * scale);
+        context.lineTo(point.x * canvas.width, point.y * scale);
         context.stroke();
       }
     });
@@ -59,12 +60,12 @@ export function InkCanvas({ character, label, strokes, trace, selectedStroke, di
     const observer = new ResizeObserver(() => {
       const resolution = Math.round(canvas.getBoundingClientRect().width * Math.min(window.devicePixelRatio || 1, 2));
       canvas.width = resolution;
-      canvas.height = resolution;
+      canvas.height = Math.round(resolution / columns);
       render([...strokesRef.current, ...(pointerRef.current === null ? [] : [inkRef.current])]);
     });
     observer.observe(canvas);
     return () => observer.disconnect();
-  }, []);
+  }, [columns]);
 
   useEffect(() => { render(strokes); }, [strokes, selectedStroke]);
 
@@ -89,7 +90,7 @@ export function InkCanvas({ character, label, strokes, trace, selectedStroke, di
   }
 
   return (
-    <div className="writing-canvas-wrap">
+    <div className="writing-canvas-wrap" style={{ aspectRatio: columns }}>
       <div className="canvas-cross" aria-hidden="true" />
       {trace && <div className="trace-underlay" aria-hidden="true"><KanaGuide character={character} muted showNumbers={false} /></div>}
       <canvas

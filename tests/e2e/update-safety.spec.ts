@@ -7,7 +7,7 @@ const books = JSON.parse(readFileSync(new URL("../../public/data/curriculum/work
 const original = books.find(book => book.level === "N5" && book.year === 2018)!;
 
 async function seedProgress(page: Page, state: unknown) {
-  await page.goto("/");
+  await page.goto("/#today");
   await expect(page.locator(".loading-screen")).toHaveCount(0);
   await page.evaluate(async state => {
     await new Promise<void>((resolve, reject) => {

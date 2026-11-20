@@ -25,3 +25,13 @@ test("invalid, empty, and backwards timestamps are rejected; VTT styling is not 
   assert.equal(cues.length, 1);
   assert.equal(cues[0].text, "こんにちは");
 });
+import { editCueText } from "../src/lib/subtitles.ts";
+
+test("editing Japanese preserves the translation but marks it for review", () => {
+  const cue = { id: "one", start: 0, end: 1, text: "猫", translation: "Kucing" };
+  assert.equal(editCueText(cue, "猫").translationNeedsReview, false);
+  const changed = editCueText(cue, "犬");
+  assert.equal(changed.translation, "Kucing");
+  assert.equal(changed.translationNeedsReview, true);
+  assert.equal(editCueText(changed, "犬です").translationNeedsReview, true);
+});

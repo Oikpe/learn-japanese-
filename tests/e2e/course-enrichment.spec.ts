@@ -1,5 +1,8 @@
+import { resumeDialogs, selectSection } from "./course-helpers";
 import { expect, test, type Page } from "@playwright/test";
 import { createInitialState } from "../../src/lib/learning";
+
+test.beforeEach(async ({ page }) => { await resumeDialogs(page); });
 
 const saved = (page: Page) => expect(page.locator(".course-save-status")).toHaveText("Progres tersimpan di perangkat ini.");
 
@@ -84,6 +87,7 @@ test("enriched tables, examples, sources and practice fit phone and desktop", as
   await page.getByRole("navigation", { name: "Tahapan roadmap" }).getByRole("button", { name: /^N5 / }).click();
   await page.getByRole("button", { name: "Buka bab: Bentuk て: menyambung kegiatan dan meminta", exact: true }).click();
   await page.getByRole("navigation", { name: "Langkah bab" }).getByRole("button", { name: /Rumus bentuk/ }).click();
+  await selectSection(page, "Peta godan: baca dari akhir bentuk kamus");
   await expect(page.getByRole("table")).toContainText("泳ぐ → 泳いで");
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });

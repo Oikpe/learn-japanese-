@@ -1,4 +1,7 @@
-export type Cue = { id: string; start: number; end: number; text: string; translation?: string };
+export type Cue = { id: string; start: number; end: number; text: string; translation?: string; translationNeedsReview?: boolean };
+export function editCueText(cue: Cue, text: string): Cue {
+  return { ...cue, text, translationNeedsReview: cue.translationNeedsReview || (!!cue.translation && text !== cue.text) };
+}
 export const MAX_SUBTITLE_BYTES = 2 * 1024 * 1024;
 export function parseTimestamp(value: string): number {
   const parts = value.trim().replace(",", ".").split(":").map(Number);

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { chapterRecord, changeChapter, completedSteps, finishCourseStep, openCourseStep, saveResponse, stepCompleted } from "@/lib/course-progress";
+import { chapterRecord, changeChapter, completedSteps, finishCourseStep, openCourseStep, resumePage, saveResponse, stepCompleted } from "@/lib/course-progress";
+import { stepPhase, studyPages } from "@/lib/course-delivery";
 import type { CourseChapter, CourseStep, PracticeStep, QuizStep, StudyStep } from "@/lib/course-types";
 import { KANA } from "@/lib/content";
 import { COURSE_REFERENCES } from "@/lib/course-references";
@@ -16,7 +17,6 @@ type ReaderProps = { chapter: CourseChapter; step: CourseStep; nextChapter?: Cou
 export function CourseReader({ chapter, step, nextChapter, save, blocked, openChapter, openWriting }: ReaderProps) {
   const { state } = useLearning();
   const heading = useRef<HTMLHeadingElement>(null);
-  const previousStep = useRef(step.id);
   const position = chapter.steps.findIndex(item => item.id === step.id);
   const bankPosition = chapter.practiceBank?.findIndex(item => item.id === step.id) ?? -1;
   const isBank = bankPosition >= 0;
@@ -24,13 +24,18 @@ export function CourseReader({ chapter, step, nextChapter, save, blocked, openCh
   const done = stepCompleted(state, chapter, step);
   const record = chapterRecord(state, chapter.id);
   const module = COURSE_MODULES.find(item => item.id === chapter.moduleId)!;
+  const pages = studyPages(step);
+  const page = resumePage(state, chapter, step);
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
-    if (previousStep.current !== step.id) heading.current?.scrollIntoView({ block: "start", behavior: "instant" });
-    previousStep.current = step.id;
+    heading.current?.scrollIntoView({ block: "start", behavior: "instant" });
     return () => { window.dispatchEvent(new Event("learn-japanese-stop-audio")); };
-  }, [chapter.id, step.id]);
+  }, [chapter.id, step.id, page]);
   async function advance() {
+    if (page < pages.length - 1) {
+      await save(current => openCourseStep(current, chapter, step.id, page + 1));
+      return;
+    }
     const next = chapter.steps[position + 1];
     await save(current => {
       const finished = finishCourseStep(current, chapter, step);
@@ -38,22 +43,23 @@ export function CourseReader({ chapter, step, nextChapter, save, blocked, openCh
     });
   }
   return <section className="course-reader" aria-label="Ruang pelajaran">
-    <header className="course-chapter-heading"><p className="eyebrow">{chapter.stage === "foundation" ? "Fondasi" : chapter.stage} · Bab {module.chapterIds.indexOf(chapter.id) + 1} dari {module.chapterIds.length} dalam modul · ± {chapter.minutes} menit</p><h2>{chapter.title}</h2><p>{chapter.goal}</p><span>{count} dari {chapter.steps.length} langkah inti selesai</span><details className="course-preparation"><summary>Bekal sebelum mulai</summary><p>{module.prerequisite}</p><p>{chapter.stage === "foundation" || chapter.stage === "N5" ? "Bab ini bagian dari jalur pengantar." : "Bab ini latihan konteks terpilih; belum mencakup seluruh materi tingkat ini."} Contoh dan latihan disusun untuk aplikasi, belum ditinjau pengajar.</p></details></header>
+    <header className="course-chapter-heading"><p className="eyebrow">{chapter.stage === "foundation" ? "Fondasi" : chapter.stage} · Bab {module.chapterIds.indexOf(chapter.id) + 1} dari {module.chapterIds.length} dalam modul · ± {chapter.minutes} menit</p><h2>{chapter.title}</h2><span>{count} dari {chapter.steps.length} langkah inti selesai</span><details className="course-preparation"><summary>Tujuan & bekal bab</summary><p>{chapter.goal}</p><p>{module.prerequisite}</p><p>{chapter.stage === "foundation" || chapter.stage === "N5" ? "Bab ini bagian dari jalur pengantar." : "Bab ini latihan konteks terpilih; belum mencakup seluruh materi tingkat ini."} Contoh dan latihan disusun untuk aplikasi, belum ditinjau pengajar.</p></details></header>
     <aside className="course-navigation"><nav className="course-steps" aria-label="Langkah bab">{chapter.steps.map((item, index) => <button key={item.id} disabled={blocked} aria-current={step.id === item.id ? "step" : undefined} onClick={() => save(current => openCourseStep(current, chapter, item.id))}><span>{stepCompleted(state, chapter, item) ? "✓" : String(index + 1).padStart(2, "0")}</span>{item.title}<small>{stepCompleted(state, chapter, item) ? "Selesai" : item.kind === "study" ? "Materi" : item.kind === "quiz" ? "Latihan" : "Praktik"}</small></button>)}</nav>
       {!!chapter.practiceBank?.length && <PracticeBankNavigation key={chapter.id} chapter={chapter} step={step} save={save} blocked={blocked}/>}
     </aside>
     <article className="course-step" key={`${chapter.id}/${step.id}`}>
-      <p className="eyebrow">{isBank ? `Latihan tambahan ${bankPosition + 1} / ${chapter.practiceBank!.length} · Opsional` : `Langkah inti ${position + 1} / ${chapter.steps.length}`}</p><h3 ref={heading} tabIndex={-1}>{step.title}</h3>
+      <p className="eyebrow">{isBank ? `Latihan tambahan ${bankPosition + 1} / ${chapter.practiceBank!.length} · Opsional` : `${stepPhase(step)} · Langkah ${position + 1} / ${chapter.steps.length}`}</p><h3 ref={heading} tabIndex={-1}>{step.title}</h3>
+      {pages.length > 1 && <nav className="course-pages" aria-label="Bagian materi"><label>Bagian<select disabled={blocked} value={page} onChange={event => { const index = Number(event.target.value); void save(current => openCourseStep(current, chapter, step.id, index)); }}>{pages.map((item, index) => <option key={index} value={index}>{index + 1}. {item.title}</option>)}</select></label><span>{page + 1} / {pages.length}</span></nav>}
       {step.sourceLessonId && state.completedLessons.includes(step.sourceLessonId) && !record.completedSteps.includes(step.id) && <p className="course-feedback">Latihan ini sudah selesai di Belajar dan diakui di bab ini. Kamu tetap bisa mengulangnya.</p>}
-      {step.kind === "study" && <StudyContent step={step} openWriting={openWriting}/>}
+      {step.kind === "study" && <StudyContent key={`${step.id}/${page}`} step={pages[page]} openWriting={openWriting}/>}
       {step.kind === "quiz" && <QuizContent chapter={chapter} step={step} save={save} blocked={blocked}/>}
       {step.kind === "practice" && <PracticeContent chapter={chapter} step={step} save={save} blocked={blocked} openWriting={openWriting}/>}
       {isBank ? <div className="course-step-footer">
         <button className="text-button" disabled={blocked} onClick={() => save(current => openCourseStep(current, chapter, chapter.steps[0].id))}>Kembali ke materi bab</button>
         <button className="primary-button" disabled={blocked || bankPosition === chapter.practiceBank!.length - 1} onClick={() => save(current => openCourseStep(current, chapter, chapter.practiceBank![bankPosition + 1].id))}>Soal berikutnya →</button>
       </div> : <div className="course-step-footer">
-        <button className="text-button" disabled={blocked || position === 0} onClick={() => save(current => openCourseStep(current, chapter, chapter.steps[position - 1].id))}>Langkah sebelumnya</button>
-        {step.kind === "quiz" ? <button className="primary-button" disabled={blocked || !done || position === chapter.steps.length - 1} onClick={advance}>Langkah berikutnya →</button> : <button className="primary-button" disabled={blocked || (step.kind === "practice" && !record.notes[step.id]?.trim())} onClick={advance}>{position < chapter.steps.length - 1 ? "Selesai & lanjut →" : done ? "Praktik sudah dicatat" : "Catat praktik selesai"}</button>}
+        <button className="text-button" disabled={blocked || (position === 0 && page === 0)} onClick={() => save(current => page > 0 ? openCourseStep(current, chapter, step.id, page - 1) : openCourseStep(current, chapter, chapter.steps[position - 1].id, studyPages(chapter.steps[position - 1]).length - 1))}>{page > 0 ? "Bagian sebelumnya" : "Langkah sebelumnya"}</button>
+        {step.kind === "quiz" ? <button className="primary-button" disabled={blocked || !done || position === chapter.steps.length - 1} onClick={advance}>Langkah berikutnya →</button> : <button className="primary-button" disabled={blocked || (step.kind === "practice" && !record.notes[step.id]?.trim())} onClick={advance}>{page < pages.length - 1 ? "Bagian berikutnya" : position < chapter.steps.length - 1 ? "Selesai & lanjut →" : done ? "Praktik sudah dicatat" : "Catat praktik selesai"}</button>}
       </div>}
       {step.kind === "quiz" && !done && <p className="field-hint">{isBank ? "Kerjakan sedikit demi sedikit. Latihan tambahan tidak menjadi syarat bab selesai." : "Periksa jawaban yang benar untuk menyelesaikan langkah ini. Kamu juga boleh memilih langkah lain di atas."}</p>}
       {!!step.sourceIds?.length && <StepReferences step={step} chapter={chapter}/>}
@@ -124,9 +130,9 @@ function QuizContent({ chapter, step, save, blocked }: { chapter: CourseChapter;
   }
   return <div className="course-quiz">
     {step.audioFirst && <div className="course-listen"><p>Dengarkan dahulu, lalu pilih jawaban. Suara dibacakan oleh perangkat atau mesin suara lokal.</p><button className="secondary-button" disabled={blocked || playing} onClick={play}>{playing ? "Menyiapkan suara…" : "Putar audio soal"}</button><button className="text-button" disabled={blocked || !!response.assisted || !!response.checked} onClick={() => save(current => saveResponse(current, chapter.id, step.id, { ...chapterRecord(current, chapter.id).responses[step.id], assisted: true }))}>Gunakan bantuan teks</button>{response.listened && <p className="field-hint">Audio sudah mulai diputar. Dengarkan sampai selesai sebelum menjawab.</p>}{audioFailed && <p className="field-hint">Audio belum tersedia. Siapkan suara Jepang atau lanjutkan dengan bantuan teks.</p>}{response.assisted && <p className="course-assisted">Dikerjakan dengan bantuan teks; tidak dihitung sebagai menyimak tanpa teks.</p>}</div>}
-    {step.passage && (!step.audioFirst || response.assisted || response.checked) && <div className="course-example"><JapaneseText text={step.passage}/>{step.translation && <details><summary>Arti dalam bahasa Indonesia</summary><p>{step.translation}</p></details>}</div>}
+    {step.passage && (!step.audioFirst || response.assisted || response.checked) && <div className="course-example"><JapaneseText text={step.passage}/>{step.translation && response.checked && <details><summary>Arti dalam bahasa Indonesia</summary><p>{step.translation}</p></details>}</div>}
     <fieldset className="course-options" disabled={blocked || !!response.checked}><legend>{step.question}</legend>{step.options.map((option, index) => <label key={option} className={response.choice === index ? "selected" : ""}><input type="radio" name={`${chapter.id}-${step.id}`} checked={response.choice === index} onChange={() => save(current => saveResponse(current, chapter.id, step.id, { ...chapterRecord(current, chapter.id).responses[step.id], choice: index, checked: false }))}/><span>{option}</span></label>)}</fieldset>
-    {!response.checked ? <button className="secondary-button" disabled={blocked || response.choice === undefined || !hasInput} onClick={check}>Periksa jawaban</button> : <><div className="course-feedback" role="status"><strong>{response.choice === step.answer ? (chapter.practiceBank?.includes(step) ? "Tepat. Jawaban latihan tercatat." : "Tepat. Langkah ini selesai.") : "Belum tepat. Coba periksa kembali."}</strong><p>{step.explanation}</p>{step.reviewStepId && <button className="text-button" disabled={blocked} onClick={() => save(current => openCourseStep(current, chapter, step.reviewStepId!))}>Pelajari lagi: {chapter.steps.find(item => item.id === step.reviewStepId)?.title}</button>}</div><button className="text-button" disabled={blocked} onClick={() => save(current => saveResponse(current, chapter.id, step.id, { listened: response.listened, assisted: response.assisted }))}>Coba lagi</button></>}
+    {!response.checked ? <button className="secondary-button" disabled={blocked || response.choice === undefined || !hasInput} onClick={check}>Periksa jawaban</button> : <><div className="course-feedback" role="status"><strong>{response.choice === step.answer ? (chapter.practiceBank?.includes(step) ? "Tepat. Jawaban latihan tercatat." : "Tepat. Langkah ini selesai.") : "Belum tepat. Coba periksa kembali."}</strong>{response.choice !== step.answer && <p>Jawaban yang sesuai adalah <strong>{step.options[step.answer]}</strong></p>}<p>{step.explanation}</p>{step.reviewStepId && <button className="text-button" disabled={blocked} onClick={() => save(current => openCourseStep(current, chapter, step.reviewStepId!))}>Pelajari lagi: {chapter.steps.find(item => item.id === step.reviewStepId)?.title}</button>}</div><button className="text-button" disabled={blocked} onClick={() => save(current => saveResponse(current, chapter.id, step.id, { listened: response.listened, assisted: response.assisted }))}>Coba lagi</button></>}
   </div>;
 }
 

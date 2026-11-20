@@ -5,6 +5,8 @@ import { enrichChapter, TE_CHAPTER } from "./course-enrichment.ts";
 import { enrichDailyActions } from "./course-daily-enrichment.ts";
 import { NAI_CHAPTER } from "./course-negative.ts";
 import { TA_CHAPTER } from "./course-past.ts";
+import { supportN5Contexts } from "./course-n5-context-support.ts";
+import { teachContextPattern } from "./course-advanced-contexts.ts";
 import type { CourseChapter, CourseModule } from "./course-types.ts";
 import type { StageId } from "./roadmap.ts";
 
@@ -13,8 +15,8 @@ export const COURSE_MODULES: CourseModule[] = [
   { id: "foundation-sounds", stage: "foundation", title: "02 / Membedakan bunyi", description: "Tanda bunyi, kana kecil, dan panjang-pendek.", prerequisite: "Kenali hiragana dasar dari modul sebelumnya.", chapterIds: ["foundation-hira-voiced", "foundation-hira-small-long"] },
   { id: "foundation-katakana", stage: "foundation", title: "03 / Membaca katakana", description: "Bentuk baru untuk bunyi yang sudah dikenal.", prerequisite: "Pahami ketukan dan perubahan bunyi kana.", chapterIds: ["foundation-kata-a-n", "foundation-kata-h-n", "foundation-kata-marks"] },
   { id: "n5-first-sentences", stage: "N5", title: "01 / Kalimat pertama", description: "Diri sendiri, kegiatan, dan waktu.", prerequisite: "Kana dasar; bantuan bacaan tetap tersedia.", chapterIds: ["n5-introductions", "n5-daily-actions", "n5-time-numbers"] },
-  { id: "n5-daily-life", stage: "N5", title: "02 / Kebutuhan sehari-hari", description: "Jadwal, makanan, harga, dan tempat.", prerequisite: "Selesaikan kalimat pertama atau sudah mengenal です・ます dan partikel dasar.", chapterIds: ["n5-library", "n5-lunch", "n5-shopping", "n5-station"] },
-  { id: "n5-connect", stage: "N5", title: "03 / Menghubungkan kegiatan dan waktu", description: "Bentuk て, negatif ない, lampau た, serta cerita dan permintaan dalam konteks.", prerequisite: "Kenali bentuk ます, waktu kegiatan, serta objek kalimat pada modul sebelumnya. Pelajari て → ない → た sebelum cerita akhir pekan.", chapterIds: ["n5-te-form", "n5-nai-form", "n5-ta-form", "n5-weekend"] },
+  { id: "n5-connect", stage: "N5", title: "02 / Bentuk kata kerja", description: "Bentuk て, ない, dan た.", prerequisite: "Pelajari kegiatan, partikel dan waktu di modul Kalimat pertama. Ikuti urutan て → ない → た.", chapterIds: ["n5-te-form", "n5-nai-form", "n5-ta-form"] },
+  { id: "n5-daily-life", stage: "N5", title: "03 / Membaca situasi sehari-hari", description: "Terapkan pola dalam jadwal, makanan, belanja, tempat dan cerita.", prerequisite: "Kalimat nomina, partikel, waktu dan bentuk kata kerja dari dua modul sebelumnya. Sifat, keberadaan dan ajakan dijelaskan sebelum latihan terkait.", chapterIds: ["n5-library", "n5-lunch", "n5-shopping", "n5-station", "n5-weekend"] },
   { id: "n4-instructions", stage: "N4", title: "01 / Kebiasaan dan instruksi", description: "Dua kegiatan, larangan, dan tenggat.", prerequisite: "Kalimat dasar N5; bab-bab ini memperkenalkan pola terkait bentuk ます, ない, dan て dalam konteks.", chapterIds: ["n4-hobby", "n4-medicine", "n4-recycling"] },
   { id: "n4-plans", stage: "N4", title: "02 / Mengurus perubahan rencana", description: "Menjelaskan penyebab dan meminta bantuan.", prerequisite: "Pahami instruksi dan urutan kegiatan dari modul sebelumnya.", chapterIds: ["n4-train", "n4-reservation"] },
   { id: "n3-information", stage: "N3", title: "01 / Mengikuti informasi dan syarat", description: "Aturan, pengecualian, dan penanganan masalah.", prerequisite: "Nyaman membaca teks pendek dan alasan sederhana pada N4.", chapterIds: ["n3-remote", "n3-museum", "n3-delivery"] },
@@ -24,7 +26,7 @@ export const COURSE_MODULES: CourseModule[] = [
   { id: "n1-concepts", stage: "N1", title: "01 / Menafsirkan konsep dan kritik", description: "Tujuan, definisi, dan kesimpulan yang terlalu cepat.", prerequisite: "Mampu menjelaskan posisi penulis dan bukti pada teks N2.", chapterIds: ["n1-metrics", "n1-archive", "n1-consensus"] },
   { id: "n1-nuance", stage: "N1", title: "02 / Membaca syarat yang tersirat", description: "Akurasi penjelasan dan hambatan yang tidak langsung terlihat.", prerequisite: "Bisa membedakan tesis, contoh, dan definisi pada modul pertama N1.", chapterIds: ["n1-expertise", "n1-public-space"] },
 ];
-const chapters = [...FOUNDATION_CHAPTERS, ...INTRO_CHAPTERS, ...CONTEXT_CHAPTERS, TE_CHAPTER, NAI_CHAPTER, TA_CHAPTER].map(enrichChapter).map(enrichDailyActions);
+const chapters = [...FOUNDATION_CHAPTERS, ...INTRO_CHAPTERS, ...CONTEXT_CHAPTERS, TE_CHAPTER, NAI_CHAPTER, TA_CHAPTER].map(enrichChapter).map(enrichDailyActions).map(supportN5Contexts).map(teachContextPattern);
 export const COURSE_CHAPTERS: CourseChapter[] = COURSE_MODULES.flatMap(module => module.chapterIds.map(id => {
   const chapter = chapters.find(item => item.id === id);
   if (!chapter) throw new Error(`Missing course chapter: ${id}`);

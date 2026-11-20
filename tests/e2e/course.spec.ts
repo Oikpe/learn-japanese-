@@ -1,3 +1,4 @@
+import { resumeDialogs, finishStudy } from "./course-helpers";
 import { expect, test, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { createInitialState } from "../../src/lib/learning";
@@ -5,6 +6,8 @@ import { createInitialState } from "../../src/lib/learning";
 async function saved(page: Page) {
   await expect(page.locator(".course-save-status")).toHaveText("Progres tersimpan di perangkat ini.");
 }
+
+test.beforeEach(async ({ page }) => { await resumeDialogs(page); });
 
 test("all six course stages open study, reading, listening, and practice inside roadmap", async ({ page }) => {
   const errors: string[] = [];
@@ -14,6 +17,7 @@ test("all six course stages open study, reading, listening, and practice inside 
     await page.getByRole("navigation", { name: "Tahapan roadmap" }).getByRole("button", { name: new RegExp(`^${stage} `) }).click();
     await page.getByRole("button", { name: /^Buka bab:/ }).first().click();
     await expect(page.getByRole("region", { name: "Ruang pelajaran" })).toBeVisible();
+    if (stage === "Fondasi") await page.getByRole("button", { name: "Bagian berikutnya", exact: true }).click();
     await expect(page.locator(".course-words")).toBeVisible();
     const steps = page.getByRole("navigation", { name: "Langkah bab" }).getByRole("button");
     const count = await steps.count();
@@ -34,7 +38,7 @@ test("a foundation chapter preserves unchecked answers, feedback, audio assistan
   await page.addInitScript(() => { window.speechSynthesis.getVoices = () => []; });
   await page.goto("/#roadmap");
   await page.getByRole("button", { name: "Buka bab: Hiragana: vokal dan baris K", exact: true }).click();
-  await page.getByRole("button", { name: "Selesai & lanjut →", exact: true }).click();
+  await finishStudy(page);
   await page.getByRole("radio", { name: "ika", exact: true }).click();
   await expect(page.getByRole("radio", { name: "ika", exact: true })).toBeChecked();
   await saved(page);
@@ -141,6 +145,7 @@ test("failed quiz completion does not appear as saved success until retry commit
 test("writing opens inside roadmap and protects unsaved strokes", async ({ page }) => {
   await page.goto("/#roadmap");
   await page.getByRole("button", { name: /^Buka bab:/ }).first().click();
+  await page.getByRole("button", { name: "Bagian berikutnya", exact: true }).click();
   await page.getByRole("button", { name: "Latih tulisan あ", exact: true }).click();
   const canvas = page.getByLabel("Area menulis a", { exact: true });
   const bounds = await canvas.boundingBox();
@@ -171,7 +176,7 @@ test("course backup restores drafts and acknowledges only matching old lessons w
   state.savedWordIds = ["saved-word"];
   state.reviews = { "saved-word": { wordId: "saved-word", dueAt: "2026-01-01", repetitions: 0, interval: 0 } };
   state.course = { active: { chapterId: "n3-remote", stepId: "use" }, chapters: { "n3-remote": { completedSteps: [], responses: { listening: { choice: 3, checked: false } }, notes: { use: "Catatan dari cadangan" } }, "retired-chapter": { completedSteps: ["old-step"], responses: {}, notes: {} } } };
-  await page.goto("/");
+  await page.goto("/#today");
   await page.getByRole("button", { name: "Pengaturan", exact: true }).click();
   await page.getByLabel("Pilih cadangan JSON").setInputFiles({ name: "course.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify({ state })) });
   page.once("dialog", dialog => dialog.accept());
@@ -180,7 +185,7 @@ test("course backup restores drafts and acknowledges only matching old lessons w
   await page.getByRole("button", { name: "Tutup panel", exact: true }).click();
   await page.goto("/#roadmap");
   await expect(page.getByLabel("Jawaban atau catatanmu")).toHaveValue("Catatan dari cadangan");
-  await expect(page.locator(".course-chapter-heading")).toContainText("1 dari 6 langkah inti selesai");
+  await expect(page.locator(".course-chapter-heading")).toContainText("1 dari 7 langkah inti selesai");
   await page.getByLabel("Jawaban atau catatanmu").fill("Catatan lokal setelah pemulihan");
   await saved(page);
   await page.getByRole("button", { name: "Pengaturan", exact: true }).click();
@@ -210,6 +215,7 @@ test("course index and reader fit desktop and phone with screenshots", async ({ 
     if ([390, 1440].includes(width)) await page.screenshot({ path: `artifacts/roadmap-index-${width}.png`, fullPage: true });
   }
   await page.getByRole("button", { name: /^Buka bab:/ }).first().click();
+  await page.getByRole("button", { name: "Bagian berikutnya", exact: true }).click();
   await expect(page.getByRole("img", { name: "Panduan あ, 3 goresan", exact: true })).toBeVisible();
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });

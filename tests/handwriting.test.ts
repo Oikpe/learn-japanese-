@@ -56,9 +56,10 @@ test("missing, extra, empty, and single-point strokes do not silently pass", () 
   assert.equal(assessHandwriting([], []).passed, false);
 });
 
-test("every preset character has a local guide, including kanji and long vowel mark", async () => {
+test("preset letters have local guides; punctuation uses its printed form", async () => {
   for (const prompt of WRITING_PROMPTS) {
     for (const character of writingCharacters(prompt.text)) {
+      if (/[。、！？]/u.test(character)) continue;
       const collection = /[\u3040-\u30ff]/u.test(character) ? "kana" : "kanji";
       const asset = JSON.parse(await readFile(new URL(`../public/data/${collection}/${character.codePointAt(0)}.json`, import.meta.url), "utf8"));
       assert.ok(asset.strokes.length, character);

@@ -34,6 +34,16 @@
 .history-empty h3 { color: var(--ink); font-size: 17px; font-weight: 600; margin-top: 11px; }
 .history-empty p { max-width: 450px; margin: 12px auto 0; font-size: 13px; line-height: 1.9; }
 .writing-workspace { padding: 27px; }
+.ink-reading { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 16px; }
+.ink-reading h4 { margin: 16px 0 4px; }
+.ink-reading p { margin: 8px 0; }
+.ink-reading summary { cursor: pointer; min-height: 44px; padding-block: 10px; }
+.ink-transcript { font: 24px/1.6 var(--serif); overflow-wrap: anywhere; }
+.line-paper { max-width: 680px; margin: 16px auto; }
+.paper-row { width: calc(var(--columns) * 20%); margin-bottom: 16px; }
+.paper-row-key { display: grid; grid-template-columns: repeat(var(--columns), 1fr); text-align: center; font: 20px/1.6 var(--serif); }
+.paper-row .writing-canvas-wrap { border-radius: 0; background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc(100% / var(--columns))) top left / 100% 8px no-repeat, var(--paper); }
+.paper-row .canvas-cross, .paper-row .canvas-label { display: none; }
 .writing-instructions h3 { font-size: 25px; font-weight: 600; margin-top: 7px; overflow-wrap: anywhere; }
 .writing-instructions h3 em { color: var(--accent); }
 .writing-instructions > p { color: var(--muted); font-size: 13px; margin: 11px 0 18px; }

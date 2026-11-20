@@ -12,6 +12,7 @@ export type WritingAttempt = {
   romaji: string;
   strokes: Stroke[];
   cells?: WritingCell[];
+  lines?: Stroke[][];
   createdAt: string;
   mode: "trace" | "copy" | "recall";
 };
@@ -31,8 +32,10 @@ export type ExamAttempt = {
   activeGroupId?: string;
 };
 export type CourseResponse = { choice?: number; checked?: boolean; listened?: boolean; assisted?: boolean };
-export type CourseChapterProgress = { completedSteps: string[]; responses: Record<string, CourseResponse>; notes: Record<string, string> };
-export type CourseProgress = { active?: { chapterId: string; stepId: string }; chapters: Record<string, CourseChapterProgress> };
+export type CourseCursor = { stepId: string; page: number };
+export type CoursePlan = { minutes: number; daysPerWeek: number };
+export type CourseChapterProgress = { completedSteps: string[]; responses: Record<string, CourseResponse>; notes: Record<string, string>; cursor?: CourseCursor };
+export type CourseProgress = { active?: { chapterId: string; stepId: string }; view?: "index" | "reader"; chapters: Record<string, CourseChapterProgress>; stagePositions?: Partial<Record<NonNullable<LearningState["roadmap"]>["stage"], string>>; plans?: Partial<Record<NonNullable<LearningState["roadmap"]>["stage"], CoursePlan>> };
 export type LearningState = {
   version: 1;
   preferences: Preferences;

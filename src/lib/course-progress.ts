@@ -1,5 +1,6 @@
 import type { CourseChapter, CourseStep } from "./course-types.ts";
 import type { CourseChapterProgress, CourseResponse, LearningState } from "./types.ts";
+import { studyPages } from "./course-delivery.ts";
 
 export const allChapterSteps = (chapter: CourseChapter): CourseStep[] => [...chapter.steps, ...chapter.practiceBank ?? []];
 
@@ -13,7 +14,8 @@ export function completedSteps(state: LearningState, chapter: CourseChapter): nu
   return chapter.steps.filter(step => stepCompleted(state, chapter, step)).length;
 }
 export function suggestedChapter(state: LearningState, chapters: CourseChapter[]): CourseChapter | undefined {
-  const activeIndex = chapters.findIndex(chapter => chapter.id === state.course?.active?.chapterId);
+  const activeId = state.course?.stagePositions?.[chapters[0]?.stage] ?? state.course?.active?.chapterId;
+  const activeIndex = chapters.findIndex(chapter => chapter.id === activeId);
   const unfinished = (chapter: CourseChapter) => completedSteps(state, chapter) < chapter.steps.length;
   return chapters.slice(Math.max(0, activeIndex)).find(unfinished)
     ?? chapters.find(unfinished)
@@ -22,11 +24,18 @@ export function suggestedChapter(state: LearningState, chapters: CourseChapter[]
 }
 export function resumeStep(state: LearningState, chapter: CourseChapter): CourseStep {
   const active = state.course?.active;
-  return (active?.chapterId === chapter.id && allChapterSteps(chapter).find(step => step.id === active.stepId)) || chapter.steps.find(step => !stepCompleted(state, chapter, step)) || chapter.steps[0];
+  const saved = chapterRecord(state, chapter.id).cursor?.stepId;
+  return (active?.chapterId === chapter.id && allChapterSteps(chapter).find(step => step.id === active.stepId)) || allChapterSteps(chapter).find(step => step.id === saved) || chapter.steps.find(step => !stepCompleted(state, chapter, step)) || chapter.steps[0];
 }
-export function openCourseStep(state: LearningState, chapter: CourseChapter, stepId: string): LearningState {
-  if (!allChapterSteps(chapter).some(step => step.id === stepId)) return state;
-  return { ...state, roadmap: { stage: chapter.stage, checkpoints: state.roadmap?.checkpoints ?? [] }, course: { ...state.course, chapters: state.course?.chapters ?? {}, active: { chapterId: chapter.id, stepId } } };
+export function resumePage(state: LearningState, chapter: CourseChapter, step: CourseStep): number {
+  const cursor = chapterRecord(state, chapter.id).cursor;
+  return cursor?.stepId === step.id ? Math.min(cursor.page, studyPages(step).length - 1) : 0;
+}
+export function openCourseStep(state: LearningState, chapter: CourseChapter, stepId: string, page = 0): LearningState {
+  const step = allChapterSteps(chapter).find(step => step.id === stepId);
+  if (!step || !Number.isInteger(page) || page < 0 || page >= studyPages(step).length) return state;
+  const next = changeChapter(state, chapter.id, record => ({ ...record, cursor: { stepId, page } }));
+  return { ...next, roadmap: { stage: chapter.stage, checkpoints: state.roadmap?.checkpoints ?? [] }, course: { ...next.course!, view: "reader", stagePositions: { ...state.course?.stagePositions, [chapter.stage]: chapter.id }, active: { chapterId: chapter.id, stepId } } };
 }
 export function changeChapter(state: LearningState, chapterId: string, change: (record: CourseChapterProgress) => CourseChapterProgress): LearningState {
   return { ...state, course: { ...state.course, chapters: { ...state.course?.chapters, [chapterId]: change(chapterRecord(state, chapterId)) } } };

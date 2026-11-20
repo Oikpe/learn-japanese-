@@ -1,8 +1,46 @@
 ﻿q# Lanjutkan dari sini
 
-Workspace `D:\LearnJapanese`. Next.js 16.4.2 / React 19 / TypeScript / Node 22.x. Antarmuka Indonesia; korpus impor masih Inggris. Baca `AGENTS.md`, `DESIGN.md`, dan `docs/EVALUATION_03.md`. Panduan Next yang terpasang memakai ekstensi `.md` pada `node_modules/next/dist/docs/`.
+Workspace `D:\LearnJapanese`. Next.js 16.4.6 / React 19 / TypeScript / Node 22.x. Antarmuka Indonesia; korpus impor masih Inggris. Baca `AGENTS.md`, `DESIGN.md`, dan `docs/EVALUATION_03.md`. Panduan Next yang terpasang memakai ekstensi `.md` pada `node_modules/next/dist/docs/`.
 
-## Titik lanjut terbaru: siap update revisi 0.10, 5 November 2026
+## 18 November 2026 · Pembersihan sebelum evaluasi materi
+
+Pembersihan menghapus 422 berkas (290,45 MiB), termasuk output lama `next dev`, cache Turbopack, jejak Playwright dari tes lama, log lokal, dan komponen `VocabularyPicture` yang sudah tidak memiliki pemanggil. Aturan CSS miliknya ikut dibersihkan. Ilustrasi kedai tetap digunakan oleh `LearningScene` pada halaman Hari ini.
+
+Dari 41 screenshot yang dihapus, 26 berasal dari audit sementara `audit10-*.png` dan 15 merupakan salinan revisi 11 yang identik menurut SHA-256 dengan gambar revisi 12. Jika screenshot revisi 11 tidak ada di path lama, ganti awalan `revision11-` dengan `revision12-` dan gunakan nama layar serta lebar yang sama. Seluruh 66 screenshot, laporan JSON, dan log final revisi 12 tersedia untuk evaluasi berikutnya. Referensi desain pengguna dan ZIP cadangan tetap ada.
+
+Setelah pembersihan, TypeScript dan 53 tes unit lulus. Pada preview produksi yang sedang berjalan di port 3019, latihan gambar dibuka melalui halaman Hari ini dan ilustrasi kedai berhasil dimuat pada 1400 × 933 px. Suite E2E penuh terakhir tercatat pada bagian revisi 12 di bawah. Tahap berikutnya sesuai permintaan pengguna adalah evaluasi dan penambahan materi.
+
+## 18 November 2026 · Materi N4–N1 dan keterbacaan tulisan
+
+Revisi lokal ini melanjutkan [pekerjaan 0.11](docs/REVISION_11.md) yang sudah ada di working tree. Fondasi dan N5 sudah memiliki halaman bertahap serta pemulihan posisi per bab. Bagian 5 November dan sebelumnya di bawah merupakan riwayat. Prioritas pengguna sekarang adalah urutan materi, kejelasan soal hingga N1, keterbacaan tulisan, dan latihan panjang.
+
+### Roadmap dan soal
+
+- Katalog aktual berisi 14 modul, 40 bab, 242 langkah inti, dan 180 soal opsional. Semua 20 bab N4–N1 memperoleh contoh terpandu dan satu soal yang memakai teks baru. N4 melatih instruksi dan perubahan rencana. N3 menelusuri syarat, pengecualian dan sumber kabar. N2 membandingkan dampak dan batas bukti. N1 menguji definisi, asumsi, dan kesimpulan. Ini rangkaian konteks terpilih. Kelengkapan silabus JLPT dan akurasi materi masih memerlukan peninjauan pengajar.
+- Mulai dari `src/lib/course-advanced-contexts.ts`, `course.ts`, `src/components/roadmap-page.tsx`, dan `course-reader.tsx`. Contoh untuk dicoba di preview adalah **N2 → Membaca hasil survei → Pahami pola → Coba pada teks baru**. Siswa menentukan jumlah toko dari kelompok responden yang benar dan dapat kembali ke penjelasan. Terjemahan teks soal tersedia setelah jawaban diperiksa apabila soal mempunyai terjemahan.
+- Setiap bab lanjutan memperoleh soal inti `transfer-v1` dan tambahan estimasi lima menit. Penyelesaian lama dapat terbaca 6/7. Jawaban, catatan, posisi, dan urutan opsi sebelumnya dipertahankan. Fixture `tests/fixtures/published-course.json` hanya mendapat 20 entri baru.
+
+### Menulis
+
+- **Menulis → Paragraf** menawarkan tiga teks. Teks sendiri mendukung 1–80 karakter Jepang. Latihan baru di atas 20 karakter langsung menggunakan kertas bergaris. Teks lebih pendek dapat dibuka di kertas bergaris lewat tombol sebelum menulis karakter pertama, jika terdiri dari beberapa karakter. Buku kotak, jiplak, dan latihan satu huruf masih tersedia. Pada kertas bergaris, satu kanvas menampung hingga lima karakter per baris dengan penanda posisi di atasnya. Latihan mendukung urungkan, ulangi, simpan, buka kembali, dan unduh PNG.
+- **Baca tulisan saya** bekerja pada tinta tunggal maupun beberapa baris. Worker menerima koordinat tinta, membaca setiap posisi, dan mengembalikan huruf atau status ragu/kosong. Perbandingan terhadap target baru dilakukan di UI. Jumlah cocok dihitung dari posisi terisi yang karakternya didukung. Penilaian geometri dan urutan goresan tetap dapat diakses tersendiri.
+- Pengenal lokal Kanji Canvas memakai 2.213 pola kanji dan 144 contoh kana dari commit `a9214105f156def3b96930e5fcf10b7652b7a1f7`. Kode, model, dan lisensi MIT di `public/vendor/kanjicanvas/`, worker di `public/workers/read-writing.js`. `scripts/prepare-kana-recognition.mjs` menghasilkan pola kana dari folder hiragana/katakana pada checkout upstream tersebut. Berkas pola kanji sekitar 6,7 MB dan diminta saat menekan tombol baca. Tinta diproses di perangkat. Tanda baca dan sebagian kana kecil berada di luar kamus. Bentuk mirip masih dapat tertukar. Belum ada ukuran akurasi atas tulisan banyak orang.
+- `line-notebook.tsx` dan `ink-reading.tsx` di `src/components/writing/` memuat UI baru. `writing-lines.ts` mengelompokkan tinta berdasarkan posisi horizontal untuk dibaca. Koordinat baris asli disimpan melalui field opsional `WritingAttempt.lines` di backup v1. Buku kotak lama tetap dapat dibuka. Tidak ada reset atau migrasi data.
+
+### Pemeriksaan dan titik lanjut
+
+Uji awal pada ponsel menangkap pergeseran bidang tulis ketika tombol ganti kertas menghilang setelah goresan pertama. Tombol sekarang tetap menempati tempat yang sama selama menulis. Run final `npm run deploy:check` keluar dengan kode 0. TypeScript, build, 53 tes unit dan 58 E2E Chromium produksi lulus. Audit UI final keluar dengan kode 0 untuk 66 keadaan pada enam lebar layar, tanpa overflow halaman, pelanggaran ambang kontras teks atau ukuran kontrol yang diperiksa, maupun error browser. Lihat `artifacts/revision12-validated.log`, `artifacts/revision12-ui-validated.log`, dan `artifacts/revision12-ui.json`.
+
+Delivery Gate untuk bagian yang diubah:
+
+1. **Hard Gate.** Audit mengukur lebar halaman, target kontrol, kontras teks, dan error browser. Detail di `artifacts/revision12-ui.json`. Strip navigasi langkah dan tabel materi memiliki gulir internal pada layar sempit.
+2. **Purpose-Gate.** Indeks menampilkan tujuan khusus bab lanjutan. Contoh Jepang, arti Indonesia, dan pembahasan berdampingan mengikuti referensi `contoh2.jpeg`. Pembanding goresan mengikuti peran gambar `contoh3.jpeg`. Kertas bergaris dipakai untuk menulis lintas posisi.
+3. **Liveliness.** Pilihan pada soal memicu pembahasan dan tautan belajar ulang. Uji tinta mencakup urutan goresan berbeda, huruf yang berbeda dari target, posisi kosong, dan coretan pada sampel terbatas. E2E mencakup gagal memuat pengenal, mencoba lagi, mengoreksi tinta, serta membuka halaman tersimpan.
+4. **Craftsmanship & Quality Locks.** Tangkapan layar indeks N2, contoh, pembahasan, kertas bergaris, buku kotak, dan rincian bacaan ada di `artifacts/revision12-*.png`. Pemeriksaan Chromium memakai lebar 320, 390, 600, 768, 1024, dan 1440 px. Fokus rincian bacaan diperiksa dengan keyboard. Safari, Pencil fisik, serta akurasi untuk variasi tulisan pengguna masih perlu diuji.
+
+Preview lokal di http://127.0.0.1:3019/#roadmap dan http://127.0.0.1:3019/#practice selama server hidup. Belum ada commit, push, atau deployment dari sesi ini. Fitur video membawa perubahan lokal sesi 0.11. Gejala masalah video terbaru belum dijelaskan. Saat pengguna membahasnya, mulai dari langkah reproduksi, hasil yang diharapkan, serta contoh cue/timestamp bila terkait subtitle. Untuk penilaian tulisan selanjutnya, bandingkan keluaran mesin dengan bacaan manusia pada sampel tulisan beberapa orang, terutama huruf mirip dan karakter yang berdekatan di batas posisi.
+
+## Titik lanjut revisi 0.10, 5 November 2026
 
 Pengguna meminta mengingat pekerjaan terakhir, melanjutkan sampai siap/dites, lalu deploy dan mengajarkan langkahnya. Revisi 0.10 sudah selesai lokal pada sesi sebelumnya. Sesi ini tidak mengubah source aplikasi atau materi; pemeriksaan produksi dijalankan ulang dan [panduan update Vercel](docs/UPDATE_VERCEL.md) diperbarui dari revisi 0.8 ke 0.10.
 
@@ -145,6 +183,8 @@ Implementasi revisi 0.3 selesai secara lokal: jurnal dan daftar materi, korpus 7
 Pemeriksaan terakhir: TypeScript, 27 unit dan 21 E2E Chromium serta build lulus. Audio lokal benar-benar diputar (24 kHz, RMS nonnol) pada browser tanpa suara Jepang OS. Whisper Base menghasilkan transkrip dari rekaman Jepang nyata; hasilnya masih bisa keliru. Lihat `artifacts/*-qa.json` dan `docs/EVALUATION_03.md`; jangan mengklaim akurasi bahasa tervalidasi guru.
 
 ## Menjalankan
+
+Untuk evaluasi lokal, pengguna meminta agar server dan pemeriksaan terkait langsung dijalankan tanpa konfirmasi ulang. Preferensi ini berlaku untuk workspace LearnJapanese.
 
 ```powershell
 npm ci

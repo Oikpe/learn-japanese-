@@ -14,7 +14,7 @@ async function drawStroke(page: Page, canvas: Locator, points: { x: number; y: n
 test("picture hotspots, grammar breakdown, and vocabulary save work together", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
-  await page.goto("/");
+  await page.goto("/#today");
   await page.locator(".scene-disclosure > summary").click();
   await expect(page.getByRole("img", { name: /Ilustrasi kedai Jepang/ })).toBeVisible();
   for (const [name, translation] of [["kucing", "Ada seekor kucing."], ["buku", "Saya membaca buku."], ["nasi / makanan", "Saya makan nasi."], ["air", "Tolong beri saya air."]]) {
@@ -34,6 +34,7 @@ test("picture hotspots, grammar breakdown, and vocabulary save work together", a
 test("a multi-character notebook preserves each cell and can be continued after reload", async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 900 });
   await page.goto("/#practice");
+  await page.getByRole("button", { name: "Kalimat", exact: true }).click();
   await page.getByRole("button", { name: /水をください mizu o kudasai/ }).click();
   await expect(page.locator(".notebook-grid canvas")).toHaveCount(6);
   await drawStroke(page, page.getByLabel("Area menulis kotak 1", { exact: true }), [{ x: .3, y: .2 }, { x: .3, y: .8 }]);
@@ -60,7 +61,7 @@ test("a multi-character notebook preserves each cell and can be continued after 
 
 test("geometric feedback accepts the reference but rejects a reversed stroke with the same count", async ({ page }) => {
   await page.goto("/#practice");
-  await page.getByLabel("Atau tulis teksmu sendiri").fill("一");
+  await page.getByLabel("Tulis beberapa kalimatmu sendiri").fill("一");
   await page.getByRole("button", { name: "Buka buku tulis", exact: true }).click();
   await page.getByRole("button", { name: "Salin", exact: true }).click();
   await expect(page.getByRole("img", { name: "Panduan 一, 1 goresan" })).toBeVisible();
@@ -80,10 +81,10 @@ test("custom writing validates input, retains unsupported kanji, and does not in
   await page.goto("/#practice");
   await page.getByRole("button", { name: "Buka buku tulis", exact: true }).click();
   await expect(page.locator(".custom-writing-form").getByRole("alert")).toContainText("Isi 1–80");
-  await page.getByLabel("Atau tulis teksmu sendiri").fill("abc");
+  await page.getByLabel("Tulis beberapa kalimatmu sendiri").fill("abc");
   await page.getByRole("button", { name: "Buka buku tulis", exact: true }).click();
   await expect(page.locator(".custom-writing-form").getByRole("alert")).toContainText("Gunakan kana");
-  await page.getByLabel("Atau tulis teksmu sendiri").fill("龘");
+  await page.getByLabel("Tulis beberapa kalimatmu sendiri").fill("龘");
   await page.getByRole("button", { name: "Buka buku tulis", exact: true }).click();
   await expect(page.getByText("Belum ada panduan untuk karakter ini.", { exact: false })).toBeVisible();
   const canvas = page.getByLabel("Area menulis 龘", { exact: true });
@@ -95,7 +96,7 @@ test("custom writing validates input, retains unsupported kanji, and does not in
 
 test("scene interaction remains usable by keyboard and under reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/#today");
   await page.locator(".scene-disclosure > summary").click();
   const hotspot = page.getByRole("button", { name: "Pelajari kucing", exact: true });
   await hotspot.focus();
@@ -129,8 +130,8 @@ test("writing modes, tolerance, animation, and notebook word choices respond", a
   await expect(page.locator(".writing-reference .kana-guide")).toHaveCount(0);
   await page.getByRole("button", { name: "Salin", exact: true }).click();
   await expect(page.locator(".writing-reference .kana-guide")).toBeVisible();
-  await page.getByRole("combobox", { name: "Toleransi", exact: true }).selectOption("strict");
-  await expect(page.getByRole("combobox", { name: "Toleransi", exact: true })).toHaveValue("strict");
+  await page.getByRole("combobox", { name: "Toleransi goresan", exact: true }).selectOption("strict");
+  await expect(page.getByRole("combobox", { name: "Toleransi goresan", exact: true })).toHaveValue("strict");
   await page.getByRole("button", { name: "Putar urutan", exact: true }).click();
   await expect(page.locator(".writing-reference .animated-stroke").first()).toBeVisible();
   await page.getByRole("button", { name: "Jiplak", exact: true }).click();

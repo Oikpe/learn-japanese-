@@ -1,5 +1,11 @@
 ﻿# Catatan validasi
 
+## Kandidat deploy 20 November 2026
+
+Pada Windows dengan Node 22.18.0 dan npm 10.9.3, `npm run deploy:check` selesai dengan kode 0. TypeScript lulus, 17 aset bacaan berhasil disiapkan, 53/53 tes unit lulus, dan Next.js 16.4.6 berhasil membangun halaman produksi. Playwright memulai `next start` di port 3002 dan meluluskan 59/59 tes Chromium dalam 1,6 menit. Cakupannya termasuk beranda berdasarkan bab aktif, posisi baca setelah berpindah halaman, catatan dan jawaban lama, pemulihan backup, buku tulis bergaris, serta video dan subtitle.
+
+Simulasi `npm ci --dry-run --offline --no-audit --no-fund` berhasil memeriksa rencana instalasi dari lockfile. Pada saat persiapan, HEAD lokal dan `refs/heads/main` di GitHub sama-sama menunjuk `50b46408fa7b6342ea12ea1f5ca05f037b2b3882`. Pemeriksaan lingkungan Vercel dan domain dilakukan saat publikasi. [Panduan rilis](UPDATE_VERCEL.md)
+
 ## Persiapan deployment revisi 0.10, 5 November 2026
 
 - `npm run deploy:check` dijalankan ulang: **exit 0, TypeScript, 47/47 tes unit, build produksi, dan 51/51 E2E Chromium produksi lulus**. Log final `artifacts/deploy-check-20261105-final.log`; suite browser selesai dalam 1,4 menit dan teardown normal di luar sandbox.

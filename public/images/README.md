@@ -1,6 +1,6 @@
 # Ilustrasi kedai
 
-Asset final: `public/images/morning-cafe.webp`, 1400 × 933 px, 270434 byte. Dipakai pada adegan interaktif dan potongan visual kosakata. Bukan foto lokasi nyata.
+Ilustrasi `public/images/morning-cafe.webp` (1400 × 933 px) dipakai di latihan gambar kosakata di kedai Jepang pada halaman Hari ini.
 
 Dibuat menggunakan tool imagegen bawaan pada 20 Oktober 2026. Hasil PNG dikonversi menjadi WebP dengan lebar maksimum 1400 dan quality 82 untuk penggunaan aplikasi. Tidak memakai API key pribadi pengguna.
 

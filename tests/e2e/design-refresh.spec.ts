@@ -1,4 +1,7 @@
+import { resumeDialogs } from "./course-helpers";
 import { expect, test } from "@playwright/test";
+
+test.beforeEach(async ({ page }) => { await resumeDialogs(page); });
 
 test("discovery filters, search, and bookmarks survive reload and navigation", async ({ page }) => {
   await page.goto("/#explore");
@@ -22,7 +25,7 @@ test("discovery filters, search, and bookmarks survive reload and navigation", a
 
 test("compact navigation reaches every tool and keyboard search returns focus", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("/#today");
   const mobile = page.getByRole("navigation", { name: "Navigasi ponsel" });
   await expect(mobile.getByRole("link")).toHaveCount(4);
   await page.getByRole("button", { name: "Menu lainnya" }).click();
@@ -42,17 +45,50 @@ test("compact navigation reaches every tool and keyboard search returns focus", 
 });
 
 test("home opens a real course chapter and subject shortcuts select their promised content", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#today");
   await page.getByRole("button", { name: "Mulai bab", exact: true }).click();
   await expect(page).toHaveURL(/#roadmap$/);
   await expect(page.locator(".course-reader")).toBeVisible();
   await page.reload();
   await expect(page.locator(".course-reader")).toBeVisible();
-  await page.goto("/");
+  await page.goto("/#today");
   await expect(page.getByRole("button", { name: "Lanjutkan bab", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Kanji Bacaan & goresan", exact: true }).click();
   await expect(page.locator(".subject-tabs > button.active")).toContainText("Kanji");
   await expect(page.locator(".corpus-row")).toHaveCount(24);
+});
+
+test("the home reading sample follows the chapter and preserves the saved page", async ({ page }) => {
+  await page.goto("/#today");
+  const sample = page.getByRole("complementary", { name: "Contoh dari bab" });
+  await expect(sample).toContainText("あか");
+  await expect(sample).toContainText("a · ka");
+  const meaning = sample.getByText("warna merah", { exact: true });
+  await expect(meaning).toBeHidden();
+  await sample.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  await expect(meaning).toBeVisible();
+  await expect(page.locator(".routine-list")).not.toContainText("Membaca · N5");
+  await page.getByRole("button", { name: "Mulai bab", exact: true }).click();
+
+  const pages = page.getByRole("navigation", { name: "Bagian materi" }).getByRole("combobox");
+  await page.getByRole("button", { name: "Bagian berikutnya", exact: true }).click();
+  await expect(pages).toHaveValue("1");
+  await page.goto("/#today");
+  await page.getByRole("button", { name: "Lihat semua bab", exact: true }).click();
+  await expect(page.getByRole("button", { name: /^Buka bab:/ }).first()).toBeVisible();
+  await page.goto("/#today");
+  await page.getByRole("button", { name: "Lanjutkan bab", exact: true }).click();
+  await expect(pages).toHaveValue("1");
+  await page.getByRole("button", { name: "← Daftar modul & bab", exact: true }).click();
+  const stages = page.getByRole("navigation", { name: "Tahapan roadmap" });
+  await stages.getByRole("button", { name: /^N2 / }).click();
+  await expect(page.getByRole("button", { name: "Buka bab: Membaca hasil survei", exact: true })).toBeVisible();
+  await page.goto("/#today");
+  await expect(page.locator(".continue-context")).toContainText("N2");
+  await expect(sample).toBeVisible();
+  await expect(sample).not.toContainText("あか");
+  await expect(page.locator(".routine-list")).toContainText("Membaca · N2");
 });
 
 function wav() {
@@ -91,6 +127,31 @@ test("video translations persist and cue controls preserve unsaved work when nav
   await expect(page.getByRole("button", { name: "Berhenti mengulang", exact: true })).toHaveAttribute("aria-pressed", "true");
   await page.locator("video").evaluate((element: HTMLVideoElement) => element.pause());
   await page.screenshot({ path: "artifacts/refresh-video-desktop.png", fullPage: true });
+
+  const firstCue = page.locator(".transcript-list > li").first();
+  await firstCue.getByRole("button", { name: "Koreksi", exact: true }).click();
+  await page.getByLabel("Koreksi teks subtitle").fill("こんばんは。");
+  await expect(firstCue.getByRole("status")).toContainText("Teks Jepang berubah");
+  await firstCue.getByRole("button", { name: "Tutup editor", exact: true }).click();
+  await expect(page.locator(".cue-translation")).toHaveCount(0);
+  await expect(page.locator(".video-caption")).not.toContainText("Selamat siang.");
+  await page.getByRole("button", { name: "Simpan video & transkrip", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Tersimpan", exact: true })).toBeVisible();
+  await page.reload();
+  await page.getByRole("button", { name: /conversation.wav 2 bagian/ }).click();
+  await expect(page.locator(".cue-translation")).toHaveCount(0);
+  await firstCue.getByRole("button", { name: "Koreksi", exact: true }).click();
+  await expect(page.getByLabel("Terjemahan subtitle")).toHaveValue("Selamat siang.");
+  await expect(firstCue.getByRole("status")).toContainText("Teks Jepang berubah");
+  await page.getByLabel("Terjemahan subtitle").fill("Selamat malam.");
+  await expect(firstCue.getByRole("status")).toHaveCount(0);
+  await firstCue.getByRole("button", { name: "Tutup editor", exact: true }).click();
+  await expect(page.locator(".cue-translation")).toHaveText("Selamat malam.");
+  await page.getByRole("button", { name: "Simpan video & transkrip", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Tersimpan", exact: true })).toBeVisible();
+  await page.reload();
+  await page.getByRole("button", { name: /conversation.wav 2 bagian/ }).click();
+  await expect(page.locator(".cue-translation")).toHaveText("Selamat malam.");
 });
 
 test("refreshed screens fit phone, tablet, and desktop and capture visual checks", async ({ page }) => {

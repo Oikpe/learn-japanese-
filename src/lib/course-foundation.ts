@@ -1,9 +1,19 @@
-import type { CourseChapter } from "./course-types.ts";
+import type { CourseChapter, CourseWord } from "./course-types.ts";
 
 // IDs identify published teaching units, never their position in a list.
-type KanaUnit = { id: string; title: string; moduleId: string; kana: string; body: string[]; word: string; reading: string; meaning: string; options: string[]; answer: number; heard: string; heardOptions: string[]; heardAnswer: number };
+type KanaUnit = { id: string; title: string; moduleId: string; kana: string; body: string[]; leadIn?: CourseWord; goal?: string; word: string; reading: string; meaning: string; options: string[]; answer: number; heard: string; heardOptions: string[]; heardAnswer: number };
 const units: KanaUnit[] = [
-  { id: "hira-vowels-k", moduleId: "foundation-hiragana", title: "Hiragana: vokal dan baris K", kana: "あいうえおかきくけこ", body: ["Hiragana mewakili bunyi. Mulai dari あ・い・う・え・お, lalu tambahkan bunyi k: か・き・く・け・こ. Setiap kana ini memiliki satu ketukan.", "Dengarkan satu huruf, tirukan, lalu ikuti urutan goresannya. Baca かお sebagai ka-o, bukan satu bunyi panjang."], word: "かお", reading: "kao", meaning: "wajah", options: ["ika", "kao", "kaki", "koi"], answer: 1, heard: "いけ", heardOptions: ["かお", "あお", "いけ", "かき"], heardAnswer: 2 },
+  {
+    id: "hira-vowels-k", moduleId: "foundation-hiragana", title: "Hiragana: vokal dan baris K",
+    kana: "あいうえおかきくけこ", goal: "Baca kata dua ketukan dengan menggabungkan huruf vokal dan huruf dari baris K.",
+    body: [
+      "あ dibaca a. Tambahkan bunyi k di depannya dan kamu mendapat ka, yang ditulis か. Huruf vokal lain punya pasangan serupa. Misalnya, い (i) berpasangan dengan き (ki).",
+      "Coba baca あか dari kiri ke kanan. Ketuk sekali saat mengucapkan あ dan sekali lagi saat mengucapkan か. Kedua bunyi itu membentuk aka, yang berarti warna merah.",
+    ],
+    leadIn: { japanese: "あか", reading: "aka", meaning: "warna merah" },
+    word: "かお", reading: "kao", meaning: "wajah", options: ["ika", "kao", "kaki", "koi"], answer: 1,
+    heard: "いけ", heardOptions: ["かお", "あお", "いけ", "かき"], heardAnswer: 2,
+  },
   { id: "hira-s-t-n", moduleId: "foundation-hiragana", title: "Hiragana: baris S, T, dan N", kana: "さしすせそたちつてとなにぬねの", body: ["Perhatikan tiga bacaan: し = shi, ち = chi, dan つ = tsu. Baris N menjadi な・に・ぬ・ね・の.", "Gabungkan dengan kelompok sebelumnya. ねこ dibaca ne-ko; すし dibaca su-shi. Bedakan bentuk ぬ dan ね dengan mengikuti panduan goresan."], word: "ねこ", reading: "neko", meaning: "kucing", options: ["sushi", "inu", "neko", "tsuki"], answer: 2, heard: "すし", heardOptions: ["すし", "ねこ", "つき", "いぬ"], heardAnswer: 0 },
   { id: "hira-h-m-y", moduleId: "foundation-hiragana", title: "Hiragana: baris H, M, dan Y", kana: "はひふへほまみむめもやゆよ", body: ["Baris H memiliki ふ yang biasa ditulis fu dalam romaji. Baris Y dasar hanya や・ゆ・よ; tidak ada yi atau ye dasar dalam tabel ini.", "Baca やま per ketukan: ya-ma. Coba pasangkan huruf yang mirip, seperti は dan ほ, lalu cari perbedaan goresannya."], word: "やま", reading: "yama", meaning: "gunung", options: ["yama", "hana", "mimi", "fuyu"], answer: 0, heard: "はな", heardOptions: ["やま", "ふゆ", "みみ", "はな"], heardAnswer: 3 },
   { id: "hira-r-w-n", moduleId: "foundation-hiragana", title: "Hiragana: baris R, W, dan ん", kana: "らりるれろわをん", body: ["Lengkapi kana dasar dengan ら・り・る・れ・ろ・わ・を・ん. ん mendapat satu ketukan sendiri. を sebagai partikel dibaca o.", "Pada ほん, ho dan n adalah dua ketukan. Jangan menambahkan vokal u setelah ん. Bacaan わ dan partikel は akan dibedakan lagi dalam bab kalimat."], word: "ほん", reading: "hon", meaning: "buku", options: ["hana", "yama", "inu", "hon"], answer: 3, heard: "そら", heardOptions: ["ほん", "そら", "かわ", "もり"], heardAnswer: 1 },
@@ -16,9 +26,9 @@ const units: KanaUnit[] = [
 
 export const FOUNDATION_CHAPTERS: CourseChapter[] = units.map(unit => ({
   id: `foundation-${unit.id}`, stage: "foundation", moduleId: unit.moduleId, title: unit.title,
-  goal: `Membaca kelompok kana bab ini dan membedakan bunyinya dalam kata ${unit.word}.`, minutes: 15,
+  goal: unit.goal ?? `Membaca kelompok kana bab ini dan membedakan bunyinya dalam kata ${unit.word}.`, minutes: 15,
   steps: [
-    { id: "forms", kind: "study", title: "Kenali bentuk dan bunyi", subject: "kana", body: unit.body, kana: unit.kana, words: [{ japanese: unit.word, reading: unit.reading, meaning: unit.meaning }] },
+    { id: "forms", kind: "study", title: "Kenali bentuk dan bunyi", subject: "kana", body: unit.body, kana: unit.kana, words: [...(unit.leadIn ? [unit.leadIn] : []), { japanese: unit.word, reading: unit.reading, meaning: unit.meaning }] },
     { id: "reading", kind: "quiz", title: "Cek bacaan", subject: "kana", question: `Bagaimana membaca ${unit.word}?`, options: unit.options, answer: unit.answer, explanation: `${unit.word} dibaca ${unit.reading}: ${unit.meaning}. Periksa kembali ketukan dan bentuk hurufnya.` },
     { id: "listening", kind: "quiz", title: "Cocokkan bunyi", subject: "choukai", audioFirst: true, passage: unit.heard, question: "Pilih tulisan yang cocok dengan bunyi yang kamu dengar.", options: unit.heardOptions, answer: unit.heardAnswer, explanation: `Tulisan yang cocok adalah ${unit.heard}. Dengarkan kembali sambil membaca tiap bagiannya.` },
     { id: "use", kind: "practice", title: "Gunakan tanpa contoh", subject: "kana", prompt: `Tutup contoh, baca ${unit.word} dengan suara keras, lalu tulis lewat ruang menulis di bawah atau di kertas. Catat huruf atau bunyi yang masih tertukar.`, example: unit.word, translation: unit.meaning, checks: ["Saya membaca sebelum melihat bacaan latinnya.", "Saya membandingkan tulisan saya dengan panduan."] },
